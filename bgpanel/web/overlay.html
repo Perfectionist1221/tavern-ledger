@@ -1,0 +1,1513 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>酒馆战棋浮层</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  body { color: #f2eee6; font: 13px/1.4 -apple-system, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+         -webkit-user-select: none; user-select: none; cursor: default; }
+  #badges, #calib, #card, #status, #notice, #unplug, #odds, #picks, #heropicks { position: fixed; pointer-events: none; }
+  #badges *, #calib *, #card *, #status *, #notice *, #odds *, #picks *, #heropicks * { pointer-events: none; }
+
+  /* tier flag next to a portrait: purple rounded banner with a notch-point at the bottom */
+  .badge { position: fixed; transform: translate(2px, -50%); min-width: 20px; height: 20px; padding: 0 5px;
+           border-radius: 5px; background: linear-gradient(#8a5bd6, #5b2fa8); border: 1px solid #c9a9ff;
+           color: #fff; font-size: 12px; font-weight: 800; line-height: 18px; text-align: center;
+           text-shadow: 0 1px 1px rgba(0, 0, 0, 0.7); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); }
+  .badge::after { content: ""; position: absolute; left: 50%; bottom: -5px; margin-left: -4px;
+                  border: 4px solid transparent; border-top-color: #c9a9ff; border-bottom: 0; }
+
+  /* next-next opponent: a small tag right of the tier flag; gold when certain, grey outline when one of a few */
+  .nn-tag { position: fixed; transform: translate(0, -50%); height: 20px; padding: 0 6px; border-radius: 5px;
+            font-size: 12px; font-weight: 800; line-height: 18px; white-space: nowrap;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); }
+  .nn-certain { background: linear-gradient(#ffe08a, #c9921c); border: 1px solid #ffeeb8; color: #2a1c00; }
+  .nn-maybe { background: rgba(14, 12, 20, 0.7); border: 1px solid #a7a3b0; color: #ddd8e6; }
+
+  /* leaderboard rating under the tier flag: blue for this season's, dark for last season's, plain grey text
+     for a player on neither board; dimmed when the name is short (more likely someone else's) */
+  .rt-tag { position: fixed; transform: translate(2px, -50%); height: 18px; padding: 0 5px; border-radius: 4px;
+            font-size: 11px; font-weight: 800; line-height: 16px; white-space: nowrap;
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.7); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); }
+  .rt-now { background: linear-gradient(#3f8fd8, #1f5a9e); border: 1px solid #a9d4ff; color: #fff; }
+  .rt-last { background: rgba(14, 12, 20, 0.82); border: 1px solid #8fb6de; color: #cfe6ff; }
+  .rt-none { background: rgba(14, 12, 20, 0.6); border: 1px solid rgba(255, 255, 255, 0.18); color: #a7a3b0;
+             font-weight: 600; }
+  .rt-weak { opacity: 0.7; }
+  .lobby { position: fixed; height: 20px; padding: 0 8px; border-radius: 5px; background: rgba(14, 12, 20, 0.78);
+           border: 1px solid rgba(255, 255, 255, 0.14); color: #cfe6ff; font-size: 12px; line-height: 18px;
+           white-space: nowrap; }
+  .rt-line { font-size: 13px; color: #e6f1ff; }
+  .rt-line b { color: #fff; font-weight: 800; }
+  .rt-foot { margin-top: 3px; font-size: 10.5px; color: #8d8a96; }
+
+  #card { display: none; padding: 12px 12px 10px; border-radius: 12px; background: rgba(18, 16, 24, 0.92);
+          border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55); }
+  #card.on { display: block; }
+  .sec { margin-top: 10px; }
+  .sec-title { color: #e9c46a; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .muted { color: #8d8a96; font-size: 12px; }
+  .note { margin-top: 8px; font-size: 11px; color: #b9b5c2; }
+
+  /* header */
+  .head { display: flex; align-items: center; gap: 10px; }
+  .hero { position: relative; flex: 0 0 48px; width: 48px; height: 48px; border-radius: 50%; overflow: hidden;
+          border: 2px solid #c9a24a; background: #2a2533; }
+  .hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+  .fb { display: none; position: absolute; inset: 0; align-items: center; justify-content: center;
+        color: #e8e2d4; font-weight: 700; font-size: 13px; text-align: center; line-height: 1.1; }
+  .noart img { display: none; }
+  .noart .fb { display: flex; }
+  .head-main { min-width: 0; flex: 1 1 auto; }
+  .hname { font-size: 15px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hname .dead { margin-left: 6px; font-size: 12px; font-weight: 500; color: #ff8f8f; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+  .chip { padding: 0 6px; height: 18px; line-height: 18px; border-radius: 4px; font-size: 11px; font-weight: 700;
+          background: rgba(255, 255, 255, 0.1); color: #ddd8e6; white-space: nowrap; }
+  .chip.tier { background: linear-gradient(#8a5bd6, #5b2fa8); color: #fff; }
+  .chip.win { background: rgba(60, 190, 110, 0.25); color: #7ee2a2; }
+  .chip.loss { background: rgba(220, 70, 70, 0.25); color: #ff9b9b; }
+  .chip.tie, .chip.never { background: rgba(255, 255, 255, 0.08); color: #a7a3b0; }
+
+  /* tier curve (SVG user units: the 480-wide view box is scaled to the card width) */
+  .curve svg { display: block; width: 100%; height: auto; max-height: 130px; overflow: hidden; }
+  .curve .grid { stroke: rgba(255, 255, 255, 0.08); stroke-width: 1; }
+  .curve .axis { fill: rgba(255, 255, 255, 0.38); font-size: 10px; }
+  .curve .step { fill: none; stroke: #e9b949; stroke-width: 2.2; stroke-linejoin: round; }
+  .curve .up { fill: #ffd76a; stroke: #2a2010; stroke-width: 1; }
+  .curve .now { fill: none; stroke: #e9b949; stroke-width: 1.5; }
+  .curve .died { fill: none; stroke: #ff6b6b; stroke-width: 2.2; stroke-linecap: round; }
+  .curve text { paint-order: stroke; stroke: rgba(18, 16, 24, 0.9); stroke-width: 3px; }
+  .curve .lbl { fill: #ffe39a; font-size: 12.5px; font-weight: 700; }
+  .curve .tl { fill: #cfcad8; font-size: 11.5px; }
+  .curve .tri { fill: #ffd24a; stroke: #6a4a06; stroke-width: 0.8; }
+  .curve .tri-more { fill: #ffd24a; font-size: 9.5px; font-weight: 700; }
+
+  /* minion tokens: 3:4 SVGs sized from the card width (--mn-w, set with the card), up to 7 to a centred row,
+     a keyword strip under each */
+  .board-title { display: flex; align-items: center; gap: 8px; }
+  .board-title .bt { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .board-title .stale { flex: 0 0 auto; color: #8d8a96; font-size: 10.5px; font-weight: 400; letter-spacing: 0; }
+  .hand { flex: 0 0 auto; margin-left: auto; display: flex; align-items: center; gap: 2px; color: #8d8a96; font-size: 11px;
+          font-weight: 400; letter-spacing: 0; }
+  .hand .cnt { margin-right: 3px; }
+  .cardback { width: 7px; height: 10px; border-radius: 1.5px; border: 1px solid #c9a24a;
+              background: linear-gradient(135deg, #5a3a1c, #2e1c0c); }
+  .mn-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 6px; margin-top: 6px; }
+  .mn { flex: 0 0 var(--mn-w, 79px); width: var(--mn-w, 79px); }
+  .mn-svg { display: block; width: 100%; height: auto; aspect-ratio: 60 / 78; overflow: visible; }
+  .mn-fb { display: none; fill: #fff; stroke: #000; stroke-width: 2.5px; paint-order: stroke; font-weight: 800; }
+  .noart .mn-fb { display: inline; }
+  .noart .mn-img { display: none; }
+  .mn-num { font-family: "Arial Narrow", "PingFang SC", -apple-system, sans-serif; font-weight: 900;
+            letter-spacing: -0.4px; fill: #fff; stroke: #000; stroke-width: 2.6px; stroke-linejoin: round;
+            paint-order: stroke; }
+  /* the game's colours: buffed above the printed value, damaged health below it */
+  .mn-num.mn-up { fill: #3dff5a; }
+  .mn-num.mn-down { fill: #ff3b30; }
+  /* chips under a token: 金色 and the bonus keywords, wrapping within the token's width; tokens are top-aligned,
+     so a row is as tall as its tallest token and a row without chips takes no extra space */
+  .mn-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin-top: 5px; }
+  .tag { padding: 0 3px; border: 1px solid; border-radius: 4px; background: rgba(14, 12, 20, 0.88);
+         font-size: 11px; font-weight: 700; line-height: 15px; letter-spacing: 0; white-space: nowrap; }
+  .tag-golden { color: #ffc94a; border-color: #c8901c; background: rgba(84, 56, 0, 0.85); }
+  .tag-taunt { color: #ece6da; border-color: #9a9286; }
+  .tag-divine_shield { color: #fff1a0; border-color: #e6cf62; }
+  .tag-reborn { color: #6ff5c8; border-color: #3cbf95; }
+  .tag-windfury { color: #a8dcff; border-color: #5aa8e0; }
+  .tag-venomous { color: #8ef06a; border-color: #4fb03a; }
+  .tag-stealth { color: #cdb8f5; border-color: #8f74c4; }
+
+  .slot { position: fixed; border: 2px solid #3ce87a; border-radius: 6px; }
+  .slot span { position: absolute; left: 2px; top: 0; padding: 0 4px; background: #3ce87a; color: #000;
+               font-size: 12px; font-weight: 700; }
+  .pick-slot { border-style: dashed; border-color: #ffd27a; }
+  .alt-slot { border: 1px dashed rgba(120, 200, 255, 0.55); }
+  .alt-slot span { left: auto; right: 2px; background: rgba(120, 200, 255, 0.55); font-size: 10px; }
+  .pick-slot span { top: auto; bottom: 0; background: #ffd27a; }
+  .calib-banner { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); padding: 6px 14px;
+                  border-radius: 8px; background: rgba(16, 18, 24, 0.86); color: #3ce87a; white-space: nowrap; }
+  #status { display: none; left: 12px; bottom: 10px; padding: 3px 10px; border-radius: 6px;
+            background: rgba(16, 18, 24, 0.8); color: #ffd27a; font-size: 12px; }
+  #status.on { display: block; }
+  #notice { display: none; left: 50%; bottom: 14%; transform: translateX(-50%); padding: 8px 18px; border-radius: 8px;
+    background: rgba(20, 16, 10, 0.88); border: 1px solid rgba(240, 200, 110, 0.6); color: #f4e3b8;
+    font-size: 16px; white-space: nowrap; }
+  #notice.on { display: block; }
+  #unplug { display: none; box-sizing: border-box; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #8a2a20 0%, #4a120e 60%, #2a0806 100%);
+    border: 2px solid #d9b25c; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0, 0, 0, 0.6),
+      inset 0 0 8px rgba(0, 0, 0, 0.55); opacity: 0.9; }
+  #unplug.on { display: block; }
+  #unplug svg { display: block; width: 100%; height: 100%; }
+  #unplug.hot { opacity: 1; border-color: #ffe29a; background: radial-gradient(circle at 35% 30%, #c8402f 0%, #7a1c14 60%, #3a0b08 100%);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7), 0 0 14px rgba(255, 190, 110, 0.75), inset 0 0 8px rgba(0, 0, 0, 0.4); }
+
+  /* combat odds: a small bar at the top centre during a combat */
+  #odds { display: none; transform: translateX(-50%); }
+  #odds.on { display: block; }
+  .odds-bar { min-width: 250px; padding: 6px 12px 7px; border-radius: 10px; background: rgba(18, 16, 24, 0.88);
+              border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5); }
+  .o-row { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; font-size: 15px; font-weight: 800;
+           text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6); }
+  .o-win { color: #7ee2a2; }
+  .o-tie { color: #b5b1bd; }
+  .o-loss { color: #ff9b9b; }
+  .o-sims { margin-left: auto; padding-left: 6px; color: #8d8a96; font-size: 11px; font-weight: 400; }
+  .o-meter { display: flex; height: 4px; margin-top: 5px; border-radius: 2px; overflow: hidden;
+             background: rgba(255, 255, 255, 0.08); }
+  .o-meter i { display: block; height: 100%; }
+  .m-win { background: #3cbe6e; }
+  .m-tie { background: #8d8a96; }
+  .m-loss { background: #dc4646; }
+  .o-dmg { margin-top: 4px; color: #cfcad8; font-size: 11px; white-space: nowrap; }
+  .o-note { margin-top: 4px; color: #b9b5c2; font-size: 11px; white-space: nowrap; }
+  /* a fight the simulator cannot be trusted on: amber frame and tag, dimmed numbers */
+  .odds-bar.unsure { border-color: rgba(240, 180, 60, 0.85); }
+  .odds-bar.unsure .o-row > .o-win, .odds-bar.unsure .o-row > .o-tie, .odds-bar.unsure .o-row > .o-loss,
+  .odds-bar.unsure .o-meter { opacity: 0.6; }
+  .o-duo-tag { padding: 0 6px; border-radius: 4px; background: #3d5a80; color: #e8f0fa; font-size: 12px; font-weight: 700; }
+  .o-warn-tag { padding: 0 6px; border-radius: 4px; background: #f0b43c; color: #201a08; font-size: 12px; font-weight: 800; }
+  .o-warn { margin-top: 4px; color: #f0c468; font-size: 11px; font-weight: 600; white-space: nowrap; }
+
+  /* hero picks: one tag above each offered hero, and the data source at the bottom centre */
+  #heropicks { left: 0; top: 0; }
+  .pk-tag { position: fixed; transform: translate(-50%, -100%); padding: 5px 10px 5px; border-radius: 10px;
+            background: rgba(14, 12, 20, 0.84); border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6); text-align: center; white-space: nowrap; overflow: hidden;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9); }
+  .pk-locked { filter: grayscale(1); opacity: 0.6; }
+  .pk-top { display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .pk-top .hp-rank { position: static; display: inline-block; }
+  .pk-avg { color: #ffe39a; font-size: 20px; font-weight: 800; }
+  .pk-rates { color: #ece8f2; font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+  .pk-games { color: #b9b5c2; font-size: 11px; }
+  .pk-foot { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); padding: 2px 10px;
+             border-radius: 6px; background: rgba(14, 12, 20, 0.7); color: #b9b5c2; font-size: 11px; white-space: nowrap; }
+  /* timewarped tavern: a bar at the top centre (the .hp-* classes) */
+  #picks { display: none; transform: translateX(-50%); }
+  #picks.on { display: block; }
+  .hp-bar { padding: 8px 10px 6px; border-radius: 12px; background: rgba(18, 16, 24, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55); }
+  .hp-row { display: flex; gap: 8px; }
+  .hp-cell { position: relative; width: 132px; padding: 8px 6px 6px; border-radius: 10px;
+             background: rgba(255, 255, 255, 0.05); text-align: center; }
+  .hp-locked { filter: grayscale(1); opacity: 0.55; }
+  .hp-hero { position: relative; width: 56px; height: 56px; margin: 0 auto; border-radius: 50%; overflow: hidden;
+             border: 2px solid #c9a24a; background: #2a2533; }
+  .hp-hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+  .hp-rank { position: absolute; left: 5px; top: 5px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px;
+             background: rgba(255, 255, 255, 0.16); color: #fff; font-size: 12px; font-weight: 800; line-height: 20px; }
+  .hp-rank.hp-gold { background: linear-gradient(#ffe08a, #c9921c); color: #2a1c00; }
+  .hp-name { margin-top: 4px; font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden;
+             text-overflow: ellipsis; }
+  .hp-lock { display: inline-block; margin-top: 3px; padding: 0 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.12);
+             color: #ddd8e6; font-size: 11px; }
+  .hp-avg { margin-top: 2px; color: #ffe39a; font-size: 20px; font-weight: 800; white-space: nowrap;
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6); }
+  .hp-sub { display: flex; flex-wrap: wrap; justify-content: center; gap: 1px 6px; color: #cfcad8; font-size: 11px; }
+  .hp-none { margin-top: 6px; color: #8d8a96; font-size: 12px; }
+  .hp-foot { margin-top: 6px; color: #8d8a96; font-size: 11px; text-align: center; white-space: nowrap; }
+  /* timewarped tavern: the same bar, one cell per card on show */
+  .tw-art { position: relative; width: 64px; height: 64px; margin: 0 auto; border-radius: 10px; overflow: hidden;
+            border: 2px solid #8f7bd8; background: #2a2533; }
+  .tw-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tw-impact { margin-top: 2px; font-size: 20px; font-weight: 800; white-space: nowrap;
+               text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6); }
+  .tw-good { color: #5fd88a; }
+  .tw-bad { color: #ff6b6b; }
+  .tw-even { color: #a9a5b3; }
+</style>
+</head>
+<body>
+<div id="badges"></div>
+<div id="calib"></div>
+<div id="card"></div>
+<div id="status"></div>
+<div id="notice"></div>
+<div id="unplug"><svg viewBox="0 0 48 48" fill="none" stroke="#fbe9c6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-label="拔线">
+  <g transform="rotate(40 24 24)">
+    <path d="M19.5 20.5v-6M28.5 20.5v-6"/>
+    <path d="M15.5 20.5h17v4.5a8.5 8.5 0 0 1-17 0z" fill="#fbe9c6" fill-opacity="0.18"/>
+    <path d="M24 33.5v3.5c0 3-2.5 4.5-5 4.5"/>
+  </g>
+  <path d="M33 9.5l1.6-3.4M37.2 13.4l3.5-1.4M38 19l3.6 0.9" stroke="#ffcf6b" stroke-width="2.2"/>
+</svg></div>
+<div id="odds"></div>
+<div id="picks"></div>
+<div id="heropicks"></div>
+<script>
+"use strict";
+
+// ---- pure logic (also loaded by tests/overlay_logic.test.mjs under Node) ----
+
+var DEFAULT_LAYOUT = {
+  slot_x: 0.137, first_slot_y: 0.215, slot_step_y: 0.0865,
+  slot_w: 0.045, slot_h: 0.078, card_x: 0.36, card_w: 0.30,
+  odds_x: 0.5, odds_y: 0.085, card_y: 0.01, picks_y: 0.02,
+  pick_first_x: 0.245, pick_step_x: 0.17, pick_y: 0.20, pick_w: 0.15, unplug_x: 0.945, unplug_y: 0.115,
+  duo_first_slot_y: 0.2254, duo_pair_step_y: 0.0707, duo_team_step_y: 0.1713, duo_slot_x: 0.137, duo_slot_w: 0.045,
+  duo_slot_h: 0.065, duo_swap_in_team: 0
+};
+// Duo keys that, when /layout does not give them, take the solo value (same column, same width).
+var DUO_FALLBACK = { duo_slot_x: "slot_x", duo_slot_w: "slot_w" };
+// Switches: true or false is taken as 1 or 0.
+var LAYOUT_SWITCHES = { duo_swap_in_team: true };
+var SLOT_COUNT = 8;
+var DUO_TEAMS = 4;
+
+function esc(value) {
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function num(value) {
+  return typeof value === "number" && isFinite(value) ? value : 0;
+}
+
+// The layout from /layout over the built-in defaults, key by key: finite numbers in [0, 1] only.
+function mergeLayout(reply) {
+  var out = {};
+  var ok = reply && typeof reply === "object" && !Array.isArray(reply);
+  function given(key) {
+    var v = ok ? reply[key] : undefined;
+    if (typeof v === "boolean" && LAYOUT_SWITCHES[key]) return v ? 1 : 0;
+    return typeof v === "number" && isFinite(v) && v >= 0 && v <= 1 ? v : undefined;
+  }
+  Object.keys(DEFAULT_LAYOUT).forEach(function (key) {
+    var v = given(key);
+    out[key] = v !== undefined ? v : DEFAULT_LAYOUT[key];
+  });
+  Object.keys(DUO_FALLBACK).forEach(function (key) {
+    if (given(key) === undefined) out[key] = out[DUO_FALLBACK[key]];
+  });
+  return out;
+}
+
+function px(value) {
+  return num(value).toFixed(1) + "px";
+}
+
+// Eight hit boxes of the leaderboard portraits, in pixels (top-left corner and size), top to bottom.
+// duo: the duos leaderboard, four teams of two portraits with a gap between teams; each box also says its
+// team (0-3, top to bottom) and member (0 the upper portrait, 1 the lower).
+function slotRects(layout, w, h, duo) {
+  var rects = [];
+  if (duo) {
+    var dw = num(layout.duo_slot_w) * w, dh = num(layout.duo_slot_h) * h, dx = num(layout.duo_slot_x) * w;
+    for (var t = 0; t < DUO_TEAMS; t++) {
+      for (var m = 0; m < 2; m++) {
+        var dy = (num(layout.duo_first_slot_y) + t * num(layout.duo_team_step_y) + m * num(layout.duo_pair_step_y)) * h;
+        rects.push({ x: dx - dw / 2, y: dy - dh / 2, w: dw, h: dh, team: t, member: m });
+      }
+    }
+    return rects;
+  }
+  var rw = num(layout.slot_w) * w, rh = num(layout.slot_h) * h, cx = num(layout.slot_x) * w;
+  for (var k = 0; k < SLOT_COUNT; k++) {
+    var cy = (num(layout.first_slot_y) + k * num(layout.slot_step_y)) * h;
+    rects.push({ x: cx - rw / 2, y: cy - rh / 2, w: rw, h: rh });
+  }
+  return rects;
+}
+
+// Index of the slot under the point, or -1.
+function slotAt(layout, w, h, x, y, duo) {
+  var rects = slotRects(layout, w, h, duo);
+  for (var k = 0; k < rects.length; k++) {
+    var r = rects[k];
+    if (x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h) return k;
+  }
+  return -1;
+}
+
+// Players in leaderboard order: by place, local player included; place 0 or ties by player_id after.
+// Empty while the roster cannot be matched to the portraits on screen (fewer than eight players,
+// or no place known yet): a card for the wrong portrait is worse than none.
+// In duos the place is the team's: teams top to bottom by place (0, or above 4 as after a concession, last;
+// ties by the team's lower player id), and within a team the lower player id on top, or the higher one when
+// layout.duo_swap_in_team is set (the log names no order within a team; to be set from a screenshot).
+// Empty unless the eight players form four teams of two.
+function leaderboard(state, layout) {
+  var players = (state && state.players) || [];
+  if (players.length < SLOT_COUNT || players.every(function (p) { return !num(p.place); })) return [];
+  if (!isDuo(state)) {
+    return players.slice().sort(function (a, b) {
+      var ap = num(a.place) || 99, bp = num(b.place) || 99;
+      return ap - bp || num(a.player_id) - num(b.player_id);
+    });
+  }
+  var teams = Object.create(null), keys = [];
+  for (var i = 0; i < players.length; i++) {
+    var team = int(players[i].team_id);
+    if (team < 1) return [];
+    if (!teams[team]) { teams[team] = []; keys.push(team); }
+    teams[team].push(players[i]);
+  }
+  if (keys.length !== DUO_TEAMS || keys.some(function (t) { return teams[t].length !== 2; })) return [];
+  var swap = num(layout && layout.duo_swap_in_team) >= 0.5;
+  function place(p) { var v = num(p.place); return v >= 1 && v <= DUO_TEAMS ? v : 99; }
+  var groups = keys.map(function (t) {
+    var pair = teams[t].slice().sort(function (a, b) { return num(a.player_id) - num(b.player_id); });
+    return { place: Math.min(place(pair[0]), place(pair[1])), first: num(pair[0].player_id),
+             pair: swap ? [pair[1], pair[0]] : pair };
+  });
+  groups.sort(function (a, b) { return a.place - b.place || a.first - b.first; });
+  return groups.reduce(function (out, g) { return out.concat(g.pair); }, []);
+}
+
+function playerForSlot(state, slot, layout) {
+  return (slot >= 0 && leaderboard(state, layout)[slot]) || null;
+}
+
+var CARD_ID_RE = /^[A-Za-z0-9_]{1,64}$/;
+var MIN_CARD_WIDTH = 620;
+var MINIONS_PER_ROW = 7;
+var MAX_CARDBACKS = 10;
+var STALE_LOG_SECONDS = 180;
+var ART_RETRY_MS = 600000;
+var artFailedAt = Object.create(null);  // art id -> Date.now() of its last failed load; set by the <img>/<image> onerror handlers
+
+function int(value) {
+  return Math.trunc(num(value));
+}
+
+// First two characters (not UTF-16 units) of a name: the text shown when the art is missing.
+function initials(name) {
+  return Array.from(String(name == null ? "" : name)).slice(0, 2).join("");
+}
+
+// Art of one card through the local server, with a text fallback that takes the same box.
+// Ids that are not plain card ids never become a URL.
+function artBox(cls, cardId, label) {
+  var fb = '<span class="fb">' + esc(initials(label)) + "</span>";
+  var failed = typeof cardId === "string" && Date.now() - (artFailedAt[cardId] || -Infinity) < ART_RETRY_MS;
+  if (typeof cardId !== "string" || !CARD_ID_RE.test(cardId) || failed) {
+    return '<div class="' + cls + ' noart">' + fb + "</div>";
+  }
+  return '<div class="' + cls + '"><img src="/art/' + cardId + '.jpg" alt="" loading="eager" decoding="async"' +
+    " onerror=\"this.parentNode.classList.add('noart');artFailedAt['" + cardId + "']=Date.now()\">" + fb + "</div>";
+}
+
+// Turns of the triples in a triple history, in order; entries whose turn is not a positive integer are skipped.
+function tripleTurns(tripleHistory) {
+  return (Array.isArray(tripleHistory) ? tripleHistory : []).map(function (h) { return h && h.turn; })
+    .filter(function (t) { return typeof t === "number" && Number.isInteger(t) && t >= 1; })
+    .sort(function (a, b) { return a - b; });
+}
+
+var MAX_TRIPLE_MARKS = 3;
+
+// Step chart of tavern tiers over turns, as an inline SVG, with a small gold diamond above the step for
+// each triple (side by side within a turn; past three marks the third is "+N").
+// deathTurn (optional): the curve stops there with a red cross instead of running on to the current turn.
+function tierCurveSvg(tierHistory, currentTurn, tripleHistory, deathTurn) {
+  var VW = 480, VH = 124, LEFT = 24, RIGHT = 462, TOP = 24, BOTTOM = 100, TURN_Y = VH - 6;
+  var ups = (Array.isArray(tierHistory) ? tierHistory : []).map(function (h) {
+    h = h || {};
+    return { tier: int(h.tier), turn: int(h.turn) };
+  }).filter(function (h) { return h.tier >= 1 && h.turn >= 1; })
+    .sort(function (a, b) { return a.turn - b.turn; });
+  var triples = tripleTurns(tripleHistory);
+  var lastTurn = Math.max(ups.length ? ups[ups.length - 1].turn : 1, triples.length ? triples[triples.length - 1] : 1);
+  var died = int(deathTurn) >= 1 ? int(deathTurn) : 0;
+  var endTurn = Math.max(1, died ? died : int(currentTurn), lastTurn);
+  var maxTurn = Math.max(8, endTurn, died ? int(currentTurn) : 0);
+  var maxTier = ups.some(function (h) { return h.tier >= 7; }) ? 7 : 6;
+  ups.forEach(function (h) { h.tier = Math.min(h.tier, maxTier); });
+  function x(turn) { return LEFT + (turn - 1) * (RIGHT - LEFT) / (maxTurn - 1); }
+  function y(tier) { return BOTTOM - (tier - 1) * (BOTTOM - TOP) / (maxTier - 1); }
+  function f(v) { return num(v).toFixed(1); }
+  var out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + VW + " " + VH + '">'];
+  for (var t = 1; t <= maxTier; t++) {
+    out.push('<line class="grid" x1="' + f(LEFT) + '" x2="' + f(RIGHT) + '" y1="' + f(y(t)) + '" y2="' + f(y(t)) + '"/>');
+    out.push('<text class="axis" x="10" y="' + f(y(t) + 3.5) + '" text-anchor="middle">' + t + "</text>");
+  }
+  var d = "M" + f(x(1)) + " " + f(y(1));
+  ups.forEach(function (h) { d += " H" + f(x(h.turn)) + " V" + f(y(h.tier)); });
+  d += " H" + f(x(endTurn));
+  out.push('<path class="step" d="' + d + '"/>');
+  var level = ups.length ? ups[ups.length - 1].tier : 1;
+  if (died) {
+    var dx = x(endTurn), dy = y(level);
+    out.push('<path class="died" d="M' + f(dx - 4) + " " + f(dy - 4) + " L" + f(dx + 4) + " " + f(dy + 4) +
+      " M" + f(dx - 4) + " " + f(dy + 4) + " L" + f(dx + 4) + " " + f(dy - 4) + '"/>');
+  } else {
+    out.push('<circle class="now" cx="' + f(x(endTurn)) + '" cy="' + f(y(level)) + '" r="2.5"/>');
+  }
+  // Turn numbers under the axis: every upgrade, then turn 1 and the current turn where they fit.
+  var shown = [];
+  function turnLabel(turn, always) {
+    var cx = x(turn);
+    if (!always && shown.some(function (sx) { return Math.abs(sx - cx) < 16; })) return;
+    if (always && shown.some(function (sx) { return Math.abs(sx - cx) < 1; })) return;
+    shown.push(cx);
+    out.push('<text class="tl" x="' + f(cx) + '" y="' + f(TURN_Y) + '" text-anchor="middle">' + turn + "</text>");
+  }
+  // "N本" labels: the first spot (above, below, right, left, then further out) that clears every dot and
+  // every label placed so far and stays inside the plot; boxes estimated from the label font (12.5).
+  var obstacles = ups.map(function (h) {
+    var cx = x(h.turn), cy = y(h.tier);
+    return { left: cx - 4, right: cx + 4, top: cy - 4, bottom: cy + 4 };
+  });
+  function labelBox(anchor, lx, ly, w) {
+    var left = anchor === "start" ? lx : anchor === "end" ? lx - w : lx - w / 2;
+    return { left: left - 1, right: left + w + 1, top: ly - 11.5, bottom: ly + 2.5 };
+  }
+  function clear(b) {
+    return b.left >= 0 && b.right <= VW && b.top >= 0 && b.bottom <= TURN_Y - 10 &&
+      obstacles.every(function (o) { return b.right <= o.left || o.right <= b.left || b.bottom <= o.top || o.bottom <= b.top; });
+  }
+  ups.forEach(function (h) {
+    out.push('<circle class="up" cx="' + f(x(h.turn)) + '" cy="' + f(y(h.tier)) + '" r="3.5"/>');
+  });
+  function tierAt(turn) {
+    var tier = 1;
+    ups.forEach(function (h) { if (h.turn <= turn) tier = h.tier; });
+    return tier;
+  }
+  var perTurn = [];
+  triples.forEach(function (turn) {
+    var last = perTurn[perTurn.length - 1];
+    if (last && last.turn === turn) last.n += 1; else perTurn.push({ turn: turn, n: 1 });
+  });
+  perTurn.forEach(function (g) {
+    var marks = Math.min(g.n, MAX_TRIPLE_MARKS), gap = 9;
+    var cy = y(tierAt(g.turn)) - 9;
+    for (var k = 0; k < marks; k++) {
+      var cx = Math.max(4, Math.min(VW - 4, x(g.turn) + (k - (marks - 1) / 2) * gap));
+      var more = k === MAX_TRIPLE_MARKS - 1 && g.n > MAX_TRIPLE_MARKS, half = more ? 7 : 4;
+      obstacles.push({ left: cx - half, right: cx + half, top: cy - 5, bottom: cy + 4 });
+      if (more) {
+        out.push('<text class="tri-more" x="' + f(cx) + '" y="' + f(cy + 3) + '" text-anchor="middle">+' +
+          (g.n - MAX_TRIPLE_MARKS + 1) + "</text>");
+      } else {
+        out.push('<path class="tri" d="M' + f(cx) + " " + f(cy - 4) + " L" + f(cx + 3.5) + " " + f(cy) + " L" + f(cx) +
+          " " + f(cy + 4) + " L" + f(cx - 3.5) + " " + f(cy) + ' Z"/>');
+      }
+    }
+  });
+  ups.forEach(function (h) {
+    var cx = x(h.turn), cy = y(h.tier), text = h.tier + "本";
+    var w = (String(h.tier).length * 0.6 + 1) * 12.5;
+    var spots = [["middle", cx, cy - 8], ["middle", cx, cy + 16], ["start", cx + 6, cy + 4], ["end", cx - 6, cy + 4],
+                 ["middle", cx, cy - 22], ["middle", cx, cy + 30], ["start", cx + 6, cy - 10], ["end", cx - 6, cy - 10],
+                 ["start", cx + 6, cy + 18], ["end", cx - 6, cy + 18]];
+    var pick = spots.filter(function (sp) { return clear(labelBox(sp[0], sp[1], sp[2], w)); })[0] || spots[0];
+    obstacles.push(labelBox(pick[0], pick[1], pick[2], w));
+    out.push('<text class="lbl" x="' + f(pick[1]) + '" y="' + f(pick[2]) + '" text-anchor="' + pick[0] + '">' +
+      text + "</text>");
+    turnLabel(h.turn, true);
+  });
+  if (died) turnLabel(endTurn, true);
+  turnLabel(1, false);
+  turnLabel(endTurn, false);
+  out.push("</svg>");
+  return out.join("");
+}
+
+// A stat the way the game writes it: 355, 5.7K, 19K, 1.2M; rounded down, never more than four characters.
+function formatStat(value) {
+  var n = Math.max(0, int(value));
+  if (n < 1000) return String(n);
+  if (n < 1e4) return Math.floor(n / 100) / 10 + "K";
+  if (n < 1e6) return Math.floor(n / 1000) + "K";
+  if (n < 1e7) return Math.floor(n / 1e5) / 10 + "M";
+  if (n < 1e9) return Math.floor(n / 1e6) + "M";
+  return Math.min(9.9, Math.floor(n / 1e8) / 10) + "B";
+}
+
+// Chips written under a token: 金色 first, then the bonus keywords in the game's usual order. Printed-only
+// keywords (deathrattle, rally) are left out: a player who knows the minion knows them.
+var BONUS_KEYWORDS = [["taunt", "嘲讽"], ["divine_shield", "圣盾"], ["reborn", "复生"], ["windfury", "风怒"],
+                      ["venomous", "剧毒"], ["stealth", "潜行"]];
+
+function minionTags(minion) {
+  var m = minion || {};
+  var kws = Array.isArray(m.keywords) ? m.keywords : [];
+  return (m.golden ? [["golden", "金色"]] : []).concat(BONUS_KEYWORDS.filter(function (k) { return kws.indexOf(k[0]) >= 0; }));
+}
+
+
+// Gradients, the oval clip and the shield glow shared by every token, drawn once per card.
+var FALLBACK_TINTS = ["#2a2533", "#3a4a5a", "#3a3a5e", "#4a2a55", "#5a2a3a"];  // unknown, 1-2, 3-4, 5-6, 7
+var MINION_DEFS = '<svg class="mn-defs" width="0" height="0" aria-hidden="true"><defs>' +
+  '<clipPath id="mn-clip"><ellipse cx="30" cy="38" rx="26" ry="34.5"/></clipPath>' +
+  '<linearGradient id="mn-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/>' +
+  '<stop offset=".3" stop-color="#e3a826"/><stop offset=".52" stop-color="#fbe38a"/>' +
+  '<stop offset=".8" stop-color="#b07a10"/><stop offset="1" stop-color="#7a4f06"/></linearGradient>' +
+  FALLBACK_TINTS.map(function (c, k) {
+    return '<radialGradient id="mn-fb' + k + '" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="' + c +
+      '"/><stop offset="1" stop-color="#121018"/></radialGradient>';
+  }).join("") +
+  '<filter id="mn-shine" x="-20%" y="-20%" width="140%" height="140%">' +
+  '<feDropShadow dx="0" dy="0" stdDeviation="0.7" flood-color="#ffd24a" flood-opacity="0.8"/></filter>' +
+  "</defs></svg>";
+
+// Token geometry (view box 60x78): the art oval is centred at (30, 38) with radii 26 and 34.5 (3:4).
+var TAUNT_PLATE = "M0.5 14 L12 6 H48 L59.5 14 V48 Q59.5 68 30 78 Q0.5 68 0.5 48 Z";
+var ATTACK_GEM = "M9 56.5 Q10 56.5 11 57.6 L15.4 62.4 Q16.4 63.5 15.4 64.6 L11 69.4 Q10 70.5 9 70.5 " +
+  "Q8 70.5 7 69.4 L2.6 64.6 Q1.6 63.5 2.6 62.4 L7 57.6 Q8 56.5 9 56.5 Z";
+var HEALTH_DROP = "M51 55.5 C53.6 58.8 57.6 61.8 57.6 65.4 A6.6 6.6 0 0 1 44.4 65.4 C44.4 61.8 48.4 58.8 51 55.5 Z";
+var GOLD_EDGE = "#ffd75a";
+var ROW_GAP = 6;  // px between tokens; room for the divine-shield halo, which reaches past the view box
+var STAT_FONT = { 1: 14, 2: 14, 3: 12, 4: 10.5 };
+var STAT_BASELINE = { 14: 69, 12: 68.3, 10.5: 67.8 };  // digits centred on the gems (y 63.5)
+
+// Pixel width of one token for a card of the given width: seven fill the row, kept within 58-96 px.
+function tokenWidth(cardWidth) {
+  var content = num(cardWidth) - 2 * 12 - 2;  // card padding and border
+  var w = Math.floor((content - (MINIONS_PER_ROW - 1) * ROW_GAP) / MINIONS_PER_ROW);
+  return Math.max(58, Math.min(96, w));
+}
+
+// Id of the art to ask the server for (golden ids share the plain art), or "" when there is none to ask for.
+function artId(cardId) {
+  if (typeof cardId !== "string" || !CARD_ID_RE.test(cardId)) return "";
+  var id = cardId.replace(/_G$/, "");
+  if (!CARD_ID_RE.test(id) || Date.now() - (artFailedAt[id] || -Infinity) < ART_RETRY_MS) return "";
+  return id;
+}
+
+// A stat on its gem in the game's colours: green above the printed value, red for health below it,
+// white when equal or when the printed value is unknown. Longer numbers are smaller and nudged inwards.
+function statText(x, value, base, inward, isHealth) {
+  var n = int(value), text = formatStat(value);
+  var known = typeof base === "number" && isFinite(base);
+  var cls = !known ? "" : n > int(base) ? " mn-up" : isHealth && n < int(base) ? " mn-down" : "";
+  var size = STAT_FONT[text.length];
+  return '<text class="mn-num' + cls + '" x="' + (text.length >= 4 ? x + inward : x) + '" y="' + STAT_BASELINE[size] +
+    '" font-size="' + size + '" text-anchor="middle">' + text + "</text>";
+}
+
+// One minion drawn like a board minion in a 60x78 SVG, bottom to top: taunt plate, art in a tall oval, frame
+// (thin stone; golden: thick metal ring, inner line, two ornaments), divine-shield halo, timewarp mark,
+// dark translucent gems with the numbers. Below the SVG: chips naming 金色 and the bonus keywords.
+// The shield never touches the frame: a faint tint under it and a thin ring outside it, with a gap between.
+// The name is only an accessible label; its first two characters show when the art is missing.
+function minionToken(minion) {
+  var m = minion || {};
+  var name = m.name || m.card_id || "";
+  var kws = Array.isArray(m.keywords) ? m.keywords : [];
+  var golden = !!m.golden, taunt = kws.indexOf("taunt") >= 0, shield = kws.indexOf("divine_shield") >= 0;
+  var art = artId(m.card_id), tier = int(m.tier);
+  var tint = tier >= 7 ? 4 : tier >= 5 ? 3 : tier >= 3 ? 2 : tier >= 1 ? 1 : 0;
+  var cls = "mn" + (golden ? " mn-golden" : "") + (taunt ? " mn-taunt" : "") + (shield ? " mn-shield" : "") +
+    (art ? "" : " noart");
+  var s = '<div class="' + cls + '" role="img" aria-label="' + esc(name) + '">' +
+    '<svg class="mn-svg" viewBox="0 0 60 78" width="60" height="78" aria-hidden="true">';
+  if (taunt) {
+    s += golden
+      ? '<path class="mn-plate" d="' + TAUNT_PLATE + '" fill="#d6a632" stroke="#7a5208" stroke-width="1.5"/>' +
+        '<path d="M3.5 15 L13 8.5 H47" fill="none" stroke="#ffe58a" stroke-width="1"/>'
+      : '<path class="mn-plate" d="' + TAUNT_PLATE + '" fill="#6d675f" stroke="#2a2622" stroke-width="1.5"/>';
+  }
+  s += '<ellipse class="mn-fbg" cx="30" cy="38" rx="26" ry="34.5" fill="url(#mn-fb' + tint + ')"/>' +
+    '<text class="mn-fb" x="30" y="42.5" font-size="13" text-anchor="middle">' + esc(initials(name)) + "</text>";
+  if (art) {
+    s += '<image class="mn-img" href="/art/' + art + '.jpg" x="-8" y="0" width="76" height="76" clip-path="url(#mn-clip)"' +
+      " onerror=\"this.closest('.mn').classList.add('noart');artFailedAt['" + art + "']=Date.now()\"/>";
+  }
+  if (shield) s += '<ellipse class="mn-shield-tint" cx="30" cy="38" rx="26" ry="34.5" fill="rgba(255,232,140,0.08)"/>';
+  if (golden) {
+    s += '<ellipse class="mn-edge" cx="30" cy="38" rx="28.5" ry="37" fill="none" stroke="#2a1c00" stroke-width="1"/>' +
+      '<ellipse class="mn-ring" cx="30" cy="38" rx="26" ry="34.5" fill="none" stroke="url(#mn-gold)" stroke-width="4"/>' +
+      '<ellipse class="mn-inner" cx="30" cy="38" rx="23.5" ry="32" fill="none" stroke="#fff6c8" stroke-width="1"/>' +
+      '<path class="mn-wing" d="M1 45 q6 -2 8 5 q-3 5 -9 3 q4 -2 1 -8 z" fill="url(#mn-gold)" stroke="#5a3a04" stroke-width=".8"/>' +
+      '<path class="mn-wing" d="M59 45 q-6 -2 -8 5 q3 5 9 3 q-4 -2 -1 -8 z" fill="url(#mn-gold)" stroke="#5a3a04" stroke-width=".8"/>';
+  } else {
+    s += '<ellipse class="mn-edge" cx="30" cy="38" rx="27.5" ry="36" fill="none" stroke="#15121b" stroke-width="1"/>' +
+      '<ellipse class="mn-ring" cx="30" cy="38" rx="26" ry="34.5" fill="none" stroke="#8e877b" stroke-width="2"/>';
+  }
+  if (shield) {
+    s += '<ellipse class="mn-bubble" cx="30" cy="38" rx="31.5" ry="40" fill="none"' +
+      ' stroke="rgba(255,240,170,0.95)" stroke-width="1.4" filter="url(#mn-shine)"/>' +
+      '<path class="mn-bubble-hl" d="M0.4 24.3 Q4.4 10.7 14.3 3.4" fill="none" stroke="#fffbe6" stroke-width="2.2"' +
+      ' stroke-linecap="round"/>';
+  }
+  if (m.timewarp) {
+    s += '<path class="mn-tw" d="M50 1 H58 L54 5 Z M50 9 H58 L54 5 Z" fill="#d9b8ff" stroke="#2a1640"' +
+      ' stroke-width=".8" stroke-linejoin="round"/>';
+  }
+  var edge = golden ? 'stroke="' + GOLD_EDGE + '" stroke-width="1.5"' : null;
+  s += '<path class="mn-atk" d="' + ATTACK_GEM + '" fill="rgba(70,50,8,0.55)" ' +
+      (edge || 'stroke="rgba(255,214,90,0.6)" stroke-width="1"') + "/>" +
+    '<path class="mn-hp" d="' + HEALTH_DROP + '" fill="rgba(95,14,10,0.55)" ' +
+      (edge || 'stroke="rgba(255,120,100,0.6)" stroke-width="1"') + "/>" +
+    statText(9, m.atk, m.base_atk, 2, false) + statText(51, m.health, m.base_health, -2, true) + "</svg>";
+  var tags = minionTags(m);
+  if (tags.length) {
+    s += '<div class="mn-tags">' + tags.map(function (t) {
+      return '<span class="tag tag-' + t[0] + '">' + t[1] + "</span>";
+    }).join("") + "</div>";
+  }
+  return s + "</div>";
+}
+
+// duo: the record is against the player's team (the same for both players of a team), and the teammate has none.
+function headerChips(p, duo) {
+  var chips = int(p.tier) >= 1 ? ['<span class="chip tier">★ ' + int(p.tier) + "</span>"] : [];
+  if (int(p.triples) > 0) chips.push('<span class="chip">三连 ×' + int(p.triples) + "</span>");
+  if (!p.is_local && !(duo && p.is_teammate)) {
+    var r = p.record || {};
+    var won = int(r.won), lost = int(r.lost), tied = int(r.tied);
+    if (won + lost + tied === 0) {
+      chips.push('<span class="chip never">未交手</span>');
+    } else if (duo) {
+      chips.push('<span class="chip">对这一队：胜 ' + won + " 负 " + lost + (tied > 0 ? " 平 " + tied : "") + "</span>");
+    } else {
+      chips.push('<span class="chip win">胜 ' + won + "</span>", '<span class="chip loss">负 ' + lost + "</span>");
+      if (tied > 0) chips.push('<span class="chip tie">平 ' + tied + "</span>");
+    }
+  }
+  return '<div class="chips">' + chips.join("") + "</div>";
+}
+
+// A count stored with the board (tier, triples), or -1 when it is not a number.
+function boardCount(value) {
+  return typeof value === "number" && isFinite(value) ? Math.trunc(value) : -1;
+}
+
+// True when the opponent may have changed the board since it was seen: a higher tier or more triples
+// now than back then, or more than two turns ago.
+function boardStale(player, board) {
+  var p = player || {}, b = board || {};
+  var tier = boardCount(b.tier), triples = boardCount(b.triples);
+  return (tier >= 1 && int(p.tier) > tier) || (triples >= 0 && int(p.triples) > triples) || int(b.turns_ago) > 2;
+}
+
+// The teammate's last board is the one he last fought with (from the local side); the log has none of his
+// recruit phase.
+function boardSection(p, duo) {
+  var b = p.last_board;
+  if (!b) {
+    return '<div class="sec"><div class="sec-title">上次阵容</div><div class="muted">' +
+      (duo && p.is_teammate ? "还没上场战斗过" : "还没交过手") + "</div></div>";
+  }
+  var ago = int(b.turns_ago), tier = boardCount(b.tier);
+  var title = "上次阵容 · " + (ago === 0 ? "本回合" : ago + " 回合前") + (tier >= 1 ? " · 当时 " + tier + " 本" : "") +
+    (b.ghost ? " · 残影" : "");
+  var minions = (Array.isArray(b.minions) ? b.minions : []).slice()
+    .sort(function (a, c) { return num((a || {}).position) - num((c || {}).position); });
+  var hand = "";
+  if (b.hand_count != null) {  // how many, never which: the game does not show the cards
+    var n = Math.max(0, int(b.hand_count));
+    hand = '<span class="hand"><span class="cnt">手牌 ' + n + "</span>" +
+      new Array(Math.min(n, MAX_CARDBACKS) + 1).join('<span class="cardback"></span>') + "</span>";
+  }
+  var rows = "";
+  for (var k = 0; k < minions.length; k += MINIONS_PER_ROW) {
+    rows += '<div class="row">' + minions.slice(k, k + MINIONS_PER_ROW).map(minionToken).join("") + "</div>";
+  }
+  var stale = boardStale(p, b) ? '<span class="stale">可能已变</span>' : "";
+  return '<div class="sec"><div class="sec-title board-title"><span class="bt">' + esc(title) + "</span>" + stale + hand +
+    "</div>" + (rows ? MINION_DEFS + rows : '<div class="muted">空场</div>') + "</div>";
+}
+
+// Info card of one player. Never shows health, armor or place, and infers no combat result.
+// In duos the same card for each player: the opponents' record is against their team; the teammate's card says
+// so in the title and has no record.
+function renderCard(player, state) {
+  var p = player || {};
+  state = state || {};
+  var duo = isDuo(state);
+  var heroName = p.hero_name || p.hero || "未知英雄";
+  var deadTurn = p.dead && int(p.dead_turn) >= 1 ? int(p.dead_turn) : 0;
+  var html = '<div class="head">' + artBox("hero", p.hero, heroName) + '<div class="head-main">' +
+    '<div class="hname">' + esc(heroName) + (p.is_local ? "（你）" : duo && p.is_teammate ? "（队友）" : "") +
+    (p.dead ? '<span class="dead">已淘汰' + (deadTurn ? " · 第 " + deadTurn + " 回合" : "") + "</span>" : "") +
+    "</div>" + headerChips(p, duo) + "</div></div>" +
+    '<div class="sec curve"><div class="sec-title">升本曲线' + (tripleTurns(p.triple_history).length ? " · ◆ 三连" : "") +
+    "</div>" + tierCurveSvg(p.tier_history, state.turn, p.triple_history, deadTurn) + "</div>";
+  html += ratingSection(p, state);
+  if (!p.is_local) html += boardSection(p, duo);
+  if (state.phase === "combat") html += '<div class="note">战斗中：胜负在动画结束后更新</div>';
+  return html;
+}
+
+// Cards and badges are shown only in a game whose log is still being written.
+function overlayVisible(state) {
+  return !!(state && state.in_game) && num(state.log_idle_seconds) < STALE_LOG_SECONDS;
+}
+
+// The unplug button: drawn only during combat (the one time cutting the connection saves anything). The overlay
+// lets clicks through, so the shell reports each click and unplugHit says whether it landed on the button.
+function unplugShown(state) {
+  return overlayVisible(state) && state.phase === "combat";
+}
+function unplugRect(layout, w, h) {
+  var d = Math.max(48, 0.05 * num(h));
+  return { left: num(layout && layout.unplug_x) * num(w) - d / 2, top: num(layout && layout.unplug_y) * num(h) - d / 2,
+           w: d, h: d };
+}
+// The button is a circle: a hit is a click within its radius.
+function unplugHit(state, layout, w, h, x, y) {
+  if (!unplugShown(state)) return false;
+  var r = unplugRect(layout, w, h), dx = x - (r.left + r.w / 2), dy = y - (r.top + r.h / 2);
+  return dx * dx + dy * dy <= r.w * r.w / 4;
+}
+
+// A duos game (two-player teams): the duos leaderboard (slotRects, leaderboard) is used for cards and flags.
+// The odds sidecar skips duos and the next-next prediction is solo only: neither is drawn, and the status
+// line says so.
+function isDuo(state) {
+  return !!(state && state.mode === "duo");
+}
+
+var DUO_NOTICE = "双打模式：整轮胜率是估算";
+var DUO_NO_TIMEWARP = "时空扭曲牌没有双打统计";  // Firestone publishes no duos card file
+
+// Small tier flags just outside the top-right corner of each living player's slot but the local player's
+// (in duos the teammate's too).
+// Where the marks beside a portrait sit: a little below the top edge of its slot (a fraction of its height).
+var BADGE_DROP = 0.22;
+function badgeTop(r) {
+  return r.y + r.h * BADGE_DROP;
+}
+
+function renderBadges(state, layout, w, h) {
+  if (!overlayVisible(state)) return "";
+  var rects = slotRects(layout, w, h, isDuo(state));
+  return leaderboard(state, layout).slice(0, SLOT_COUNT).map(function (p, k) {
+    if (p.is_local || p.dead || int(p.tier) < 1) return "";
+    var r = rects[k];
+    return '<div class="badge" style="left:' + px(r.x + r.w) + ";top:" + px(badgeTop(r)) + '">' + int(p.tier) + "</div>";
+  }).join("");
+}
+
+// ---- leaderboard ratings of the opponents met (matched by name on this machine: a hint, never certain) ----
+
+// "9.2k" from 1000 up, else the number.
+function ratingK(value) {
+  var n = Math.max(0, int(value));
+  return n >= 1000 ? (Math.round(n / 100) / 10).toFixed(1) + "k" : String(n);
+}
+
+// A player's rating as the server gave it, checked: {state, basis, season, ratings (highest first), count,
+// short, floor, soloLast}; or null when there is none.
+var RATING_STATES = { unique: true, same_name: true, unranked: true, unknown: true };
+function ratingOf(player) {
+  var r = player && player.rating;
+  if (!r || typeof r !== "object" || Array.isArray(r) || !RATING_STATES[r.state]) return null;
+  function list(v) {
+    return (Array.isArray(v) ? v : []).filter(function (x) { return typeof x === "number" && isFinite(x) && x >= 0; })
+      .map(Math.trunc).sort(function (a, b) { return b - a; });
+  }
+  var ratings = list(r.ratings);
+  var hit = (r.state === "unique" || r.state === "same_name") && ratings.length > 0 &&
+    (r.basis === "current" || r.basis === "last");
+  if ((r.state === "unique" || r.state === "same_name") && !hit) return null;
+  return { state: r.state, basis: hit ? r.basis : "", season: int(r.season), ratings: ratings,
+           count: Math.max(ratings.length, int(r.count)), short: r.short === true, floor: int(r.floor),
+           soloLast: list(r.solo_last) };
+}
+
+// The tag beside a portrait: [text, class], or null (boards not here yet, or no name known).
+// 9.2k this season's rating; 上季 9.0k last season's final one; 8.1k–9.4k? several players of that name.
+function ratingBadge(player) {
+  var r = ratingOf(player);
+  if (!r || r.state === "unknown") return null;
+  if (r.state === "unranked") return ["未上榜", "rt-none"];
+  var hi = ratingK(r.ratings[0]), lo = ratingK(r.ratings[r.ratings.length - 1]);
+  var text = r.state === "unique" ? hi : (lo === hi ? hi : lo + "–" + hi) + "?";
+  return [(r.basis === "last" ? "上季 " : "") + text, (r.basis === "last" ? "rt-last" : "rt-now") + (r.short ? " rt-weak" : "")];
+}
+
+// Rating tags under the tier flags, for every opponent whose name is known (dead ones too: a ghost may still
+// be fought); and one line under the leaderboard summing up the lobby so far.
+function renderRatings(state, layout, w, h) {
+  if (!overlayVisible(state)) return "";
+  var rects = slotRects(layout, w, h, isDuo(state));
+  var html = leaderboard(state, layout).slice(0, SLOT_COUNT).map(function (p, k) {
+    var badge = p.is_local || p.is_teammate ? null : ratingBadge(p);
+    if (!badge) return "";
+    var r = rects[k];
+    return '<div class="rt-tag ' + badge[1] + '" style="left:' + px(r.x + r.w) + ";top:" + px(badgeTop(r) + 24) + '">' +
+      esc(badge[0]) + "</div>";
+  }).join("");
+  var lobby = lobbyText(state), last = rects[rects.length - 1];
+  if (lobby && last) {
+    html += '<div class="lobby" style="left:' + px(rects[0].x) + ";top:" + px(last.y + last.h + 8) + '">' + esc(lobby) + "</div>";
+  }
+  return html;
+}
+
+// "已见 5 人 · 3 人上季上榜 · 中位 8.4k", or "" when no opponent's name is known yet.
+function lobbyText(state) {
+  var l = state && state.lobby_ratings;
+  if (!overlayVisible(state) || !l || typeof l !== "object" || int(l.seen) < 1) return "";
+  var seen = int(l.seen), ranked = Math.min(seen, Math.max(0, int(l.ranked)));
+  var parts = ["已见 " + seen + " 人"];
+  if (!ranked) return parts.concat("都未上榜").join(" · ");
+  parts.push(ranked + (l.basis === "last" ? " 人上季上榜" : l.basis === "mixed" ? " 人上榜（含上季）" : " 人上榜"));
+  if (typeof l.median === "number" && isFinite(l.median) && l.median > 0) parts.push("中位 " + ratingK(l.median));
+  return parts.join(" · ");
+}
+
+var REGION_NAMES = { US: "美服", EU: "欧服", AP: "亚服" };
+
+// Where the numbers come from, for the card: region, day of the newest download, and that names are not unique.
+function ratingFooter(meta) {
+  var m = meta && typeof meta === "object" && !Array.isArray(meta) ? meta : {};
+  var parts = ["按昵称匹配官方排行榜" + (REGION_NAMES[m.region] ? "（" + REGION_NAMES[m.region] + "）" : "")];
+  var newest = 0;
+  (Array.isArray(m.boards) ? m.boards : []).forEach(function (b) {
+    if (b && typeof b.fetched_at === "number" && isFinite(b.fetched_at)) newest = Math.max(newest, b.fetched_at);
+  });
+  var day = newest > 0 ? monthDay(new Date(newest * 1000).toISOString()) : "";
+  if (day) parts.push(day + " 抓取");
+  if (m.stale === true) parts.push("离线缓存");
+  parts.push("昵称不唯一，仅供参考");
+  return parts.join(" · ");
+}
+
+// The card's rating section of an opponent; "" when ratings are off, and for the local player and the teammate
+// (their names are not in the log).
+function ratingSection(p, state) {
+  var meta = state && state.ratings_meta;
+  if (!meta || typeof meta !== "object" || p.is_local || p.is_teammate) return "";
+  var r = ratingOf(p), line;
+  if (!r) {
+    line = p.name ? "这个名字查不了分" : "交手之后才能查到分数";
+  } else if (r.state === "unknown") {
+    line = meta.loading === true ? "排行榜下载中，稍后显示" : "排行榜数据暂不可用";
+  } else if (r.state === "unranked") {
+    line = "未上榜：当前赛季榜和上赛季终榜上都没有这个昵称" + (r.floor > 0 ? "（上赛季上榜线 " + r.floor + " 分）" : "");
+  } else {
+    var where = r.basis === "last" ? "上赛季终榜" : "当前赛季";
+    var season = r.season > 0 ? "第 " + r.season + " 赛季" : "";
+    if (r.state === "unique") {
+      line = where + " <b>" + r.ratings[0] + "</b> 分" +
+        (r.basis === "last" ? "（" + (season ? season + "，" : "") + "不是现在的分数）" : "");
+    } else {
+      line = where + "上有 " + r.count + " 个同名玩家：<b>" + r.ratings.join("、") + "</b>" +
+        (r.count > r.ratings.length ? " 等" : "") + " 分";
+    }
+    if (r.short) line += " · 昵称很短，撞名的可能更大";
+  }
+  if (r && r.soloLast.length) line += " · 上赛季单排上榜：" + r.soloLast.join("、") + " 分";
+  return '<div class="sec"><div class="sec-title">排行榜分数</div><div class="rt-line">' + line + "</div>" +
+    '<div class="rt-foot">' + esc(ratingFooter(meta)) + "</div></div>";
+}
+
+var PICK_CALIB_HEIGHT = 64;  // height of the dashed box marking a hero tag (tags are about this tall)
+
+// Which boxes calibration draws solid when it is turned on: the duo boxes in a duos game, else the solo ones
+// (also out of a game). Fixed when calibration is turned on; the other kind is drawn faint and dashed beside it.
+function calibrationDuo(state) {
+  return isDuo(state) && !!(state && state.in_game);
+}
+
+function calibSlots(layout, w, h, duo, cls) {
+  return slotRects(layout, w, h, duo).map(function (r, k) {
+    var label = duo ? (r.team + 1) + (r.member ? "下" : "上") : String(k + 1);
+    return '<div class="' + cls + '" style="left:' + px(r.x) + ";top:" + px(r.y) + ";width:" + px(r.w) +
+      ";height:" + px(r.h) + '"><span>' + label + "</span></div>";
+  }).join("");
+}
+
+// Calibration boxes: solid, the leaderboard of the kind given (solo 1-8, or duos 1上 1下 … 4下); faint and
+// dashed, the other kind, to check it against a screenshot without being in such a game; and the hero tags.
+function renderCalibration(layout, w, h, duo) {
+  return calibSlots(layout, w, h, !!duo, "slot") + calibSlots(layout, w, h, !duo, "slot alt-slot") +
+    pickRects(layout, w, h, 4).map(function (r, k) {
+      return '<div class="slot pick-slot" style="left:' + px(r.x - r.w / 2) + ";top:" + px(r.y - PICK_CALIB_HEIGHT) +
+        ";width:" + px(r.w) + ";height:" + px(PICK_CALIB_HEIGHT) + '"><span>英雄 ' + (k + 1) + "</span></div>";
+    }).join("") +
+    (duo
+      ? '<div class="calib-banner">标定模式（双打）：实线框应套住左侧四队、每队上下两个头像；淡虚线是单人框，' +
+        "黄色虚线框是选英雄时数据标签的位置（Control+Option+L 关闭）</div>"
+      : '<div class="calib-banner">标定模式：实线框应套住左侧八个头像；淡虚线是双打框（四队、每队上下两个），' +
+        "黄色虚线框是选英雄时数据标签的位置（Control+Option+L 关闭）</div>");
+}
+
+// Card left edge and width (at least 620 px), kept inside the screen horizontally.
+function cardBox(layout, w) {
+  var margin = 4;
+  var width = Math.max(0, Math.min(Math.max(num(layout.card_w) * w, MIN_CARD_WIDTH), w - 2 * margin));
+  var left = Math.max(margin, Math.min(num(layout.card_x) * w, w - width - margin));
+  return { left: left, width: width };
+}
+
+// Card top: pinned to the top of the screen (so it never covers the game's own hover tooltip
+// beside the portrait), just below the odds bar when that is showing; kept inside the screen.
+function cardTop(layout, cardHeight, h, oddsBottom) {
+  var top = Math.max(num(layout.card_y) * h, num(oddsBottom) > 0 ? num(oddsBottom) + 6 : 0);
+  return Math.max(4, Math.min(top, h - num(cardHeight) - 4));
+}
+
+// Warning when the game stops writing the log mid-game (it has a size cap), or "".
+function staleLogText(state) {
+  var idle = num(state.log_idle_seconds);
+  if (!state.in_game || idle < STALE_LOG_SECONDS) return "";
+  return "日志已 " + Math.floor(idle / 60) + " 分钟没有更新，对局信息可能已过时";
+}
+
+// One-line status at the bottom left, or "" when all is well. In a duos game the duos notice is always
+// there, after any other message; in solo, the next-next opponent comes after any other message.
+function statusText(state, connected) {
+  if (!connected) return "与读日志的服务断开，正在重连…";
+  state = state || {};
+  var text = baseStatusText(state);
+  var extra = isDuo(state) ? (state.in_game ? DUO_NOTICE + "；" + DUO_NO_TIMEWARP : "") : nextNextText(state);
+  return text && extra ? text + " · " + extra : text || extra;
+}
+
+var NEXT_NEXT_MAX_TAGS = 4;   // more candidates than this say too little to mark each portrait
+var NEXT_NEXT_MAX_NAMES = 4;
+
+// The prediction of the local player's opponent in the next turn's combat, checked: {certain, ids, ghost,
+// names (id -> hero name)}, or null when there is none to show (no game on screen, duos, no data).
+function nextNext(state) {
+  if (!overlayVisible(state) || isDuo(state)) return null;
+  var nn = state.next_next;
+  if (!nn || typeof nn !== "object" || Array.isArray(nn)) return null;
+  var ids = [];
+  (Array.isArray(nn.candidates) ? nn.candidates : []).forEach(function (id) {
+    if (typeof id === "number" && Number.isInteger(id) && id >= 1 && id <= 8 && ids.indexOf(id) < 0) ids.push(id);
+  });
+  var ghost = nn.ghost_possible === true;
+  if (!ids.length && !ghost) return null;
+  var names = Object.create(null);
+  (Array.isArray(state.players) ? state.players : []).forEach(function (p) {
+    if (p && typeof p === "object") names[int(p.player_id)] = p.hero_name || p.hero || "";
+  });
+  (Array.isArray(nn.heroes) ? nn.heroes : []).forEach(function (h) {
+    if (h && typeof h === "object" && typeof h.hero_name === "string" && h.hero_name) names[int(h.player_id)] = h.hero_name;
+  });
+  return { certain: nn.certain === true && ids.length === 1 && !ghost, ids: ids, ghost: ghost, names: names };
+}
+
+// The status line's words on the next-next opponent, or "".
+function nextNextText(state) {
+  var nn = nextNext(state);
+  if (!nn) return "";
+  var names = nn.ids.map(function (id) { return String(nn.names[id] || "未知英雄"); });
+  var text;
+  if (nn.certain) {
+    text = "下下回合：" + names[0];
+  } else if (names.length) {
+    text = "下下回合可能：" + names.slice(0, NEXT_NEXT_MAX_NAMES).join("、") +
+      (names.length > NEXT_NEXT_MAX_NAMES ? "等 " + names.length + " 人" : "");
+  } else {
+    return "下下回合可能打残影";
+  }
+  return nn.ghost ? text + "，也可能打残影" : text;
+}
+
+// A tag beside each candidate's portrait, right of the tier flag: 下下回合 (gold) when certain, else 下下?
+// (grey outline). None for more than four candidates (the status line names them), and none while the
+// portraits cannot be matched to players.
+function renderNextNext(state, layout, w, h) {
+  var nn = nextNext(state);
+  if (!nn || !nn.ids.length || nn.ids.length > NEXT_NEXT_MAX_TAGS) return "";
+  var rects = slotRects(layout, w, h);
+  return leaderboard(state).slice(0, SLOT_COUNT).map(function (p, k) {
+    if (p.is_local || p.dead || nn.ids.indexOf(int(p.player_id)) < 0) return "";
+    var r = rects[k];
+    return '<div class="nn-tag ' + (nn.certain ? "nn-certain" : "nn-maybe") + '" style="left:' + px(r.x + r.w + 28) +
+      ";top:" + px(badgeTop(r)) + '">' + (nn.certain ? "下下回合" : "下下?") + "</div>";
+  }).join("");
+}
+
+function baseStatusText(state) {
+  if (state.log_status === "no_logs") return "没有找到炉石日志";
+  var stale = staleLogText(state);
+  if (stale) return stale;
+  if (state.problems && state.problems.length) return String(state.problems[0]);
+  return "";
+}
+
+// Whole percents for three shares that add up to exactly 100 (largest remainder; on equal remainders
+// the later share gets the point), or null when none of them is a positive number.
+function percentShares(values) {
+  var v = values.map(function (x) { x = num(x); return x > 0 ? x : 0; });
+  var total = v[0] + v[1] + v[2];
+  if (!(total > 0)) return null;
+  var exact = v.map(function (x) { return x * 100 / total; });
+  var out = exact.map(Math.floor);
+  var order = [0, 1, 2].sort(function (a, b) { return (exact[b] - out[b]) - (exact[a] - out[a]) || b - a; });
+  for (var k = 0, short = 100 - out[0] - out[1] - out[2]; k < short; k++) out[order[k % 3]] += 1;
+  return out;
+}
+
+// A probability in [0, 1], or -1 when the value is not one.
+function chance(value) {
+  return typeof value === "number" && isFinite(value) && value >= 0 && value <= 1 ? value : -1;
+}
+
+// "3–9" for a damage spread with integer p10 <= p90 in 0-999 ("6" when they are equal), or "".
+function damageRange(damage) {
+  var d = damage && typeof damage === "object" ? damage : {};
+  var ok = function (v) { return typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= 999; };
+  if (!ok(d.p10) || !ok(d.p90) || d.p10 > d.p90) return "";
+  return d.p10 === d.p90 ? String(d.p10) : d.p10 + "–" + d.p90;
+}
+
+// The combat odds bar: 胜/平/负 percentages, a bar split in the same proportions, the number of
+// simulations (or 结果确定 for a fight the simulator found fully determined), and notes on
+// unsupported or approximate positions and lethal chances, and the 10-90% damage spread of the
+// trials won (赢时打) and lost (输时掉) when the simulator gave one and that side does not show as 0%.
+// Empty outside a visible combat, and when any of the three probabilities is not a number in [0, 1].
+function renderOdds(state) {
+  var o = state && state.odds;
+  if (!o || typeof o !== "object" || state.phase !== "combat" || !overlayVisible(state)) return "";
+  // Duos: the odds are either for the whole round (an estimate: the partners in reserve are known only
+  // from the last time they were seen) or for the first pair of boards only; both are labelled so
+  var duo = isDuo(state);
+  if (duo !== (o.duo === true)) return "";
+  var wholeRound = duo && o.scope === "round";
+  var shares = [o.win, o.tie, o.loss];
+  if (!shares.every(function (v) { return chance(v) >= 0; })) return "";
+  var p = percentShares(shares);
+  if (!p) return "";
+  var sims = Math.max(0, int(o.sims));
+  var certain = sims === 1 && p.indexOf(100) >= 0;
+  // unsupported cards or a late start position: the numbers are a rough guide only, and are shown as such
+  // ... and so is a fight with a card whose text changed after its simulation was checked
+  var changed = (Array.isArray(o.changed) ? o.changed : []).filter(function (c) { return c && typeof c.name === "string" && c.name; });
+  var unsupported = (Array.isArray(o.unsupported) && o.unsupported.length > 0) || o.approx === true;
+  var unsure = unsupported || changed.length > 0;
+  var html = '<div class="odds-bar' + (unsure ? " unsure" : "") + '"><div class="o-row">' +
+    (duo ? '<span class="o-duo-tag">' + (wholeRound ? duoRoundTag(o) : "首发对决") + "</span>" : "") +
+    (unsure ? '<span class="o-warn-tag">可能不准</span>' : "") +
+    '<span class="o-win">胜 ' + p[0] + "%</span>" +
+    '<span class="o-tie">平 ' + p[1] + "%</span>" +
+    '<span class="o-loss">负 ' + p[2] + "%</span>" +
+    (certain && !unsure ? '<span class="o-sims">结果确定</span>' : sims > 0 ? '<span class="o-sims">模拟 ' + sims + " 次</span>" : "") +
+    "</div>" +
+    '<div class="o-meter"><i class="m-win" style="width:' + p[0] + '%"></i><i class="m-tie" style="width:' + p[1] +
+    '%"></i><i class="m-loss" style="width:' + p[2] + '%"></i></div>';
+  // no damage line for a side whose chance shows as 0%
+  // nor for an unsure fight (measured: only 63% of those land in the range, against 97% otherwise);
+  // and a ghost takes no damage, so winning against one is said in words
+  var ghost = !duo && fightsGhost(state, o);
+  var dealtRange = p[0] > 0 && !unsure && !ghost && !duo ? damageRange(o.damage_dealt) : "";
+  var takenRange = p[2] > 0 && !unsure && !duo ? damageRange(o.damage_taken) : "";
+  var spread = (dealtRange ? ["赢时打 " + dealtRange] : []).concat(takenRange ? ["输时掉 " + takenRange] : []);
+  if (ghost && p[0] > 0) spread.unshift("对手是残影，赢了也不掉血");
+  if (spread.length) html += '<div class="o-dmg">' + spread.join(" · ") + "</div>";
+  if (wholeRound) {
+    html += '<div class="o-note">' + duoReserveNote(o) + "</div>";
+    var f = o.front, fp = f && typeof f === "object" ? percentShares([f.win, f.tie, f.loss]) : null;
+    if (fp) html += '<div class="o-note">首发对决：胜 ' + fp[0] + "% · 平 " + fp[1] + "% · 负 " + fp[2] + "%</div>";
+  } else if (duo) {
+    html += '<div class="o-note">只算双方先上场的阵容谁能打赢，不含后上场的队友</div>';
+  }
+  if (unsure) {
+    if (changed.length) {
+      var names = changed.slice(0, 3).map(function (c) { return esc(c.name); }).join("、") + (changed.length > 3 ? "等" : "");
+      html += '<div class="o-warn">卡面在核对后改过：' + names + "，结果可能不准</div>";
+    }
+    if (unsupported) {
+      html += '<div class="o-warn">含模拟器不支持的随从，结果可能不准</div>' +
+        '<div class="o-note">例如成长值在开战前看不到的随从、依赖手牌的效果</div>';
+    }
+    return html + "</div>";  // no lethal chances: they would read as certain
+  }
+  var lethal = [], taken = chance(o.lethal_taken), dealt = chance(o.lethal_dealt);
+  if (taken >= 0.005 && !duo) lethal.push("被斩杀 " + (taken * 100).toFixed(1) + "%");
+  if (dealt >= 0.005 && !duo) lethal.push("斩杀对手 " + (dealt * 100).toFixed(1) + "%");
+  if (lethal.length) html += '<div class="o-note">' + lethal.join(" · ") + "</div>";
+  return html + "</div>";
+}
+
+// Duos, odds for the whole round. A partner still in reserve is known only from an earlier board: the
+// odds are an estimate ("估算") until nobody is left to come.
+function duoReserveAge(value) {
+  return typeof value === "number" && isFinite(value) && value >= 0 ? Math.floor(value) : -1;
+}
+function duoRoundTag(o) {
+  var pending = duoReserveAge(o.reserve_age_own) >= 0 || duoReserveAge(o.reserve_age_opp) >= 0;
+  return pending ? "整轮估算" : "整轮";
+}
+// What the estimate rests on: whose board in reserve is how old; or that every board is on the table.
+function duoReserveNote(o) {
+  var own = duoReserveAge(o.reserve_age_own), opp = duoReserveAge(o.reserve_age_opp);
+  var age = function (n) { return n === 0 ? "本回合的阵容" : " " + n + " 回合前的阵容"; };
+  var parts = [];
+  if (own >= 0) parts.push("己方后手按" + age(own));
+  if (opp >= 0) parts.push("对方后手按" + age(opp));
+  if (!parts.length) return "后手都已上场，按场上实际阵容计算";
+  return parts.join("，") + "估算" + (int(o.stage) > 1 ? "（已按场上阵容重算）" : "");
+}
+
+// Whether this fight's opponent is a ghost (an eliminated player's board): the board captured for
+// the opponent this very turn says so.
+function fightsGhost(state, odds) {
+  var id = int(odds && odds.opponent_player_id);
+  var players = state && Array.isArray(state.players) ? state.players : [];
+  return players.some(function (pl) {
+    var b = pl && pl.last_board;
+    return pl && int(pl.player_id) === id && id > 0 && b && b.ghost === true && int(b.turn) === int(state.turn);
+  });
+}
+
+// Where the odds bar goes: the centre of its top edge, in pixels.
+function oddsPosition(layout, w, h) {
+  return { left: num(layout.odds_x) * w, top: num(layout.odds_y) * h };
+}
+
+// Where the hero picks bar goes: the centre of its top edge, in pixels.
+function picksPosition(layout, w, h) {
+  return { left: num(w) / 2, top: num(layout.picks_y) * h };
+}
+
+var PERIOD_NAMES = { "last-patch": "最近补丁", "past-seven": "最近 7 天" };
+
+// A place in 1-8, or 0 when the value is not one.
+function placeValue(value) {
+  return typeof value === "number" && isFinite(value) && value >= 1 && value <= 8 ? value : 0;
+}
+
+// "1.7万局" from 10 000 games up, else "8123局" (sep goes before 万/局); "" when not a count.
+function gamesText(value, sep) {
+  if (typeof value !== "number" || !isFinite(value) || value < 0) return "";
+  var n = Math.floor(value);
+  return n >= 10000 ? (n / 10000).toFixed(1) + sep + "万局" : n + sep + "局";
+}
+
+// "12-06" (local date) from an ISO time, or "".
+function monthDay(iso) {
+  var d = typeof iso === "string" ? new Date(iso) : null;
+  if (!d || !isFinite(d.getTime())) return "";
+  var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+  return pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+}
+
+function heroPicksFooter(meta) {
+  if (!meta) return "英雄数据暂不可用";
+  var parts = ["数据来自 Firestone"];
+  if (meta.mode === "duo") parts.push("双打");
+  if (typeof meta.mmr === "number" && isFinite(meta.mmr) && meta.mmr > 0 && meta.mmr <= 100) parts.push("前 " + meta.mmr + "%");
+  if (Object.prototype.hasOwnProperty.call(PERIOD_NAMES, meta.period)) parts.push(PERIOD_NAMES[meta.period]);
+  var games = gamesText(meta.data_points, " ");
+  if (games) parts.push(games);
+  var day = monthDay(meta.updated);
+  if (day) parts.push(day + " 更新");
+  if (meta.stale === true) parts.push("离线缓存");
+  return parts.join(" · ");
+}
+
+var PICK_PLACES = 4;  // the hero choice screen has four places; fewer heroes are centred on them
+
+// Where each of count hero tags goes, in pixels: the centre x and bottom y (above the hero's portrait)
+// and the widest it may be. Fewer than four are centred on the middle of the four places, same spacing.
+function pickRects(layout, w, h, count) {
+  var n = typeof count === "number" && isFinite(count) ? Math.max(0, Math.floor(count)) : 0;
+  var first = num(layout.pick_first_x), step = num(layout.pick_step_x);
+  var out = [];
+  for (var k = 0; k < n; k++) {
+    out.push({ x: (first + (k + (PICK_PLACES - 1) / 2 - (n - 1) / 2) * step) * num(w),
+               y: num(layout.pick_y) * num(h), w: num(layout.pick_w) * num(w) });
+  }
+  return out;
+}
+
+// The hero choice: one tag above each offered hero (average place with a rank badge by conservative
+// estimate among the unlocked heroes with data, 1st in gold; pick/top 4/win rates; games), locked heroes
+// greyed with 未解锁, no data as 暂无数据; and the data source as a line at the bottom centre. No portraits
+// or names: the game shows them. Empty without hero choices or when the log has stopped.
+function renderHeroPicks(state, layout, w, h) {
+  var choices = state && Array.isArray(state.hero_choices) ? state.hero_choices : [];
+  if (!choices.length || !overlayVisible(state)) return "";
+  var m = state.hero_stats_meta;
+  var meta = m && typeof m === "object" && !Array.isArray(m) ? m : null;
+  var foot = '<div class="pk-foot">' + esc(heroPicksFooter(meta)) + "</div>";
+  if (!meta) return foot;
+  var rows = choices.map(function (c, k) {
+    c = c && typeof c === "object" ? c : {};
+    var s = c.stats && typeof c.stats === "object" ? c.stats : null;
+    var avg = s ? placeValue(s.avg_position) : 0;
+    return { k: k, s: avg ? s : null, avg: avg, cons: avg ? placeValue(s.conservative) : 0,
+             locked: c.locked === true, rank: 0 };
+  });
+  rows.filter(function (r) { return r.s && r.cons && !r.locked; })
+    .sort(function (a, b) { return a.cons - b.cons || a.avg - b.avg || a.k - b.k; })
+    .forEach(function (r, i) { r.rank = i + 1; });
+  var rects = pickRects(layout || {}, w, h, rows.length);
+  return rows.map(function (r, k) {
+    var box = rects[k];
+    var html = '<div class="pk-tag' + (r.locked ? " pk-locked" : "") + '" style="left:' + px(box.x) + ";top:" +
+      px(box.y) + ";max-width:" + px(box.w) + '">';
+    if (r.s) {
+      var rates = [["选 ", r.s.pick_rate], ["前四 ", r.s.top4_rate], ["吃鸡 ", r.s.win_rate]]
+        .filter(function (x) { return chance(x[1]) >= 0; })
+        .map(function (x) { return x[0] + Math.round(x[1] * 100) + "%"; });
+      var games = gamesText(r.s.games, "");
+      html += '<div class="pk-top">' +
+        (r.rank ? '<span class="hp-rank' + (r.rank === 1 ? " hp-gold" : "") + '">' + r.rank + "</span>" : "") +
+        '<span class="pk-avg">均 ' + r.avg.toFixed(2) + "</span></div>" +
+        (rates.length ? '<div class="pk-rates">' + rates.join(" · ") + "</div>" : "") +
+        (games ? '<div class="pk-games">' + games + "</div>" : "");
+    } else {
+      html += '<div class="hp-none">暂无数据</div>';
+    }
+    if (r.locked) html += '<div class="hp-lock">未解锁</div>';
+    return html + "</div>";
+  }).join("") + foot;
+}
+
+// "1.4万次" from 10 000 plays up, else "4890次"; "" when not a count.
+function playsText(value) {
+  if (typeof value !== "number" || !isFinite(value) || value < 0) return "";
+  var n = Math.floor(value);
+  return n >= 10000 ? (n / 10000).toFixed(1) + "万次" : n + "次";
+}
+
+// [text, colour class] of an impact: "−0.56" green, "+0.58" red, "±0.00" grey below 0.005 either way.
+function impactText(value) {
+  if (Math.abs(value) < 0.005) return ["±0.00", "tw-even"];
+  return value < 0 ? ["−" + (-value).toFixed(2), "tw-good"] : ["+" + value.toFixed(2), "tw-bad"];
+}
+
+function timewarpFooter(meta, duo) {
+  if (!meta) return duo ? DUO_NO_TIMEWARP : "时空扭曲数据暂不可用";
+  var parts = ["数据来自 Firestone"];
+  if (meta.mode === "duo") parts.push("双打");
+  if (typeof meta.mmr === "number" && isFinite(meta.mmr) && meta.mmr > 0 && meta.mmr <= 100) parts.push("前 " + meta.mmr + "%");
+  if (Object.prototype.hasOwnProperty.call(PERIOD_NAMES, meta.period)) parts.push(PERIOD_NAMES[meta.period]);
+  var day = monthDay(meta.updated);
+  if (day) parts.push(day + " 更新");
+  if (meta.stale === true) parts.push("离线缓存");
+  parts.push("影响值越小越好");
+  return parts.join(" · ");
+}
+
+var TIMEWARP_MAX_CELLS = 7;
+
+// The timewarped tavern bar: one cell per card on show in the order given (at most seven): art, name,
+// impact (average place after playing it minus that of the other games: green when it helps), the
+// average place, the number of plays (all for the whole game), and a rank badge by impact among the
+// cards with data (1st in gold). Empty without cards on show or when the log has stopped. There is no
+// pick rate in the data: none is shown.
+function renderTimewarp(state) {
+  var offers = state && Array.isArray(state.timewarp_offers) ? state.timewarp_offers : [];
+  if (!offers.length || !overlayVisible(state)) return "";
+  var m = state.timewarp_stats_meta;
+  var meta = m && typeof m === "object" && !Array.isArray(m) ? m : null;
+  var rows = offers.slice(0, TIMEWARP_MAX_CELLS).map(function (c, k) {
+    c = c && typeof c === "object" ? c : {};
+    var s = meta && c.stats && typeof c.stats === "object" ? c.stats : null;
+    var ok = s && placeValue(s.avg_position) && typeof s.impact === "number" && isFinite(s.impact);
+    return { c: c, k: k, s: ok ? s : null, rank: 0 };
+  });
+  rows.filter(function (r) { return r.s; })
+    .sort(function (a, b) { return a.s.impact - b.s.impact || a.k - b.k; })
+    .forEach(function (r, i) { r.rank = i + 1; });
+  var cellsHtml = rows.map(function (r) {
+    var c = r.c, name = c.name || c.card_id || "";
+    var html = '<div class="hp-cell">' +
+      (r.rank ? '<span class="hp-rank' + (r.rank === 1 ? " hp-gold" : "") + '">' + r.rank + "</span>" : "") +
+      artBox("tw-art", c.card_id, name) + '<div class="hp-name">' + esc(name) + "</div>";
+    if (meta) {
+      if (r.s) {
+        var impact = impactText(r.s.impact);
+        var sub = ["打出后均 " + r.s.avg_position.toFixed(2)];
+        var plays = playsText(r.s.played);
+        if (plays) sub.push(plays);
+        html += '<div class="tw-impact ' + impact[1] + '">影响 ' + impact[0] + "</div>" +
+          '<div class="hp-sub">' + sub.map(function (t) { return "<span>" + t + "</span>"; }).join("") + "</div>";
+      } else {
+        html += '<div class="hp-none">暂无数据</div>';
+      }
+    }
+    return html + "</div>";
+  }).join("");
+  return '<div class="hp-bar"><div class="hp-row">' + cellsHtml + '</div><div class="hp-foot">' +
+    esc(timewarpFooter(meta, isDuo(state))) + "</div></div>";
+}
+
+// ---- DOM ----
+
+if (typeof document !== "undefined") {
+  (function () {
+    var HIDE_DELAY_MS = 150;
+    var badgesEl = document.getElementById("badges");
+    var calibEl = document.getElementById("calib");
+    var cardEl = document.getElementById("card");
+    var statusEl = document.getElementById("status");
+    var oddsEl = document.getElementById("odds");
+    var picksEl = document.getElementById("picks");
+    var heroPicksEl = document.getElementById("heropicks");
+    var state = {};
+    var layout = DEFAULT_LAYOUT;
+    var connected = true;
+    var calibration = false;
+    var calibDuo = false;       // the kind drawn solid, fixed when calibration is turned on
+    var fromShell = false;      // once the shell reports the pointer, mousemove is ignored
+    var pointer = { x: -1, y: -1 };
+    var shownSlot = -1;
+    var hideTimer = null;
+    var cardHtml = "";  // last card markup: unchanged cards are not rebuilt (no image reloads)
+    var oddsHtml = "";
+    var picksHtml = "";
+    var heroPicksHtml = "";
+
+    function size() { return { w: window.innerWidth, h: window.innerHeight }; }
+
+    function drawCard() {
+      var s = size();
+      var p = shownSlot >= 0 && overlayVisible(state) ? playerForSlot(state, shownSlot, layout) : null;
+      var html = p ? renderCard(p, state) : "";
+      if (!html) { cardEl.classList.remove("on"); cardEl.innerHTML = cardHtml = ""; return; }
+      if (html !== cardHtml) cardEl.innerHTML = cardHtml = html;
+      var box = cardBox(layout, s.w);
+      cardEl.style.left = px(box.left);
+      cardEl.style.width = px(box.width);
+      cardEl.style.setProperty("--mn-w", px(tokenWidth(box.width)));
+      cardEl.classList.add("on");
+      var oddsBottom = oddsEl.classList.contains("on") ? oddsEl.getBoundingClientRect().bottom : 0;
+      cardEl.style.top = px(cardTop(layout, cardEl.offsetHeight, s.h, oddsBottom));
+    }
+
+    function drawAll() {
+      var s = size();
+      badgesEl.innerHTML = renderBadges(state, layout, s.w, s.h) + renderNextNext(state, layout, s.w, s.h) +
+        renderRatings(state, layout, s.w, s.h);
+      calibEl.innerHTML = calibration ? renderCalibration(layout, s.w, s.h, calibDuo) : "";
+      var text = statusText(state, connected);
+      statusEl.textContent = text;
+      statusEl.classList.toggle("on", text !== "");
+      var odds = renderOdds(state);  // shown for the whole combat, wherever the pointer is
+      if (odds !== oddsHtml) oddsEl.innerHTML = oddsHtml = odds;
+      oddsEl.classList.toggle("on", odds !== "");
+      var pos = oddsPosition(layout, s.w, s.h);
+      oddsEl.style.left = px(pos.left);
+      oddsEl.style.top = px(pos.top);
+      // the timewarped tavern bar; hero tags while choosing a hero (never both; if so, only the tavern)
+      var picks = renderTimewarp(state);
+      if (picks !== picksHtml) picksEl.innerHTML = picksHtml = picks;
+      var heroPicks = picks ? "" : renderHeroPicks(state, layout, s.w, s.h);
+      if (heroPicks !== heroPicksHtml) heroPicksEl.innerHTML = heroPicksHtml = heroPicks;
+      picksEl.classList.toggle("on", picks !== "");
+      var picksPos = picksPosition(layout, s.w, s.h);
+      picksEl.style.left = px(picksPos.left);
+      picksEl.style.top = px(picksPos.top);
+      drawUnplug();
+      drawCard();
+    }
+
+    function drawUnplug() {
+      var s = size(), el = document.getElementById("unplug"), r = unplugRect(layout, s.w, s.h);
+      el.style.left = px(r.left); el.style.top = px(r.top);
+      el.style.width = px(r.w); el.style.height = px(r.h);
+      el.className = (unplugShown(state) ? "on" : "") + (unplugHit(state, layout, s.w, s.h, pointer.x, pointer.y) ? " hot" : "");
+    }
+
+    function onPointer() {
+      var s = size();
+      drawUnplug();
+      var slot = slotAt(layout, s.w, s.h, pointer.x, pointer.y, isDuo(state));
+      if (slot >= 0) {
+        if (hideTimer !== null) { clearTimeout(hideTimer); hideTimer = null; }
+        if (slot !== shownSlot) { shownSlot = slot; drawCard(); }
+      } else if (shownSlot >= 0 && hideTimer === null) {
+        hideTimer = setTimeout(function () {
+          hideTimer = null;
+          shownSlot = -1;
+          drawCard();
+        }, HIDE_DELAY_MS);
+      }
+    }
+
+    // Called by the shell with screen points (top-left origin) and the screen size.
+    window.bgPointer = function (x, y, w, h) {
+      fromShell = true;
+      var s = size();
+      var inside = x >= 0 && y >= 0 && w > 0 && h > 0;
+      pointer = inside ? { x: x * s.w / w, y: y * s.h / h } : { x: -1, y: -1 };
+      onPointer();
+    };
+
+    // Called by the shell on every left click (same coordinates as bgPointer): true when it landed on the
+    // unplug button, and the shell then unplugs.
+    window.bgClick = function (x, y, w, h) {
+      var s = size();
+      if (!(w > 0 && h > 0)) return false;
+      return unplugHit(state, layout, s.w, s.h, x * s.w / w, y * s.h / h);
+    };
+
+    // A short notice from the shell (the unplug hotkey): shown for a few seconds, the newest replaces the last.
+    var noticeTimer = null;
+    window.bgNotice = function (text) {
+      var el = document.getElementById("notice");
+      if (!el) return;
+      el.textContent = String(text == null ? "" : text).slice(0, 80);
+      el.className = el.textContent ? "on" : "";
+      if (noticeTimer) clearTimeout(noticeTimer);
+      noticeTimer = setTimeout(function () { el.className = ""; }, 4000);
+    };
+
+    window.bgToggleCalibration = function () {
+      calibration = !calibration;
+      if (calibration) calibDuo = calibrationDuo(state);
+      drawAll();
+    };
+
+    // Without the shell (a normal browser), follow the real mouse.
+    document.addEventListener("mousemove", function (ev) {
+      if (fromShell) return;
+      pointer = { x: ev.clientX, y: ev.clientY };
+      onPointer();
+    });
+    document.documentElement.addEventListener("mouseleave", function () {
+      if (fromShell) return;
+      pointer = { x: -1, y: -1 };
+      onPointer();
+    });
+    window.addEventListener("resize", drawAll);
+
+    function fetchLayout() {
+      fetch("/layout", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (l) {
+        layout = mergeLayout(l);
+        drawAll();
+        onPointer();
+      }).catch(function () {});
+    }
+
+    function connect() {
+      var source = new EventSource("/events");
+      source.onmessage = function (ev) {
+        try { state = JSON.parse(ev.data) || {}; } catch (e) { return; }
+        connected = true;
+        drawAll();
+      };
+      source.onerror = function () {
+        connected = false;
+        drawAll();
+        if (source.readyState === 2) {  // closed for good: retry by hand
+          source.close();
+          setTimeout(connect, 2000);
+        }
+      };
+    }
+
+    drawAll();
+    fetchLayout();
+    setInterval(fetchLayout, 5000);
+    connect();
+  })();
+}
+if (typeof module !== "undefined") {
+  module.exports = {
+    unplugShown: unplugShown, unplugRect: unplugRect, unplugHit: unplugHit,
+    badgeTop: badgeTop,
+    slotRects: slotRects, slotAt: slotAt, playerForSlot: playerForSlot, renderCard: renderCard,
+    renderBadges: renderBadges, renderCalibration: renderCalibration, cardTop: cardTop, cardBox: cardBox,
+    mergeLayout: mergeLayout, statusText: statusText, tierCurveSvg: tierCurveSvg, minionToken: minionToken,
+    overlayVisible: overlayVisible, formatStat: formatStat, tokenWidth: tokenWidth, renderOdds: renderOdds,
+    oddsPosition: oddsPosition, boardStale: boardStale, renderHeroPicks: renderHeroPicks,
+    picksPosition: picksPosition, renderTimewarp: renderTimewarp, pickRects: pickRects,
+    renderNextNext: renderNextNext, nextNextText: nextNextText, calibrationDuo: calibrationDuo,
+    ratingK: ratingK, ratingBadge: ratingBadge, renderRatings: renderRatings, lobbyText: lobbyText,
+    ratingSection: ratingSection, ratingFooter: ratingFooter
+  };
+}
+</script>
+</body>
+</html>

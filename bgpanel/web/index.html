@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=360">
+<title>酒馆战棋面板</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { width: 360px; max-width: 100%; min-height: 100vh; background: #14161b; color: #e6e8ee;
+         font: 13px/1.45 -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; }
+  #conn { display: none; padding: 4px 10px; background: #5a3a12; color: #ffd9a0; font-size: 12px; }
+  #conn.on { display: block; }
+  header { padding: 10px 12px 8px; background: #1d2027; border-bottom: 1px solid #2c303a; }
+  header h1 { margin: 0; font-size: 15px; font-weight: 600; }
+  .note { margin-top: 4px; font-size: 12px; color: #9aa3b5; }
+  .status { margin-top: 4px; font-size: 12px; color: #ffd27a; }
+  .problem { margin-top: 4px; font-size: 12px; color: #ff8f8f; }
+  .player { border-bottom: 1px solid #23262e; }
+  .row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 7px 12px; cursor: pointer; }
+  .row:hover { background: #1a1d24; }
+  .player.next .row { background: #1f2430; }
+  .player.dead { opacity: 0.45; }
+  .mark { width: 14px; color: #ffcf5c; }
+  .hero { font-weight: 600; }
+  .dim { color: #9aa3b5; }
+  .detail { padding: 2px 12px 9px 26px; color: #c9ceda; }
+  .detail div { margin-top: 3px; }
+  .label { color: #9aa3b5; }
+  .golden { color: #ffd04d; }
+  .kw { color: #8fb8ff; font-size: 12px; }
+</style>
+</head>
+<body>
+<div id="conn">连接中断，正在重连…</div>
+<div id="app"></div>
+<script>
+"use strict";
+
+var KEYWORD_NAMES = {
+  taunt: "嘲讽", divine_shield: "圣盾", reborn: "复生", windfury: "风怒",
+  venomous: "剧毒", stealth: "潜行", deathrattle: "亡语", rally: "进击"
+};
+
+function esc(value) {
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function num(value) {
+  return typeof value === "number" && isFinite(value) ? value : 0;
+}
+
+function headerText(state) {
+  var players = state.players || [];
+  if (players.length === 0) return "等待对局开始";
+  if (!state.in_game) return "对局已结束";
+  var phase = state.phase === "combat" ? "战斗阶段" : state.phase === "recruit" ? "招募阶段" : "";
+  return "第 " + num(state.turn) + " 回合" + (phase ? " · " + phase : "");
+}
+
+function minionText(m) {
+  var text = (m.golden ? '<span class="golden">金</span>' : "") + esc(m.name || m.card_id) +
+    " " + num(m.atk) + "/" + num(m.health);
+  var kws = (m.keywords || []).map(function (k) { return KEYWORD_NAMES[k] || k; });
+  if (kws.length) text += ' <span class="kw">' + esc(kws.join(" ")) + "</span>";
+  if (m.timewarp) text += "⏳";
+  return text;
+}
+
+function summaryRow(p, isNext) {
+  var parts = ['<span class="mark">' + (isNext ? "▶" : "") + "</span>",
+               '<span class="hero">' + esc(p.hero_name || p.hero || "未知英雄") + "</span>"];
+  if (p.dead) {
+    parts.push('<span class="dim">已淘汰</span>');
+  }
+  var armor = num(p.armor);
+  parts.push("<span>血 " + num(p.health) + (armor > 0 ? "+甲 " + armor : "") + "</span>");
+  parts.push("<span>本 " + num(p.tier) + "</span>");
+  parts.push("<span>三连 " + num(p.triples) + "</span>");
+  var r = p.record || {};
+  var won = num(r.won), lost = num(r.lost), tied = num(r.tied);
+  if (won + lost + tied === 0) {
+    parts.push('<span class="dim">未交手</span>');
+  } else {
+    parts.push("<span>胜负 " + won + "-" + lost + (tied > 0 ? "-" + tied : "") + "</span>");
+  }
+  return parts.join("");
+}
+
+function detailRows(p) {
+  var rows = [];
+  var hist = p.tier_history || [];
+  if (hist.length === 0) {
+    rows.push('<span class="label">升本：</span>还在 ' + (num(p.tier) || 1) + " 本");
+  } else {
+    rows.push('<span class="label">升本：</span>' + hist.map(function (h) {
+      return esc(num(h.tier) + "本@" + num(h.turn));
+    }).join("&nbsp;&nbsp;"));
+  }
+  var b = p.last_board;
+  if (!b) {
+    rows.push('<span class="label">上次阵容：</span>还没交过手');
+  } else {
+    var ago = num(b.turns_ago);
+    var title = "上次阵容（" + (ago === 0 ? "本回合" : ago + " 回合前") + "）" + (b.ghost ? " · 残影" : "") + "：";
+    var minions = (b.minions || []).slice().sort(function (a, c) { return num(a.position) - num(c.position); });
+    rows.push('<span class="label">' + esc(title) + "</span>" +
+      (minions.length ? minions.map(minionText).join("，") : "空场"));
+  }
+  if (b && b.hand_count != null) {  // how many, never which: the game does not show the cards
+    rows.push('<span class="label">手牌：</span>' + num(b.hand_count) + " 张");
+  }
+  return rows.map(function (r) { return "<div>" + r + "</div>"; }).join("");
+}
+
+function sortPlayers(state) {
+  var next = state.next_opponent_id;
+  return (state.players || []).filter(function (p) { return !p.is_local; }).sort(function (a, b) {
+    var an = a.player_id === next ? 0 : 1, bn = b.player_id === next ? 0 : 1;
+    if (an !== bn) return an - bn;
+    var ap = num(a.place) || 99, bp = num(b.place) || 99;
+    return ap - bp || num(a.player_id) - num(b.player_id);
+  });
+}
+
+// Pure: state (+ optional {player_id: true/false} expand overrides) -> HTML string.
+function render(state, overrides) {
+  state = state || {};
+  overrides = overrides || {};
+  var html = ["<header><h1>" + esc(headerText(state)) + "</h1>"];
+  if (state.in_game && state.phase === "combat") {
+    html.push('<div class="note">战斗中：血量、名次和胜负在动画结束后更新</div>');
+  }
+  if (state.log_status === "no_logs") {
+    html.push('<div class="status">没有找到炉石日志，请确认日志已开启并重启游戏</div>');
+  } else if (state.log_status === "truncated") {
+    html.push('<div class="status">日志被截断，已重新读取</div>');
+  }
+  var idle = num(state.log_idle_seconds);
+  if (state.in_game && idle >= 180) {
+    html.push('<div class="status">日志已 ' + Math.floor(idle / 60) + " 分钟没有更新，对局信息可能已过时</div>");
+  }
+  (state.problems || []).forEach(function (t) {
+    html.push('<div class="problem">' + esc(t) + "</div>");
+  });
+  html.push("</header>");
+  sortPlayers(state).forEach(function (p) {
+    var isNext = p.player_id === state.next_opponent_id;
+    var open = overrides[p.player_id] !== undefined ? overrides[p.player_id] : isNext;
+    html.push('<div class="player' + (isNext ? " next" : "") + (p.dead ? " dead" : "") + '">' +
+      '<div class="row" data-pid="' + esc(p.player_id) + '">' + summaryRow(p, isNext) + "</div>" +
+      (open ? '<div class="detail">' + detailRows(p) + "</div>" : "") + "</div>");
+  });
+  return html.join("");
+}
+
+if (typeof document !== "undefined") {
+  (function () {
+    var app = document.getElementById("app");
+    var conn = document.getElementById("conn");
+    var state = {};
+    var overrides = {};
+    var source = null;
+    var gameIndex = null;
+
+    function draw() { app.innerHTML = render(state, overrides); }
+
+    app.addEventListener("click", function (ev) {
+      var row = ev.target.closest(".row");
+      if (!row) return;
+      var pid = Number(row.getAttribute("data-pid"));
+      var p = (state.players || []).filter(function (x) { return x.player_id === pid; })[0];
+      var current = overrides[pid] !== undefined ? overrides[pid] : (p && pid === state.next_opponent_id);
+      overrides[pid] = !current;
+      draw();
+    });
+
+    function connect() {
+      source = new EventSource("/events");
+      source.onmessage = function (ev) {
+        try { state = JSON.parse(ev.data); } catch (e) { return; }
+        conn.classList.remove("on");
+        if (state.game_index !== gameIndex) { gameIndex = state.game_index; overrides = {}; }
+        draw();
+      };
+      source.onerror = function () {
+        conn.classList.add("on");
+        if (source.readyState === 2) {  // closed for good: retry by hand
+          source.close();
+          setTimeout(connect, 2000);
+        }
+      };
+    }
+    draw();
+    connect();
+  })();
+}
+if (typeof module !== "undefined") module.exports = { render: render };
+</script>
+</body>
+</html>

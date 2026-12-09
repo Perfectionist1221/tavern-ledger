@@ -1,0 +1,46 @@
+[package]
+name = "bgsim"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+description = "Combat odds sidecar for bgpanel: Power.log lines in, JSON odds out (wraps cinder-hs)"
+publish = false
+
+[[bin]]
+name = "bgsim"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = "1"
+# cinder-hs (GPL-3.0): a copy of upstream commit f43b1499d2f421c34e0d45a49f8be2d524e5d130 with our
+# patches, listed in vendor/cinder-hs/PATCHES.md.
+bg-card-db = { path = "vendor/cinder-hs/bg-card-db" }
+bg-state-engine = { path = "vendor/cinder-hs/bg-state-engine" }
+bg-sim-core = { path = "vendor/cinder-hs/bg-sim-core" }
+
+# The vendored crates inherit these fields from their workspace; the values are those of the upstream
+# workspace root (vendor/cinder-hs/Cargo.toml.upstream), so the vendored Cargo.toml files stay verbatim.
+[workspace]
+members = [".", "vendor/cinder-hs/bg-card-db", "vendor/cinder-hs/bg-state-engine", "vendor/cinder-hs/bg-sim-core"]
+default-members = ["."]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.88"
+version = "0.1.0-beta.5"
+
+[workspace.dependencies]
+anyhow = "1"
+bincode = { version = "2", features = ["serde"] }
+memchr = "2"
+rand_core = "0.9"
+rand_xoshiro = "0.7"
+rayon = "1"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

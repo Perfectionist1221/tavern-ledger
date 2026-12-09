@@ -1,0 +1,97 @@
+# card id	note appended to the card's basis in COVERAGE.md (how it was implemented, what is unchecked).
+BG32_822_G	金色按自身 TAG_SCRIPT_DATA_NUM_1/2 取值（不乘 2），未见实战样本（PATCHES #10）
+BG34_Giant_041_G	仅按卡面：金色触发两次（PATCHES #11）
+BG31_HERO_802pt_G	仅按卡面：金色按自身 TAG_SCRIPT_DATA_NUM_2 取值，缺省 4（PATCHES #13）
+BG31_HERO_802pt1	拦截机大小取 TAG_SCRIPT_DATA_NUM_2（缺省 7/7，或 7 加 NUM_1）；同场每召唤一架此后 +7/+7，步幅按 Firestone 模拟器（规则参考，未复制代码），存档里从未召唤过拦截机（PATCHES #28，rulings 第 9 条）
+BG31_HERO_802pt1_G	同上，缺省 14/14、每次 +14/+14（PATCHES #28）
+BG31_HERO_802pt5_G	仅按卡面：金色 +10（PATCHES #13）
+BG37_Giant_820_G	仅按卡面：金色每次 +6（PATCHES #14）
+BG34_Giant_342	开战目标（右边紧邻的亡灵）有实战样本（20261206-204011_game14 第 13 回合）；"复生时具有所有生命值和附加效果"的数值部分仅按卡面（PATCHES #15）
+BG34_Giant_342_G	仅按卡面：两侧的亡灵（PATCHES #15）
+BG34_Giant_331_G	仅按卡面：两侧都触发（PATCHES #15）
+BG26_055e	召唤物身份有实战样本（20261206-204011_game14 第 10 回合召唤 BG37_Giant_822）；开战时就带着这条附魔的场次存档里没有（PATCHES #17）
+BG26_055_Ge	仅按卡面（PATCHES #17）
+BG25_005	仅按卡面（PATCHES #18）
+BG25_005_G	仅按卡面（PATCHES #18）
+BG34_Giant_609	仅按卡面（PATCHES #18）
+BG34_Giant_609_G	仅按卡面（PATCHES #18）
+BG34_Giant_202	仅按卡面（PATCHES #18）
+BG34_Giant_202_G	仅按卡面（PATCHES #18）
+BG26_RLK_824	仅按卡面（PATCHES #18）
+BG26_tt_004	仅按卡面（PATCHES #18）
+BG26_GIL_513	仅按卡面（PATCHES #18）
+BG_RLK_957	仅按卡面（PATCHES #18）
+BG28_304	仅按卡面（PATCHES #18）
+BG28_304_G	仅按卡面（PATCHES #18）
+BGS_012	仅按卡面与用户裁定：原始版＝普通版基础身材，金色机械也召普通版（rulings 第 7 条，PATCHES #19、#31）
+TB_BaconUps_087	同上，4 个（PATCHES #31）
+BG34_Giant_017	仅按卡面与用户裁定：手牌没有随从牌则无效果；满场时 +7/+7 仍加到手牌上，只是不召唤（rulings 第 8 条，PATCHES #30）
+BG34_Giant_017_G	同上，+14/+14（PATCHES #30）
+BG29_991	仅按卡面（PATCHES #20）
+BG29_991_G	仅按卡面（PATCHES #20）
+BG34_143	仅按卡面：目标是随机 2 个友方鱼人，不含戏剧鱼人（rulings 第 9 条，PATCHES #29）
+BG34_143_G	仅按卡面：同上，重复两次（PATCHES #29）
+BG31_HERO_811t4	仅按卡面（PATCHES #21）
+BG31_HERO_811t4_G	仅按卡面（PATCHES #21）
+BG31_HERO_811t7	仅按卡面（PATCHES #21）
+BG31_HERO_811t7_G	仅按卡面（PATCHES #21）
+BG31_HERO_811t2	仅按卡面（PATCHES #21）
+BG31_HERO_811t2_G	仅按卡面（PATCHES #21）
+BG31_HERO_811t5	仅按卡面（PATCHES #21）
+BG31_HERO_811t5_G	仅按卡面（PATCHES #21）
+BG31_HERO_811t6	仅按卡面（PATCHES #21）
+BG31_HERO_811t6_G	仅按卡面（PATCHES #21）
+BG31_HERO_811t10	仅按卡面（PATCHES #21）
+BG31_HERO_811t10_G	仅按卡面（PATCHES #21）
+BG33_300	仅按卡面（PATCHES #21）
+BG33_300_G	仅按卡面（PATCHES #21）
+BG34_Giant_321	仅按卡面（PATCHES #21）
+BG34_Giant_321_G	仅按卡面（PATCHES #21）
+BG37_Giant_894	仅按卡面：亡语数值的"提升"没有找到日志标签，按卡面 +2/+2（PATCHES #21）
+BG37_Giant_894_G	仅按卡面：同上，+4/+4（PATCHES #21）
+BG33_115	仅按卡面（PATCHES #22）
+BG33_115_G	仅按卡面（PATCHES #22）
+BG37_321e	复制来的亡语按被复制的牌的规则；20261206-213315_game4 第 10 回合、20261206-220026_game5 第 9、11 回合复制的招募阶段亡语见 PATCHES #23
+BG36_848	原始版复制按用户裁定改为普通版基础身材（rulings 第 7 条，PATCHES #31）；存档里没有复仇过
+BG36_848_G	同上，2 张（PATCHES #31）
+BG30_MagicItem_952e	缤纷冰灵的大小按玩家实体的 BACON_ELEMENTALS_PLAYED_THIS_GAME（2878）计（PATCHES #32）；存档里没有出现过冰霜球瓶
+BG31_HERO_801pt	仅按 Firestone 模拟器的规则（规则参考，未复制代码）：升级都在附魔上，存档里没有出现过战列巡航舰（PATCHES #33）
+BG31_HERO_801pt_G	同上，金色与普通相同处理（PATCHES #33）
+BG31_HERO_801ptce	每个加农炮附魔按自己的 NUM_1 打一发，目标是最大生命值最高的敌方随从（并列随机），它死了才换目标；带导弹仓（BACON_YAMATO_CANNON=1 或 ptie）时每个打两发。多门炮、多艘舰的合并方式 Firestone 作者也不确定（PATCHES #33）
+BG31_HERO_801ptde	进击：所有弹道附魔 NUM_1 之和，只加攻击力（PATCHES #33）
+BG31_HERO_801ptee	亡语：所有反应堆附魔 NUM_1 之和，给最左边的存活随从 +X/+X（PATCHES #33）
+BG31_HERO_801ptje	复生时具有阵亡时的攻击力与全部生命值、保留附魔（与时空扭曲魔巫同一实现，PATCHES #15、#33）
+BG31_HERO_801ptie	导弹仓的标记附魔，等同战舰的 BACON_YAMATO_CANNON（PATCHES #33）
+BG28_603e	仅按卡面：亡语召唤一只 2/2 甲虫（享受甲虫加成）；存档里没有出现过（PATCHES #34）
+BG27_556	召唤位置在 Forager 右边紧邻，Forager 离场后待召唤作废（规则参考 Firestone，PATCHES #38）；手牌身份按 2026-12-07 用户决定使用日志
+BG34_Giant_074t	船员按 CREATOR 回查（规则参考 Firestone），存档里没有上场样本；船员身份未知时报告（PATCHES #39）
+BG34_Giant_074t_G	同上（PATCHES #39）
+BG34_Giant_332	剩余次数取 TAG_SCRIPT_DATA_NUM_1（规则参考 Firestone），存档里没有上场样本（PATCHES #40）
+BG34_Giant_332_G	同上，缺省 2 次（PATCHES #40）
+BG37_510_G	第 4 轮修正：金色复仇触发两次，第二次重新选目标，都在亡语结算之前（PATCHES #45；用户确认，rulings 第 13 条）
+BG37_018_G	第 4 轮修正：金色召唤金色自动机；20261206-201425_game13 第 10 回合实战创建的是 BG_TTN_401_G（PATCHES #46）
+BG26_RLK_833	第 4 轮修正：小鸡是亡灵兼野兽（PATCHES #47）
+BG34_Giant_042	第 4 轮新实现：变成左边随从的复制（PATCHES #48，用户确认，rulings 第 14 条）；此前覆盖度表误列为已实现
+BG34_Giant_042_G	第 4 轮新实现：变成左边随从的金色复制，金色版没有实战样本（PATCHES #48）
+BG25_032	第 4 轮修正：随机目标每次模拟各自随机（PATCHES #49）
+BG25_032_G	同上（PATCHES #49）；"触发两次"的两次各自独立选目标
+BG37_888	任何友方随从获得额外关键词都触发；简体中文卡面写"友方元素"，其他语言写"友方随从"（用户确认，rulings 第 11 条）
+BG37_887	同上（用户确认，rulings 第 11 条）
+BG37_888_G	"触发两次"按一次 +12/+12 结算（只在"每次获得属性值"类监听上与两次 +6/+6 有差别）
+BG37_887_G	"触发两次"按一次 +6/+8 结算
+BG34_PreMadeChamp_004	加成取开战时的 TAG_SCRIPT_DATA_NUM_1/2；战斗中每施放一次法术提升 +3/+2（金色 +6/+4），只在这场战斗内（PATCHES #50；用户确认，rulings 第 12 条；幅度未确认，questions 第 13 条）
+BG34_PreMadeChamp_004_G	同上
+BG34_175	效果只在磁力吸附时触发；本赛季卡池里没有会在战斗中磁力吸附的牌（埃匹希斯卫士不在卡池），战斗中无效果，没有单元测试
+BG34_175_G	同上
+BG23_017	第 5 轮修正：鲜血宝石额外 +1/+1（上游是 +2/+1，PATCHES #51）
+BG23_017_G	第 5 轮修正：鲜血宝石额外 +2/+2（上游是 +4/+2，PATCHES #51）
+BG26_800_G	第 5 轮修正：召唤四只 0/1 豹宝宝（上游是两只 0/2，PATCHES #51；questions 第 17 条）
+BG36_360t4	第 5 轮新实现：自带的圣盾承受 3 次伤害才破（PATCHES #52）；复生回来的圣盾仍按一次算
+BG36_360_Gt4	第 5 轮新实现：自带的圣盾承受 4 次伤害才破（PATCHES #52）
+BG31_999	第 5 轮修正：亡语召回的复制保留被消灭时的关键词和附加的亡语（PATCHES #53）
+BG31_999_G	同上，两侧各一个
+BG35_604_G	第 5 轮修正：召唤的两只下水道老鼠是金色（PATCHES #54）
+TB_BaconShop_HERO_33_Buddy	"你的融合怪"按任何全类型随从算（上游做法；questions 第 15 条）
+TB_BaconShop_HERO_33_Buddy_G	同上，获得双倍
+BG21_015_G	战斗中获得的属性值当场翻倍（上游与 Firestone 的做法；questions 第 16 条）
+BG37_042_G	使命每场战斗从 18 开始计，没有读跨回合的进度（questions 第 18 条）
