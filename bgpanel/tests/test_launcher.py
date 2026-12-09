@@ -93,3 +93,17 @@ def test_update_runs_the_script_only_when_behind_and_clean(tmp_path):
     boom = lambda cmd, **k: (_ for _ in ()).throw(subprocess.TimeoutExpired(cmd, 1))
     assert launcher_mod.update(tmp_path, check=state(1, False), run=boom) == "failed: TimeoutExpired"
     assert launcher_mod.update(tmp_path, check=lambda repo: 1 / 0, run=run) == "failed: ZeroDivisionError"
+
+
+def test_update_of_an_installed_package_runs_the_installer_in_update_mode(tmp_path):
+    ran = []
+    def run(cmd, **kwargs):
+        ran.append(cmd)
+        return subprocess.CompletedProcess(cmd, 0, stdout="已更新到 v2\n", stderr="")
+    launcher_mod.LOG_PATH = tmp_path / "launcher.log"
+    package = lambda repo: {"behind": 1, "dirty": False, "branch": "最新发布", "subjects": [], "release": "v2",
+                            "installed": "v1"}
+    assert launcher_mod.update(tmp_path, check=package, run=run) == "updated"
+    assert ran == [["/bin/bash", str(tmp_path / "install.sh"), "--update"]]
+    current = lambda repo: {**package(repo), "behind": 0, "release": "v1"}
+    assert launcher_mod.update(tmp_path, check=current, run=run) == "current" and len(ran) == 1

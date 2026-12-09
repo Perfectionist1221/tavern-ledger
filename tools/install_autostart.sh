@@ -22,7 +22,9 @@ if [ "${1:-}" = "--uninstall" ]; then
 fi
 
 # The Python that will run the panel: the checkout's own environment when it has one.
-if [ -x "$REPO/bgpanel/.venv/bin/python" ]; then
+if [ -x "$REPO/python/bin/python3" ]; then      # 安装包自带的
+  PYTHON="$REPO/python/bin/python3"
+elif [ -x "$REPO/bgpanel/.venv/bin/python" ]; then
   PYTHON="$REPO/bgpanel/.venv/bin/python"
 else
   PYTHON="$(command -v python3 || true)"

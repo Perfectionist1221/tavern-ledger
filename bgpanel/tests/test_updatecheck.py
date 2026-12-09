@@ -138,3 +138,53 @@ def test_update_script_stops_on_local_changes_and_without_an_upstream(with_scrip
     assert (clone / "a.txt").read_text(encoding="utf-8") == "mine\n"
     done = run_update(origin)
     assert done.returncode == 1 and "没有对应的远端分支" in done.stderr
+
+
+# ---- an installed package: its VERSION against the latest release ----
+
+class _Response:
+    def __init__(self, url):
+        self._url = url
+    def geturl(self):
+        return self._url
+    def __enter__(self):
+        return self
+    def __exit__(self, *exc):
+        return False
+
+
+def test_installed_version_is_read_only_from_a_package_not_from_a_checkout(tmp_path, repos):
+    _, clone = repos
+    assert updatecheck.installed_version(tmp_path) is None                 # no VERSION
+    (tmp_path / "VERSION").write_text("v20261209-abc1234\n", encoding="utf-8")
+    assert updatecheck.installed_version(tmp_path) == "v20261209-abc1234"
+    (clone / "VERSION").write_text("v1\n", encoding="utf-8")
+    assert updatecheck.installed_version(clone) is None                    # a git checkout
+    for bad in ("", "a b", "x" * 81, "v1\x00"):
+        (tmp_path / "VERSION").write_text(bad, encoding="utf-8")
+        assert updatecheck.installed_version(tmp_path) is None
+
+
+def test_latest_release_is_the_tag_github_redirects_to():
+    base = "https://github.com/o/r/releases"
+    opened = []
+    def opener(url):
+        return lambda request: opened.append((request.full_url, request.get_method())) or _Response(url)
+    assert updatecheck.latest_release(base + "/latest", opener(base + "/tag/v20261209-abc1234")) == "v20261209-abc1234"
+    assert opened == [(base + "/latest", "HEAD")]
+    assert updatecheck.latest_release(base + "/latest", opener(base)) is None            # no release yet
+    assert updatecheck.latest_release(base + "/latest", opener(base + "/tag/a/b")) is None
+    assert updatecheck.latest_release(base + "/latest", lambda request: 1 / 0) is None    # no network
+
+
+def test_a_package_is_behind_when_a_newer_release_is_out(tmp_path):
+    (tmp_path / "VERSION").write_text("v1\n", encoding="utf-8")
+    same = updatecheck.check(tmp_path, latest=lambda: "v1")
+    assert same["behind"] == 0 and same["dirty"] is False and updatecheck.message(same) == ""
+    newer = updatecheck.check(tmp_path, latest=lambda: "v2")
+    assert (newer["behind"], newer["release"], newer["installed"]) == (1, "v2", "v1")
+    text = updatecheck.message(newer)
+    assert "v2" in text and "v1" in text and "自动更新" in text and "update.sh" not in text
+    assert updatecheck.check(tmp_path, latest=lambda: None) is None                       # cannot be told
+    asked = []
+    assert updatecheck.check(tmp_path, fetch=False, latest=lambda: asked.append(1))["behind"] == 0 and asked == []

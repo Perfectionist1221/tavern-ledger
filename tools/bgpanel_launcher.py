@@ -4,8 +4,10 @@
 Runs in the background all the time (installed as a login item by tools/install_autostart.sh). Every
 few seconds it looks whether Hearthstone is running:
 
-- Hearthstone has just started: bring the checkout up to date (tools/update.sh, only when the remote
-  has something new; skipped when there are local changes or no network), then start the panel.
+- Hearthstone has just started: bring this copy up to date, then start the panel. A git checkout
+  uses tools/update.sh (only when the remote has something new; skipped when there are local
+  changes); an installed package downloads the newest release (install.sh --update). No network:
+  the panel is started as it is.
 - Hearthstone has quit: stop the panel.
 
 It never touches the game. What it does is written to ~/Library/Logs/bgpanel/launcher.log; an update
@@ -70,7 +72,10 @@ def update(repo: Path = REPO, check=updatecheck.check, run=subprocess.run) -> st
             return "current"
         if found["dirty"]:
             return "skipped: 本地有未提交的改动"
-        done = run(["/bin/bash", str(repo / "tools" / "update.sh")], capture_output=True, text=True,
+        # a checkout pulls and rebuilds; an installed package downloads the newest one
+        script = ([str(repo / "install.sh"), "--update"] if found.get("release")
+                  else [str(repo / "tools" / "update.sh")])
+        done = run(["/bin/bash", *script], capture_output=True, text=True,
                    timeout=UPDATE_TIMEOUT_SECONDS, stdin=subprocess.DEVNULL)
         for line in (done.stdout + done.stderr).splitlines():
             log("  update.sh: " + line)

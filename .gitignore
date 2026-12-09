@@ -5,3 +5,4 @@ bgpanel/tests/fixtures/real/
 bgpanel/shell/build/
 .venv/
 simsidecar/target/
+dist/

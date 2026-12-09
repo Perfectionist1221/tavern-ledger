@@ -121,9 +121,21 @@ macOS 上的炉石传说酒馆战棋浮层。只读游戏写在本机的日志�
 | `docs/` | 对手预测所依据的匹配规律 |
 | `tools/` | 更新、自动启动与拔线的脚本 |
 
-## 准备
+## 安装
 
-第一次安装、想照着一步步做的话，看 [安装说明](INSTALL.zh-CN.md)。下面是要点。
+Apple 芯片的 Mac（macOS 13 或更新）上，打开"终端"粘贴这一行：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Perfectionist1221/tavern-ledger/main/install.sh | bash
+```
+
+等一两分钟，然后打开炉石就行。**之后不用再开终端**：开炉石插件自动出现，有新版本自己更新，关炉石它自己退出。
+
+这条命令下载编译好的程序（不需要另装 Xcode、Python、Rust），打开炉石的游戏日志，装上随炉石启动的登录项；不需要管理员权限。细节、校准位置的方法和卸载见 [安装说明](INSTALL.zh-CN.md)。
+
+## 从源码安装
+
+Intel 的 Mac，或者想自己改代码时用。照着一步步做的版本在 [安装说明](INSTALL.zh-CN.md) 里，下面是要点。
 
 1. **打开游戏日志。** 在 `~/Library/Preferences/Blizzard/Hearthstone/log.config` 里启用 `Power`（需要 `Verbose=True`）、`LoadingScreen`、`Gameplay`。在 `/Applications/Hearthstone/client.config` 里写入下面两行，取消单个日志文件的大小上限，否则一局打到一半日志就停了：
 
@@ -148,7 +160,9 @@ macOS 上的炉石传说酒馆战棋浮层。只读游戏写在本机的日志�
 
    没有编译胜率程序时，其余功能照常工作，只是不显示胜率。
 
-## 运行
+## 手动运行（从源码）
+
+用上面那条命令装好的人不需要这一节。从源码装的，装上下面的"随炉石自动启动和更新"之后也不用每次输命令；这里是手动启动的方法和参数：
 
 ```bash
 cd bgpanel && python3 -m bgpanel.server

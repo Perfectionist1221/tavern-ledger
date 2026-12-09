@@ -121,9 +121,21 @@ A step-by-step guide for a first install is in [INSTALL.zh-CN.md](INSTALL.zh-CN.
 | `docs/` | The pairing rules behind the opponent prediction (in Chinese) |
 | `tools/` | Update, autostart and disconnect scripts |
 
-## Setup
+## Install
 
-A step-by-step guide for a first install is in [INSTALL.zh-CN.md](INSTALL.zh-CN.md) (in Chinese). The essentials:
+On an Apple-silicon Mac (macOS 13 or later), open Terminal and paste this one line:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Perfectionist1221/tavern-ledger/main/install.sh | bash
+```
+
+Wait a minute or two, then open Hearthstone. **No terminal after that**: the overlay appears when Hearthstone starts, updates itself when there is a new release, and quits when Hearthstone quits.
+
+The command downloads a prebuilt package (no Xcode, Python or Rust needed), turns on Hearthstone's game logging, and adds a login item that follows Hearthstone. It needs no administrator rights. Details, calibration and uninstalling are in [INSTALL.zh-CN.md](INSTALL.zh-CN.md) (in Chinese).
+
+## Install from source
+
+For an Intel Mac, or to change the code. The step-by-step version is in [INSTALL.zh-CN.md](INSTALL.zh-CN.md). The essentials:
 
 1. **Turn on game logging.** In `~/Library/Preferences/Blizzard/Hearthstone/log.config`, enable `Power` (with `Verbose=True`), `LoadingScreen` and `Gameplay`. In `/Applications/Hearthstone/client.config`, add the two lines below to remove the per-file size limit; without them logging stops partway through a game:
 
@@ -148,7 +160,9 @@ A step-by-step guide for a first install is in [INSTALL.zh-CN.md](INSTALL.zh-CN.
 
    Without the odds program everything else still works; the odds bar is simply not shown.
 
-## Running
+## Running by hand (from source)
+
+Not needed after the one-line install, nor after "Starting and updating with Hearthstone" below. To start it by hand:
 
 ```bash
 cd bgpanel && python3 -m bgpanel.server
