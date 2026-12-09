@@ -6,6 +6,32 @@ macOS 上的炉石传说酒馆战棋浮层。只读游戏写在本机的日志�
 
 非官方的玩家自制项目，与暴雪娱乐无关。
 
+## 安装：最多三行
+
+Apple 芯片的 Mac（M1 及以后，macOS 13 或更新）。打开"终端"，粘贴下面的命令。
+
+**第 1 行，装插件。** 等一两分钟，看到"装好了"就行，不需要管理员密码：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Perfectionist1221/tavern-ledger/main/install.sh | bash
+```
+
+然后打开炉石，进一局酒馆战棋就能看到。**之后不用再开终端**：开炉石插件自动出现，有新版本自己更新，关炉石它自己退出。不要拔线的话，到这里就装完了。
+
+**第 2、3 行，装一键拔线（可选）。** 拔线要改系统防火墙，所以单独装，需要电脑的开机密码。先装系统的命令行工具（会弹窗，点"安装"，等几分钟；装过的会提示已安装）：
+
+```bash
+xcode-select --install
+```
+
+再装拔线，然后重启一次炉石：
+
+```bash
+sudo bash ~/Library/Application\ Support/TavernLedger/app/tools/install_unplug.sh
+```
+
+第 1 行做的事：下载编译好的程序（不用另装 Xcode、Python、Rust）、打开炉石的游戏日志、装上随炉石启动的登录项。校准位置的方法、卸载和常见问题见 [安装说明](INSTALL.zh-CN.md)；拔线的风险见下面"一键拔线"一节。
+
 ## 一眼看懂
 
 **四样主要的**
@@ -120,18 +146,6 @@ macOS 上的炉石传说酒馆战棋浮层。只读游戏写在本机的日志�
 | `simsidecar/coverage/` | 本赛季卡池的覆盖度、已确认的规则、待确认的问题 |
 | `docs/` | 对手预测所依据的匹配规律 |
 | `tools/` | 更新、自动启动与拔线的脚本 |
-
-## 安装
-
-Apple 芯片的 Mac（macOS 13 或更新）上，打开"终端"粘贴这一行：
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/Perfectionist1221/tavern-ledger/main/install.sh | bash
-```
-
-等一两分钟，然后打开炉石就行。**之后不用再开终端**：开炉石插件自动出现，有新版本自己更新，关炉石它自己退出。
-
-这条命令下载编译好的程序（不需要另装 Xcode、Python、Rust），打开炉石的游戏日志，装上随炉石启动的登录项；不需要管理员权限。细节、校准位置的方法和卸载见 [安装说明](INSTALL.zh-CN.md)。
 
 ## 从源码安装
 

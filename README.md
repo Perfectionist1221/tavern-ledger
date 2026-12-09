@@ -6,6 +6,32 @@ An overlay for Hearthstone Battlegrounds on macOS (酒馆账本). It only reads 
 
 This is an unofficial fan project and is not affiliated with Blizzard Entertainment.
 
+## Install: three lines at most
+
+For an Apple-silicon Mac (M1 or later, macOS 13 or later). Open Terminal and paste the commands below.
+
+**Line 1: the overlay.** Wait a minute or two. No administrator password needed:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Perfectionist1221/tavern-ledger/main/install.sh | bash
+```
+
+Then open Hearthstone and start a Battlegrounds game. **No terminal after that**: the overlay appears when Hearthstone starts, updates itself when there is a new release, and quits when Hearthstone quits. If you do not want the unplug feature, you are done.
+
+**Lines 2 and 3: one-key unplug (optional).** It changes the system firewall, so it is installed separately and asks for your login password. First the system command line tools (a window pops up; click Install and wait a few minutes):
+
+```bash
+xcode-select --install
+```
+
+Then the unplug helper; restart Hearthstone afterwards:
+
+```bash
+sudo bash ~/Library/Application\ Support/TavernLedger/app/tools/install_unplug.sh
+```
+
+Line 1 downloads a prebuilt package (no Xcode, Python or Rust needed), turns on Hearthstone's game logging, and adds a login item that follows Hearthstone. Calibration, uninstalling and troubleshooting are in [INSTALL.zh-CN.md](INSTALL.zh-CN.md) (in Chinese); the risks of unplugging are in the unplug section below.
+
 ## At a glance
 
 **The four main things**
@@ -120,18 +146,6 @@ A step-by-step guide for a first install is in [INSTALL.zh-CN.md](INSTALL.zh-CN.
 | `simsidecar/coverage/` | Coverage of this season's card pool, confirmed rulings and open questions |
 | `docs/` | The pairing rules behind the opponent prediction (in Chinese) |
 | `tools/` | Update, autostart and disconnect scripts |
-
-## Install
-
-On an Apple-silicon Mac (macOS 13 or later), open Terminal and paste this one line:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/Perfectionist1221/tavern-ledger/main/install.sh | bash
-```
-
-Wait a minute or two, then open Hearthstone. **No terminal after that**: the overlay appears when Hearthstone starts, updates itself when there is a new release, and quits when Hearthstone quits.
-
-The command downloads a prebuilt package (no Xcode, Python or Rust needed), turns on Hearthstone's game logging, and adds a login item that follows Hearthstone. It needs no administrator rights. Details, calibration and uninstalling are in [INSTALL.zh-CN.md](INSTALL.zh-CN.md) (in Chinese).
 
 ## Install from source
 

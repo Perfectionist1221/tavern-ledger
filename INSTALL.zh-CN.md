@@ -209,4 +209,18 @@ bash tools/install_autostart.sh --uninstall
 
 ## 可选：一键拔线
 
-仓库里另有一个拔线功能（短暂切断炉石的网络，用来跳过战斗动画），默认没有装。它需要管理员权限，而且比只读日志的功能更容易被判定为违规，装之前想清楚。安装方法见 `tools/install_unplug.sh` 文件开头的说明（用一条命令装的，这个文件在 `~/Library/Application Support/TavernLedger/app/tools/` 里；它还需要先装 Xcode 命令行工具）。
+仓库里另有一个拔线功能（短暂切断炉石的网络，用来跳过战斗动画），默认没有装。它需要管理员权限，而且比只读日志的功能更容易被判定为违规，装之前想清楚。
+
+用一条命令装的插件，再粘贴两行。先装系统的命令行工具（会弹窗，点"安装"，等几分钟）：
+
+```bash
+xcode-select --install
+```
+
+再装拔线（会问电脑的开机密码），装完重启一次炉石：
+
+```bash
+sudo bash ~/Library/Application\ Support/TavernLedger/app/tools/install_unplug.sh
+```
+
+从源码装的，在仓库里运行 `sudo bash tools/install_unplug.sh`。脚本做了什么，见它文件开头的说明。
