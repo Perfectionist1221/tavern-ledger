@@ -6,6 +6,42 @@ An overlay for Hearthstone Battlegrounds on macOS (酒馆账本). It only reads 
 
 This is an unofficial fan project and is not affiliated with Blizzard Entertainment.
 
+## At a glance
+
+**The four main things**
+
+- **It remembers what you have seen.** For every opponent: the board from your last fight against them, their tavern tier curve and triples, your record against them, how many cards they hold. Hover a portrait to see it.
+- **Combat odds.** Each fight is simulated 20,000 times: chances to win, tie and lose, a damage range and lethal chances.
+- **Opponent ratings.** Once you have fought someone, their leaderboard rating is shown beside their portrait.
+- **One-key disconnect** (optional). Skips the combat animation; everything recorded of the game so far is kept over the reconnect.
+
+**And also**
+
+- At hero selection: average placement, pick rate, top-four rate and win rate above each offered hero.
+- In the timewarped tavern: the effect of each card on final placement.
+- A prediction of the opponent of the fight after next: the player when it is certain, the candidates otherwise, with a note when a ghost fight is possible.
+- A warning when an opponent's board has probably changed (they have upgraded or tripled since you fought them).
+- Duos: a card for your teammate and for every opponent, and an estimate of the odds for the whole round.
+- Every game is archived and can be replayed and checked afterwards.
+- It starts and updates with Hearthstone: open the game and it is there, quit the game and it is gone.
+
+**What is different from other trackers**
+
+- **It only reads the log.** It does not read game memory and never sends input to the game.
+- **No spoilers.** The log knows the result before the animation shows it; health, placement and results only update once the animation is over.
+- **It says when it is not sure.** Fights it cannot simulate reliably are marked, the duos odds are called an estimate, and a card whose text has changed since it was checked is flagged.
+- **Nothing about a game leaves the machine.** Ratings are looked up by downloading the whole leaderboard and matching names locally; no opponent's name is sent anywhere.
+- **It does not decide for you.** It gives information, never advice on what to pick.
+
+**The shortcomings, up front**
+
+- macOS only.
+- An opponent's rating is only available after the first fight against them, and is matched by name: for a shared name it can only give a range.
+- In duos the odds for the round are an estimate at the start of a fight and tend to be too rosy; they become dependable once someone has come on.
+- Portrait positions depend on the screen and need calibrating once.
+
+A step-by-step guide for a first install is in [INSTALL.zh-CN.md](INSTALL.zh-CN.md) (in Chinese).
+
 ## Principles
 
 - It only reads the log files the game writes on this machine. It does not read game memory.
@@ -13,7 +49,7 @@ This is an unofficial fan project and is not affiliated with Blizzard Entertainm
 - It does not send opponents' names or any match content to third parties. The only outbound requests are three kinds of anonymous downloads: card data and card art (HearthstoneJSON), hero and timewarped-card statistics (Firestone's public files), and Blizzard's public Battlegrounds leaderboards, fetched whole (a request says only the region, the mode, the season and a page number) and matched against names on this machine. At startup it also asks this repository's remote once (`git fetch`) whether there is a newer version; nothing about any game is sent.
 - The overlay never shows the names of cards in an opponent's hand, only how many there are. The combat simulation does use the opponent hand contents found in the log (see "Combat odds" below).
 
-## Features
+## Features in detail
 
 **Opponent card.** Hover a portrait in the leaderboard on the left and a card for that player appears at the top of the screen.
 
@@ -56,6 +92,7 @@ This is an unofficial fan project and is not affiliated with Blizzard Entertainm
 - Every game's raw log is archived, so fights can be replayed and checked afterwards.
 - A reconnect continues the same game: the records, boards, tier curves and opponent details gathered so far are kept, and the game stays one archive.
 - The overlay hides itself when Hearthstone is not the frontmost app.
+- It starts and updates with Hearthstone (see "Running" below for the one-time install).
 
 **Duos**
 
@@ -63,9 +100,10 @@ This is an unofficial fan project and is not affiliated with Blizzard Entertainm
 - Each opponent's board is recorded from the part of the fight they were on the board for, and the record is kept per team.
 - Your teammate gets the same card as an opponent, with the tier curve and the board from their most recent fight.
 - Hero selection uses duos statistics.
+- The odds are an estimate for the whole round, and the bar says how many turns old the boards used for the partners in reserve are; once someone has come on on screen they are worked out again from what is on the table (see "Known limits" below).
 - The leaderboard position and the order within a team are estimates for now; check them in calibration mode and adjust them in `layout.json`.
 
-## Not supported yet
+## Known limits
 
 - In duos the odds for the whole round are an estimate: the board of a partner in reserve (yours or the opponents') is only in the log once that player comes on, so at the start of a fight the last board seen of each is used, grown at the pace they have been growing; the bar says how many turns old each is. Once someone has come on on screen, the odds are worked out again from what is really on the table. When a partner in reserve has never been seen, only the first pair's odds are given (which of the two boards that come on first beats the other). There are no damage or lethal chances in duos, opponent prediction is not shown, and there are no duos statistics for timewarped cards. The log does not contain your teammate's board during the recruit phase, so it only updates after they have fought.
 - Ratings before the first fight against a player, your own rating, and the lobby's average rating: none of these is in the log. In duos only the opponent who comes on first is named, and the duos boards are small, so ratings are often missing there.
