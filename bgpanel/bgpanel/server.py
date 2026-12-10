@@ -16,7 +16,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Callable
 
-from bgpanel import carddb, cardwatch, encounters, herostats, ratings, updatecheck
+from bgpanel import carddb, cardwatch, encounters, herostats, logkeep, ratings, updatecheck
 from bgpanel.art import DEFAULT_DIR as DEFAULT_ART_DIR, ArtCache
 from bgpanel.bgstate import BGTracker
 from bgpanel.carddb import CardDB
@@ -165,6 +165,7 @@ class App:
         # whether a new game started or that one goes on after a reconnect (see _settle_held).
         self._held: tuple[_Game | None, dict | None, list[str]] | None = None
         self._by_digest: dict[str, _Game] = _load_registry(self.archive_dir)
+        self._prune_logs()
         self._app_problems: list[str] = []
         self._last_status = self._tailer.status
         self._last_next_next: dict | None = None  # last prediction pushed
@@ -420,10 +421,20 @@ class App:
                 json.dump(_archived_state(game, state), f, ensure_ascii=False, indent=1)
             game.json_path = json_path
             self._record_encounters(game, state)
+            self._prune_logs()
         except OSError as exc:
             self._problem(f"对局存档失败（{exc.strerror or type(exc).__name__}），本局未保存")
         finally:
             game.lines = []  # the archive on disk is the only copy from here on
+
+    def _prune_logs(self) -> None:
+        """Raw logs are kept only for the newest games (logkeep); a game whose log is gone keeps its
+        .json, and is no longer appended to or rewritten."""
+        gone = set(logkeep.prune(self.archive_dir))
+        if gone:
+            for game in self._by_digest.values():
+                if game.log_path in gone:
+                    game.log_path = None
 
     def _rewrite_archive(self, game: _Game, state: dict) -> None:
         if game.log_path is None:

@@ -115,7 +115,7 @@ A step-by-step guide for a first install is in [INSTALL.zh-CN.md](INSTALL.zh-CN.
 **Other**
 
 - No spoilers: health, placement, results and timewarped cards only update after the combat animation has finished.
-- Every game's raw log is archived, so fights can be replayed and checked afterwards.
+- Every game is archived: the small record of each game is kept for good; the raw log (tens of megabytes a game, for replaying and checking fights afterwards) is kept for the latest 20 solo and 20 duos games and older ones are deleted, so disk use stays bounded.
 - A reconnect continues the same game: the records, boards, tier curves and opponent details gathered so far are kept, and the game stays one archive.
 - The overlay hides itself when Hearthstone is not the frontmost app.
 - It starts and updates with Hearthstone (see "Running" below for the one-time install).
