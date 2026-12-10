@@ -515,6 +515,9 @@ fn main() -> ExitCode {
             round_at_start = None;
         }
         duo.observe(bytes);
+        if tracker.mode().contains("DUO") && duo::attacker_entity(bytes).is_some() {
+            let _ = catch_unwind(AssertUnwindSafe(|| duo.attack_begins(&tracker, bytes)));
+        }
         if tracker.mode().contains("DUO") && (combat_turn || window_closed) {
             let odds = catch_unwind(AssertUnwindSafe(|| {
                 if combat_turn {

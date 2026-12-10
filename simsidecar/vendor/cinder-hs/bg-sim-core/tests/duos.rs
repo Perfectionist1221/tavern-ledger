@@ -4,6 +4,7 @@ fn warband(tavern_tier: u8, attack: i32, health: i32, tier: u8) -> DuoWarband {
     DuoWarband {
         blood_gem: Default::default(),
         undead_attack_bonus: 0,
+        next_attacker: 0,
         tavern_tier,
         minions: vec![Minion {
             attack,
@@ -104,6 +105,7 @@ fn empty_and_stalled_teams_are_distinct() {
     let empty = DuoWarband {
         blood_gem: Default::default(),
         undead_attack_bonus: 0,
+        next_attacker: 0,
         tavern_tier: 1,
         minions: Vec::new(),
     };
@@ -128,12 +130,14 @@ fn maximum_fourteen_minion_damage_fits_the_histogram() {
     let full = DuoWarband {
         blood_gem: Default::default(),
         undead_attack_bonus: 0,
+        next_attacker: 0,
         tavern_tier: 7,
         minions: vec![minion; 7],
     };
     let empty = DuoWarband {
         blood_gem: Default::default(),
         undead_attack_bonus: 0,
+        next_attacker: 0,
         tavern_tier: 1,
         minions: Vec::new(),
     };
@@ -172,4 +176,44 @@ fn packaged_duos_scenario_has_reproducible_mixed_outcomes() {
             .sum::<u32>(),
         first.completed
     );
+}
+
+fn plain(attack: i32, health: i32) -> Minion {
+    Minion { attack, health, tier: 1, ..Minion::default() }
+}
+
+fn board(minions: Vec<Minion>, next_attacker: u8) -> DuoWarband {
+    DuoWarband { tavern_tier: 1, minions, blood_gem: Default::default(), undead_attack_bonus: 0, next_attacker }
+}
+
+// bgsim patch: a board that stays on while the other side's partner comes on goes on with its attack
+// order (archived Duos games: in all 27 windows where the last attacker of the staying side was still on
+// the board, the minion after it attacked next, 26 of them not the leftmost).
+#[test]
+fn a_board_that_stays_on_continues_its_attack_order_against_the_partner() {
+    // X kills the first opponent; against the partner it is Y's turn, and Y kills it. Starting again
+    // from X would lose X and then trade Y: a tie.
+    let scenario = DuoScenario {
+        friendly: team(30, board(vec![plain(2, 9), plain(9, 1)], 0), board(vec![], 0)),
+        opponent: team(30, board(vec![plain(1, 2)], 0), board(vec![plain(9, 9)], 0)),
+        damage_cap: None,
+    };
+    // no randomness in it: one exact trial
+    let result = simulate_duos(&scenario, settings()).unwrap();
+    assert_eq!((result.wins, result.ties, result.losses), (1, 0, 0));
+}
+
+#[test]
+fn a_board_already_in_the_fight_starts_from_the_attacker_the_scenario_names() {
+    // The second minion attacks first (the first has had its turn): it dies to the 2/3, which then
+    // trades with the damaged first minion. From the leftmost it would be a win.
+    let scenario = |next| DuoScenario {
+        friendly: team(30, board(vec![plain(3, 2), plain(2, 2)], next), board(vec![], 0)),
+        opponent: team(30, board(vec![plain(2, 3)], 0), board(vec![], 0)),
+        damage_cap: None,
+    };
+    let result = simulate_duos(&scenario(1), settings()).unwrap();
+    assert_eq!((result.wins, result.ties, result.losses), (0, 1, 0));
+    let result = simulate_duos(&scenario(0), settings()).unwrap();
+    assert_eq!((result.wins, result.ties, result.losses), (1, 0, 0));
 }

@@ -81,6 +81,9 @@ pub struct Duo {
     on_table: [Option<u32>; 2],
     been_on: [Vec<u32>; 2],
     windows_closed: u32,
+    /// This combat, per side: the board (entity ids, left to right) when its last attack began, and
+    /// the position of the attacker in it.
+    last_attack: [Option<(Vec<u32>, usize)>; 2],
 }
 
 /// The sum of Attack and Health over a board.
@@ -103,7 +106,7 @@ fn grown(board: &DuoWarband, rate: f64, age: u32) -> DuoWarband {
 }
 
 fn empty_warband() -> DuoWarband {
-    DuoWarband { tavern_tier: 1, minions: Vec::new(), blood_gem: Default::default(), undead_attack_bonus: 0 }
+    DuoWarband { tavern_tier: 1, minions: Vec::new(), blood_gem: Default::default(), undead_attack_bonus: 0, next_attacker: 0 }
 }
 
 impl Duo {
@@ -192,6 +195,7 @@ impl Duo {
         self.on_table = [None, None];
         self.been_on = [Vec::new(), Vec::new()];
         self.windows_closed = 0;
+        self.last_attack = [None, None];
         let (Some(local), Some(table)) = (self.local, tracker.capture_table()) else {
             return;
         };
@@ -200,6 +204,23 @@ impl Duo {
         }
         if let Ok(board) = observed::duo_warband_from_table(&table, CombatSide::Friendly, cards, false) {
             self.remember(local, board, table.round);
+        }
+    }
+
+    /// An attack begins (a `BLOCK_START BlockType=ATTACK` line of GameState): notes who attacks, so that
+    /// a board that stays on can go on from the minion after it.
+    pub fn attack_begins(&mut self, tracker: &Tracker, line: &[u8]) {
+        let Some(attacker) = attacker_entity(line) else {
+            return;
+        };
+        let Some(table) = tracker.capture_table() else {
+            return;
+        };
+        for (side, board) in [&table.friendly, &table.opposing].into_iter().enumerate() {
+            let ids: Vec<u32> = board.iter().map(|m| m.entity_id).collect();
+            if let Some(at) = ids.iter().position(|&id| id == attacker) {
+                self.last_attack[side] = Some((ids, at));
+            }
         }
     }
 
@@ -223,7 +244,15 @@ impl Duo {
             // A board that came on in this window is fresh (its Start of Combat is still to come);
             // one that stays on has had it.
             let fresh = came_on[side].is_some();
-            let board = observed::duo_warband_from_table(&table, sides[side], cards, !fresh).ok()?;
+            let mut board = observed::duo_warband_from_table(&table, sides[side], cards, !fresh).ok()?;
+            if fresh {
+                self.last_attack[side] = None;
+            } else if let Some((order, at)) = &self.last_attack[side] {
+                let ids: Vec<u32> = if side == 0 { &table.friendly } else { &table.opposing }.iter().map(|m| m.entity_id).collect();
+                if ids.len() == board.minions.len() {
+                    board.next_attacker = next_in_order(order, *at, &ids);
+                }
+            }
             if let (true, Some(player)) = (fresh, came_on[side]) {
                 self.remember(player, board.clone(), round);
             }
@@ -274,6 +303,36 @@ impl Duo {
             minions: table_minions(&table),
         })
     }
+}
+
+/// The entity id of the attacker in a GameState `BLOCK_START BlockType=ATTACK` line.
+pub fn attacker_entity(line: &[u8]) -> Option<u32> {
+    if !contains(line, b"GameState.") {
+        return None;
+    }
+    let needle = b"BLOCK_START BlockType=ATTACK Entity=";
+    let rest = &line[find(line, needle)? + needle.len()..];
+    let digits = if rest.first() == Some(&b'[') {
+        // [entityName=... id=N zone=...]: the last " id=" before the closing bracket
+        let end = find(rest, b" zone=").unwrap_or(rest.len());
+        let head = &rest[..end];
+        let at = head.windows(4).rposition(|w| w == b" id=")? + 4;
+        &head[at..]
+    } else {
+        rest
+    };
+    let digits: Vec<u8> = digits.iter().copied().take_while(u8::is_ascii_digit).collect();
+    std::str::from_utf8(&digits).ok()?.parse().ok()
+}
+
+/// Whose turn it is on a board that goes on fighting: the first minion still there after the last
+/// attacker, in the order the board had when it attacked (the attacker itself last); 0 when none of
+/// them is left. Minions summoned since are passed over: an approximation.
+fn next_in_order(order: &[u32], attacker: usize, now: &[u32]) -> u8 {
+    (1..=order.len())
+        .map(|step| order[(attacker + step) % order.len()])
+        .find_map(|id| now.iter().position(|&here| here == id))
+        .unwrap_or(0) as u8
 }
 
 fn table_minions(table: &Combat) -> Vec<String> {
@@ -356,6 +415,25 @@ mod tests {
         assert_eq!(grown(&old, 1.0, 3).minions[0].attack, 3);
         duo.remember(6, board(&[(1, 1)]), 5);                         // a smaller board: no shrinking
         assert!((duo.growth[&6] - 1.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn the_attacker_is_read_from_both_forms_of_the_attack_line() {
+        assert_eq!(attacker_entity(&line("BLOCK_START BlockType=ATTACK Entity=756 EffectCardId=x EffectIndex=0 Target=0 SubOption=-1 ")), Some(756));
+        assert_eq!(attacker_entity(&line("BLOCK_START BlockType=ATTACK Entity=[entityName=A id=1 b id=269 zone=PLAY zonePos=2 cardId=X player=2] EffectIndex=0 ")), Some(269));
+        assert_eq!(attacker_entity(&line("BLOCK_START BlockType=TRIGGER Entity=756 EffectIndex=0 ")), None);
+        assert_eq!(attacker_entity(b"D 1 PowerTaskList.DebugPrintPower() - BLOCK_START BlockType=ATTACK Entity=756 EffectIndex=0 "), None);
+    }
+
+    #[test]
+    fn a_board_that_stays_on_goes_on_from_the_minion_after_its_last_attacker() {
+        assert_eq!(next_in_order(&[10, 11, 12], 0, &[10, 11, 12]), 1);
+        assert_eq!(next_in_order(&[10, 11, 12], 2, &[10, 11, 12]), 0);
+        assert_eq!(next_in_order(&[10, 11, 12], 0, &[10, 12]), 1);      // the next one died: the one after it
+        assert_eq!(next_in_order(&[10, 11, 12], 1, &[10, 12]), 1);      // the attacker died: still the one after it
+        assert_eq!(next_in_order(&[10, 11], 0, &[10, 20, 11]), 2);      // a token in between is passed over
+        assert_eq!(next_in_order(&[10, 11], 0, &[10]), 0);              // only the attacker is left
+        assert_eq!(next_in_order(&[10, 11], 0, &[30]), 0);
     }
 
     #[test]

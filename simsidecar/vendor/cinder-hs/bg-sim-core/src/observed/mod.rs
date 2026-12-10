@@ -2729,6 +2729,7 @@ fn to_duo_warband(
         minions: warband.minions,
         blood_gem: warband.blood_gem,
         undead_attack_bonus: warband.undead_attack_bonus,
+        next_attacker: 0,
     }
 }
 
@@ -2938,6 +2939,7 @@ pub fn estimate_duos(
             minions: units.into_iter().map(|unit| unit.stats).collect(),
             blood_gem: fighter.blood_gem.unwrap_or_default(),
             undead_attack_bonus: fighter.undead_attack_bonus.unwrap_or_default(),
+            next_attacker: 0,
         }
     } else {
         unsupported_effects.push(UnsupportedEffect {
@@ -2954,6 +2956,7 @@ pub fn estimate_duos(
             minions: Vec::new(),
             blood_gem: Default::default(),
             undead_attack_bonus: 0,
+            next_attacker: 0,
         }
     };
 
@@ -3005,6 +3008,7 @@ pub fn estimate_duos(
             minions: Vec::new(),
             blood_gem: Default::default(),
             undead_attack_bonus: 0,
+            next_attacker: 0,
         }
     };
 

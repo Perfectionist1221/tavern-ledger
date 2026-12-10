@@ -548,3 +548,10 @@ done
 - 证据：5 份双打存档，见 `simsidecar/README.md` 里 `duo` 一项的准确度。
 - 测试：`simsidecar/src/duo.rs` 与 `src/main.rs` 的单元测试。
 
+### 56. 双打：留在场上的阵容接着原来的攻击顺序打
+
+- 位置：`bg-sim-core/src/lib.rs`（`DuoWarband::next_attacker`）；`bg-sim-core/src/fight/mod.rs`（`DuoCombat::from_scenario`、`DuoCombat::run`）；`bg-sim-core/src/observed/mod.rs` 与上游测试 `tests/duos.rs` 跟着补字段。
+- 上游行为：每换一次对阵（一方的队友上场），双方都从最左边的随从重新开始攻击。
+- 改动：留在场上的阵容从"轮到的那个随从"接着打，新上场的阵容从最左边开始；局面里可以给一个已经在打的阵容指定轮到谁（`simsidecar/src/duo.rs` 从日志里上一个攻击者算出）。先手仍按随从数量多的一方、相同则随机。
+- 证据：8 份双打存档的 173 个上场阶段。留场一方的上一个攻击者还在场的 27 次里，下一个攻击的都是它右边那个（26 次不是最左边）；先手一方随从数多于对方 135 次、相等 37 次、少于 1 次。独立复查（把留场一方在新一段的第一次攻击全算上，142 次）：83 次不在最左边，“接着上一个攻击者右边”对 132 次，“从最左重新开始”只对 52 次。保留意见：“本轮还没攻击过的最左边”这种延续规则与本补丁的规则在样本里分不开（只有 9 次分歧）；先手有 1 个已核实、未解释的反例（1 个随从对 7 个却先手）；数量相同时看不出规律，按随机处理；只有 8 局、同一版本。2026-12-10 恩佐斯一局第 1 回合：留场的两个随从里轮到第二个攻击，实际平局，修正前算成必胜。
+- 测试：`tests/duos.rs` 的 `a_board_that_stays_on_continues_its_attack_order_against_the_partner`、`a_board_already_in_the_fight_starts_from_the_attacker_the_scenario_names`；`simsidecar/src/duo.rs` 的 `a_board_that_stays_on_goes_on_from_the_minion_after_its_last_attacker`、`the_attacker_is_read_from_both_forms_of_the_attack_line`。

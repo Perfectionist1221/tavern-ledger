@@ -6557,6 +6557,10 @@ impl DuoCombat {
                     &mut golden_units,
                 )?;
                 board.recompute_hooks(&templates);
+                // bgsim patch: a board already in the fight goes on from the minion whose turn it is.
+                if usize::from(warband.next_attacker) < board.len() {
+                    board.next_attacker = warband.next_attacker;
+                }
             }
         }
         let needs_undead = teams.iter().flatten().any(|board| {
@@ -6689,9 +6693,8 @@ impl DuoCombat {
                 (None, None) => return Some(0),
             };
             let mut pairing = [*friendly, *opponent];
-            // Carry surviving units and consumed keywords over. Start a new attack order for each pairing.
-            pairing[0].next_attacker = 0;
-            pairing[1].next_attacker = 0;
+            // Carry surviving units and consumed keywords over. bgsim patch: the attack order too (a
+            // board that stays on goes on from the minion whose turn it is; a fresh board starts at 0).
             pairing[0].side_index = 0;
             pairing[1].side_index = 1;
             if matches!(

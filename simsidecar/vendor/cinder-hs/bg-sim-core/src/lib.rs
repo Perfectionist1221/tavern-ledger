@@ -2517,6 +2517,10 @@ pub struct DuoWarband {
     pub blood_gem: BloodGem,
     #[serde(default)]
     pub undead_attack_bonus: u32,
+    /// bgsim patch: the position (from 0) of the minion whose turn it is to attack, for a board
+    /// already in the fight when the scenario begins; 0 for a board that has not fought.
+    #[serde(default)]
+    pub next_attacker: u8,
 }
 
 #[derive(Clone, Debug, Deserialize)]
