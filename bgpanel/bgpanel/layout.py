@@ -29,7 +29,7 @@ DEFAULT_LAYOUT = {
     "duo_slot_x": 0.137,    # 双打头像中心的横坐标，占屏幕宽度的比例；layout.json 没写时沿用 slot_x
     "duo_slot_w": 0.045,    # 双打判定框宽，占屏幕宽度的比例；layout.json 没写时沿用 slot_w
     "duo_slot_h": 0.065,    # 双打判定框高，占屏幕高度的比例；要小于 duo_pair_step_y，免得同队两个框重叠
-    "duo_swap_in_team": 0,  # 队内顺序：0 为编号小的在上，1 为编号大的在上（也可写 false 或 true）；待截图确认后设定
+    "duo_swap_in_team": 0,  # 队内顺序：0 为下一场先上场的在上，1 为后上场的在上（也可写 false 或 true）
 }
 # Duo keys that, when layout.json does not set them, take the solo value as resolved (the portraits stand in the
 # same column and are as wide in both modes).

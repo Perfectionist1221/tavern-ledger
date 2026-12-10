@@ -1551,6 +1551,20 @@ test("playerForSlot in duos: duo_swap_in_team puts the higher player id on top",
   assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7].map((k) => playerForSlot(s, k, swapped).player_id), [5, 4, 8, 1, 3, 2, 7, 6]);
 });
 
+test("playerForSlot in duos: within a team the player who fights first next combat is on top", () => {
+  const s = state(duoLobby({ 8: { fights_first: true }, 1: { fights_first: false }, 3: { fights_first: true },
+                             4: { fights_first: true }, 5: { fights_first: false } }), { mode: "duo" });
+  assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7].map((k) => playerForSlot(s, k, LAYOUT).player_id), [4, 5, 8, 1, 3, 2, 6, 7]);
+  // the switch turns the order over
+  const swapped = { ...LAYOUT, duo_swap_in_team: 1 };
+  assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7].map((k) => playerForSlot(s, k, swapped).player_id), [5, 4, 1, 8, 2, 3, 7, 6]);
+});
+
+test("playerForSlot in duos: both or neither marked as fighting first falls back to the lower player id on top", () => {
+  const s = state(duoLobby({ 1: { fights_first: true }, 8: { fights_first: true } }), { mode: "duo" });
+  assert.deepEqual([2, 3].map((k) => playerForSlot(s, k, LAYOUT).player_id), [1, 8]);
+});
+
 test("playerForSlot in duos: a team knocked out is placed by its place; place 0 or above 4 goes last", () => {
   const s = state(duoLobby({ 4: { place: 0 }, 5: { place: 0 }, 6: { place: 5, dead: true }, 7: { place: 5, dead: true } }),
                   { mode: "duo" });

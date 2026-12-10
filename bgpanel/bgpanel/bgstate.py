@@ -29,6 +29,7 @@ _SKIN_SUFFIX = "_SKIN_"
 _DUO_GAME_TYPE = "GT_BATTLEGROUNDS_DUO"   # ranked duos; friendly and vs-AI duos add a suffix
 _TEAMMATE_TAG = "BACON_DUO_TEAMMATE_PLAYER_ID"  # on the local Player entity, in duos
 _TEAM_TAG = "BACON_DUO_TEAM_ID"  # on the local Player entity and on the other players' leaderboard heroes, in duos
+_FIRST_TAG = "BACON_DUO_PLAYER_FIGHTS_FIRST_NEXT_COMBAT"  # same places as the team; flips every round
 # On the local and the placeholder Player entity during a combat: the player now fighting on that side. In duos
 # it is written inside the setup window in which that player comes on.
 _COMBAT_PLAYER_TAG = "BACON_CURRENT_COMBAT_PLAYER_ID"
@@ -835,6 +836,18 @@ class BGTracker:
             player.team = team
         return player.team
 
+    def _fights_first(self, pid: int) -> bool | None:
+        """Duos: whether the player is the one of his team who fights first in the next combat (the local Player
+        entity for the local player, the leaderboard hero for the others); None in solo."""
+        if self._mode != "duo":
+            return None
+        if pid == self._local_player_id():
+            ent, _ = self._player_entities()
+        else:
+            player = self._players.get(pid)
+            ent = self._ent(player.hero_entity) if player is not None else None
+        return ent is not None and ent.tag(_FIRST_TAG) > 0
+
     # ---- output ----
 
     def snapshot(self) -> dict:
@@ -860,6 +873,7 @@ class BGTracker:
                 "is_local": pid == local_pid,
                 "is_teammate": teammate is not None and pid == teammate and pid != local_pid,
                 "team_id": self._team_id(pid),
+                "fights_first": self._fights_first(pid),
                 "health": shown["health"],
                 "armor": shown["armor"],
                 "place": shown["place"],

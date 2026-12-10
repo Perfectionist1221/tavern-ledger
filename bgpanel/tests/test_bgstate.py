@@ -1293,6 +1293,20 @@ def test_duo_players_carry_their_team_and_solo_players_none():
     assert {pid: p["team_id"] for pid, p in s.items()} == {1: 1, 2: 1, 3: 2, 4: 2, 5: 3, 6: 3}
     assert all(p["team_id"] is None for p in _feed(BGTracker(), create_game_lines() + [_turn(1)]).snapshot()["players"])
 
+def test_duo_players_say_who_fights_first_next_combat():
+    """The tag is on the local Player entity for the local player and on the leaderboard hero for the others,
+    and flips every round."""
+    t = _feed(BGTracker(), _duo_lobby() + [
+        P + "TAG_CHANGE Entity=Me tag=BACON_DUO_PLAYER_FIGHTS_FIRST_NEXT_COMBAT value=1 ",
+        P + "TAG_CHANGE Entity=13 tag=BACON_DUO_PLAYER_FIGHTS_FIRST_NEXT_COMBAT value=1 "])
+    assert {pid: p["fights_first"] for pid, p in _by_id(t).items()} == {
+        1: True, 2: False, 3: False, 4: True, 5: False, 6: False}
+    _feed(t, [P + "TAG_CHANGE Entity=Me tag=BACON_DUO_PLAYER_FIGHTS_FIRST_NEXT_COMBAT value=0 ",
+              P + "TAG_CHANGE Entity=11 tag=BACON_DUO_PLAYER_FIGHTS_FIRST_NEXT_COMBAT value=1 "])
+    assert {pid: p["fights_first"] for pid, p in _by_id(t).items() if pid < 3} == {1: False, 2: True}
+    solo = _feed(BGTracker(), create_game_lines() + [_turn(1)]).snapshot()["players"]
+    assert all(p["fights_first"] is None for p in solo)
+
 def _two_opponents_combat():
     """Turn 1: opponent 3 and the local player first; the local player wins that pair, opponent 4 comes on and
     beats the local player; the teammate comes on and wins."""

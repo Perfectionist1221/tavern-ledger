@@ -329,8 +329,9 @@ function slotAt(layout, w, h, x, y, duo) {
 // Empty while the roster cannot be matched to the portraits on screen (fewer than eight players,
 // or no place known yet): a card for the wrong portrait is worse than none.
 // In duos the place is the team's: teams top to bottom by place (0, or above 4 as after a concession, last;
-// ties by the team's lower player id), and within a team the lower player id on top, or the higher one when
-// layout.duo_swap_in_team is set (the log names no order within a team; to be set from a screenshot).
+// ties by the team's lower player id), and within a team the player who fights first in the next combat on top
+// (fights_first, which flips every round; the lower player id while it marks neither or both), the other way
+// round when layout.duo_swap_in_team is set.
 // Empty unless the eight players form four teams of two.
 function leaderboard(state, layout) {
   var players = (state && state.players) || [];
@@ -353,7 +354,9 @@ function leaderboard(state, layout) {
   function place(p) { var v = num(p.place); return v >= 1 && v <= DUO_TEAMS ? v : 99; }
   var groups = keys.map(function (t) {
     var pair = teams[t].slice().sort(function (a, b) { return num(a.player_id) - num(b.player_id); });
-    return { place: Math.min(place(pair[0]), place(pair[1])), first: num(pair[0].player_id),
+    var first = num(pair[0].player_id);
+    if (pair[1].fights_first === true && pair[0].fights_first !== true) pair = [pair[1], pair[0]];
+    return { place: Math.min(place(pair[0]), place(pair[1])), first: first,
              pair: swap ? [pair[1], pair[0]] : pair };
   });
   groups.sort(function (a, b) { return a.place - b.place || a.first - b.first; });
