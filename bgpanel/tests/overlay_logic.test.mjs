@@ -734,6 +734,18 @@ test("renderOdds duos: odds for the whole round are called an estimate and say w
   assert.match(start, /首发对决：胜 90% · 平 5% · 负 5%/);
   assert.doesNotMatch(start, /斩杀|赢时打|输时掉|已按场上阵容重算|只算双方先上场/);
   assert.deepEqual(shares(duo({ reserve_age_opp: 2 })), [62, 4, 34]);
+  // the opposing partner's board two or more rounds old: marked as possibly wrong, with the reason
+  assert.match(start, /可能不准/);
+  assert.match(start, /对方后手的阵容是 3 回合前的，结果可能不准/);
+  assert.match(duo({ reserve_age_opp: 2 }), /odds-bar unsure/);
+  for (const fresh of [{ reserve_age_opp: 1 }, { reserve_age_opp: 0 }, { reserve_age_own: 5 }, { stage: 3 }]) {
+    assert.doesNotMatch(duo(fresh), /unsure|可能不准/);
+  }
+  // an estimate is never called certain, even when the one simulation it took says 100%
+  const sure = { sims: 1, win: 1, tie: 0, loss: 0 };
+  assert.doesNotMatch(text(duo({ ...sure, stage: 2, reserve_age_own: 1 })), /结果确定/);
+  assert.doesNotMatch(text(duo({ ...sure, reserve_age_opp: 3 })), /结果确定/);
+  assert.match(text(duo({ ...sure, stage: 3 })), /结果确定/);
   const later = text(duo({ stage: 2, reserve_age_own: 1 }));
   assert.match(later, /整轮估算/);
   assert.match(later, /己方后手按 1 回合前的阵容估算（已按场上阵容重算）/);
@@ -1374,10 +1386,16 @@ test("duos: the odds bar shows only odds marked as the first pair's, labelled, w
   const full = odds({ duo: true, lethal_taken: 0.5, lethal_dealt: 0.5, damage_dealt: { mean: 5, max: 9, p10: 3, p90: 8 },
                       damage_taken: { mean: 5, max: 9, p10: 3, p90: 8 } });
   const html = renderOdds(combat(full, { mode: "duo" }));
-  assert.deepEqual(shares(html), [62, 4, 34]);
+  // no big numbers and no meter: the round is not decided by the first pair
+  assert.doesNotMatch(html, /o-win|o-loss|o-meter|结果确定|模拟 \d+ 次/);
   assert.match(text(html), /首发对决/);
+  assert.match(text(html), /整轮结果要等队友上场/);
+  assert.match(text(html), /首发对决：胜 62% · 平 4% · 负 34%/);
   assert.match(text(html), /只算双方先上场的阵容谁能打赢，不含后上场的队友/);
   assert.doesNotMatch(text(html), /斩杀|赢时打|输时掉|残影/);
+  const sure = renderOdds(combat(odds({ duo: true, sims: 1, win: 1, tie: 0, loss: 0 }), { mode: "duo" }));
+  assert.doesNotMatch(sure, /结果确定|o-win/);
+  assert.match(text(sure), /首发对决：胜 100% · 平 0% · 负 0%/);
   const unsure = text(renderOdds(combat(odds({ duo: true, approx: true }), { mode: "duo" })));
   assert.match(unsure, /首发对决/);
   assert.match(unsure, /可能不准/);

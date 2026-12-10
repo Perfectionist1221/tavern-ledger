@@ -169,6 +169,7 @@
   .odds-bar.unsure { border-color: rgba(240, 180, 60, 0.85); }
   .odds-bar.unsure .o-row > .o-win, .odds-bar.unsure .o-row > .o-tie, .odds-bar.unsure .o-row > .o-loss,
   .odds-bar.unsure .o-meter { opacity: 0.6; }
+  .o-wait { color: #cfcad8; font-size: 13px; font-weight: 600; }
   .o-duo-tag { padding: 0 6px; border-radius: 4px; background: #3d5a80; color: #e8f0fa; font-size: 12px; font-weight: 700; }
   .o-warn-tag { padding: 0 6px; border-radius: 4px; background: #f0b43c; color: #201a08; font-size: 12px; font-weight: 800; }
   .o-warn { margin-top: 4px; color: #f0c468; font-size: 11px; font-weight: 600; white-space: nowrap; }
@@ -1075,13 +1076,29 @@ function renderOdds(state) {
   var changed = (Array.isArray(o.changed) ? o.changed : []).filter(function (c) { return c && typeof c.name === "string" && c.name; });
   var unsupported = (Array.isArray(o.unsupported) && o.unsupported.length > 0) || o.approx === true;
   var unsure = unsupported || changed.length > 0;
-  var html = '<div class="odds-bar' + (unsure ? " unsure" : "") + '"><div class="o-row">' +
-    (duo ? '<span class="o-duo-tag">' + (wholeRound ? duoRoundTag(o) : "首发对决") + "</span>" : "") +
-    (unsure ? '<span class="o-warn-tag">可能不准</span>' : "") +
+  // Duos, first pair only: who wins the round is not known until the partners come on, so no big
+  // numbers and no meter (archived games: a first pair called at 95% or more went the other way for
+  // the round about one time in three); the first pair's odds go in a small line.
+  if (duo && !wholeRound) {
+    return '<div class="odds-bar' + (unsure ? " unsure" : "") + '"><div class="o-row">' +
+      '<span class="o-duo-tag">首发对决</span>' + (unsure ? '<span class="o-warn-tag">可能不准</span>' : "") +
+      '<span class="o-wait">整轮结果要等队友上场</span></div>' +
+      '<div class="o-note">首发对决：胜 ' + p[0] + "% · 平 " + p[1] + "% · 负 " + p[2] + "%</div>" +
+      '<div class="o-note">只算双方先上场的阵容谁能打赢，不含后上场的队友</div>' +
+      (unsupported ? '<div class="o-warn">含模拟器不支持的随从，结果可能不准</div>' : "") + "</div>";
+  }
+  // Duos, a partner still to come: an estimate is never "certain"; and with the opposing partner's
+  // board two or more rounds old it is marked like an unsure fight (archived games: such estimates
+  // at 95% or more were right about four times in five).
+  var pending = wholeRound && duoRoundTag(o) === "整轮估算";
+  var stale = wholeRound && duoReserveAge(o.reserve_age_opp) >= 2;
+  var html = '<div class="odds-bar' + (unsure || stale ? " unsure" : "") + '"><div class="o-row">' +
+    (duo ? '<span class="o-duo-tag">' + duoRoundTag(o) + "</span>" : "") +
+    (unsure || stale ? '<span class="o-warn-tag">可能不准</span>' : "") +
     '<span class="o-win">胜 ' + p[0] + "%</span>" +
     '<span class="o-tie">平 ' + p[1] + "%</span>" +
     '<span class="o-loss">负 ' + p[2] + "%</span>" +
-    (certain && !unsure ? '<span class="o-sims">结果确定</span>' : sims > 0 ? '<span class="o-sims">模拟 ' + sims + " 次</span>" : "") +
+    (certain && !unsure && !pending ? '<span class="o-sims">结果确定</span>' : sims > 0 ? '<span class="o-sims">模拟 ' + sims + " 次</span>" : "") +
     "</div>" +
     '<div class="o-meter"><i class="m-win" style="width:' + p[0] + '%"></i><i class="m-tie" style="width:' + p[1] +
     '%"></i><i class="m-loss" style="width:' + p[2] + '%"></i></div>';
@@ -1098,8 +1115,7 @@ function renderOdds(state) {
     html += '<div class="o-note">' + duoReserveNote(o) + "</div>";
     var f = o.front, fp = f && typeof f === "object" ? percentShares([f.win, f.tie, f.loss]) : null;
     if (fp) html += '<div class="o-note">首发对决：胜 ' + fp[0] + "% · 平 " + fp[1] + "% · 负 " + fp[2] + "%</div>";
-  } else if (duo) {
-    html += '<div class="o-note">只算双方先上场的阵容谁能打赢，不含后上场的队友</div>';
+    if (stale) html += '<div class="o-warn">对方后手的阵容是 ' + duoReserveAge(o.reserve_age_opp) + " 回合前的，结果可能不准</div>";
   }
   if (unsure) {
     if (changed.length) {
