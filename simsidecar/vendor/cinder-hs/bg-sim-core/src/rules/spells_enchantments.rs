@@ -68,7 +68,7 @@ pub(crate) fn is_implemented(card_id: &str) -> bool {
             | "BG35_MagicItem_701pe"
             | "BG36_MagicItem_216pe"
             | "BG25_HERO_103pe"
-            // Humming Bird combat Beast attack aura & Enchanted Sentinel magnetized Tavern spell aura.
+            // Humming Bird combat attack aura & Enchanted Sentinel magnetized Tavern spell aura.
             | "BG26_805pe"
             | "BG35_341e"
             | "BG35_341_Ge"
@@ -138,13 +138,14 @@ pub(crate) fn is_implemented(card_id: &str) -> bool {
 }
 
 pub(crate) fn enchantment_deathrattle(card_id: &str) -> Option<Deathrattle> {
+    // 37.2.2: Unholy Ritual gives "Deathrattle: Summon one 1/1 Skeleton" (it was two).
     if card_id == "BG37_900e" {
         return Some(Deathrattle {
             tribes: vec![Tribe::Undead],
             attack: 1,
             health: 1,
             tier: 1,
-            count: 2,
+            count: 1,
             ..Deathrattle::default()
         });
     }

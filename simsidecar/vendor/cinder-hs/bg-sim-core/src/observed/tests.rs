@@ -3044,7 +3044,8 @@ BLOCK_END";
         let scenario =
             scenario_from_combat(&fight, &cards, StartMode::FirstAttackSnapshot).unwrap();
         assert_eq!(scenario.friendly.minions[0].extra_deathrattles.len(), 2);
-        assert_eq!(scenario.opponent.beast_aura, (2, 0));
+        assert_eq!(scenario.opponent.beast_aura, (0, 0));
+        assert_eq!(scenario.opponent.minion_aura_attack, 2);
         assert_eq!(scenario.opponent.minions[0].tavern_spell_aura, (1, 1));
 
         let est = super::estimate(&fight, &cards, Settings::default()).unwrap();
@@ -3059,7 +3060,8 @@ BLOCK_END";
 #[test]
 fn season_15_leviathan_uses_new_step_without_losing_logged_bonus() {
     use crate::OnSummonEffect::LurkingLeviathan;
-    for (id, logged, step) in [("BG35_602", 3, 2), ("BG35_602_G", 6, 4)] {
+    // 37.2.2: the step is +3 Attack (golden +6); 37.2 had +2 (+4).
+    for (id, logged, step) in [("BG35_602", 4, 3), ("BG35_602_G", 8, 6)] {
         let board = [bg_state_engine::Minion {
             entity_id: 1,
             card_id: Some(id.to_owned()),
@@ -3140,11 +3142,11 @@ fn season_15_rules_change_printed_values_without_replacing_observed_stats() {
             observed.base_health,
             observed.reborn_attack
         ),
-        (Some(5), Some(5), Some(5))
+        (Some(6), Some(6), Some(6))
     );
     let golden = observed.golden_upgrade.unwrap();
-    assert_eq!((golden.attack, golden.health, golden.tier), (10, 10, 6));
-    assert_eq!(golden.reborn_attack, Some(10));
+    assert_eq!((golden.attack, golden.health, golden.tier), (12, 12, 6));
+    assert_eq!(golden.reborn_attack, Some(12));
 }
 
 #[test]
@@ -3166,7 +3168,7 @@ fn goldrinn_blessing_aura_and_patch_37_2_diremuck_extract_cleanly() {
         ..Default::default()
     });
     assert_eq!(super::side_persistent_beast_aura(Some(&side)), (330, 90));
-    assert_eq!(super::side_beast_aura_first_attack(Some(&side)), (330, 90));
+    assert_eq!(super::side_minion_aura_first_attack(Some(&side)), 0);
 
     // Patch 37.2 Diremuck Forager without BG27_556pe queues diremuck_summons on a full board.
     let mut opp_side = bg_state_engine::SideSnapshot::default();
@@ -3230,9 +3232,9 @@ fn goldrinn_blessing_aura_and_patch_37_2_diremuck_extract_cleanly() {
             .any(|e| e == "Deathrattle")
     );
 
-    // Unholy Ritual enchantment (BG37_900e) decodes as 2x 1/1 Undead Skeletons.
+    // Unholy Ritual enchantment (BG37_900e) decodes as one 1/1 Undead Skeleton (37.2.2; it was two).
     let ritual = crate::rules::enchantment_deathrattle("BG37_900e").expect("BG37_900e supported");
-    assert_eq!((ritual.count, ritual.attack, ritual.health), (2, 1, 1));
+    assert_eq!((ritual.count, ritual.attack, ritual.health), (1, 1, 1));
     assert_eq!(ritual.tribes, vec![crate::Tribe::Undead]);
 }
 

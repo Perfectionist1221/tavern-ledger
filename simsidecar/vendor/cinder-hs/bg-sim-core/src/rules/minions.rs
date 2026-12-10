@@ -73,7 +73,8 @@ pub(crate) fn start_of_combat_rule(card_id: &str) -> Option<StartOfCombatRule> {
             health: 2 * scale,
             other_only: false,
         },
-        "BG26_805" => StartOfCombatRule::BeastCombatAttackAura { attack: scale },
+        // 37.2.2: "your minions have +1 Attack" (was "your Beasts").
+        "BG26_805" => StartOfCombatRule::MinionCombatAttackAura { attack: scale },
         "BG24_500" => StartOfCombatRule::BuffRandomTribeAndShield {
             tribe: Tribe::Dragon,
             attack: 2,
@@ -143,6 +144,7 @@ pub(crate) fn rally(card_id: &str) -> Option<RallyEffect> {
     let golden = card_id.ends_with("_G");
     let copies = NonZeroU8::new(if golden { 2 } else { 1 }).unwrap();
     Some(match card_id.strip_suffix("_G").unwrap_or(card_id) {
+        // 37.2.2: "Remove Taunt, Reborn, and Resilient from the target."
         "BG25_016" => RallyEffect::StripTauntAndReborn,
         "BG34_604" => RallyEffect::GainTargetAttack { multiplier: copies },
         "BG27_017" => RallyEffect::DamageTargetAndNeighbors {
@@ -176,11 +178,13 @@ pub(crate) fn rally(card_id: &str) -> Option<RallyEffect> {
             attack: copies.get().into(),
             health: copies.get().into(),
         },
+        // 37.2.2: +8/+8 (was +10/+10). The size of "improve this" is not on the card; it is taken
+        // to be the printed buff, as before (coverage/questions.md).
         "BG34_320" => RallyEffect::BuffEachTribeAndImprove {
-            attack: 10,
-            health: 10,
-            step_attack: 10,
-            step_health: 10,
+            attack: 8,
+            health: 8,
+            step_attack: 8,
+            step_health: 8,
             repeats: copies,
         },
         "BG34_925" => RallyEffect::CastChefsChoiceOnRight { repeats: copies },
@@ -267,16 +271,16 @@ pub(crate) fn rally_with_tags(
             let attack = script_num_1
                 .and_then(|v| u16::try_from(v).ok())
                 .filter(|&v| v > 0)
-                .unwrap_or(10);
+                .unwrap_or(8);
             let health = script_num_2
                 .and_then(|v| u16::try_from(v).ok())
                 .filter(|&v| v > 0)
-                .unwrap_or(10);
+                .unwrap_or(8);
             Some(RallyEffect::BuffEachTribeAndImprove {
                 attack,
                 health,
-                step_attack: 10,
-                step_health: 10,
+                step_attack: 8,
+                step_health: 8,
                 repeats,
             })
         }
@@ -321,8 +325,9 @@ pub(crate) fn deathrattle(card_id: &str) -> Option<Deathrattle> {
     }
     use FriendlyDeathrattle::*;
     let effect = match card_id {
-        "BG34_690" => Some(ImproveUndeadAttack { attack: 2 }),
-        "BG34_690_G" => Some(ImproveUndeadAttack { attack: 4 }),
+        // 37.2.2: +3 Attack (golden +6); was +2 (+4).
+        "BG34_690" => Some(ImproveUndeadAttack { attack: 3 }),
+        "BG34_690_G" => Some(ImproveUndeadAttack { attack: 6 }),
         "BG33_828" => Some(BuffWarband {
             attack: 8,
             health: 8,
@@ -338,14 +343,14 @@ pub(crate) fn deathrattle(card_id: &str) -> Option<Deathrattle> {
         "BG31_HERO_811t5_G" => Some(DamageRandomEnemyByOwnAttack {
             times: NonZeroU8::new(2).unwrap(),
         }),
-        // bgsim patch: Timewarped Scourfin.
+        // bgsim patch: Timewarped Scourfin. 37.2.2: +10/+10 (golden +20/+20); was +7/+7 (+14/+14).
         "BG34_Giant_017" => Some(SummonRandomFromHandBuffed {
-            attack: 7,
-            health: 7,
+            attack: 10,
+            health: 10,
         }),
         "BG34_Giant_017_G" => Some(SummonRandomFromHandBuffed {
-            attack: 14,
-            health: 14,
+            attack: 20,
+            health: 20,
         }),
         // bgsim patch: Kangor's Apprentice.
         "BGS_012" => Some(SummonDeadMechs {
@@ -664,13 +669,14 @@ pub(crate) fn deathrattle(card_id: &str) -> Option<Deathrattle> {
             give_divine_shield: true,
             murloc_only: false,
         }),
+        // 37.2.2: +3 Health (golden +6); was +2 (+4).
         "BG34_Giant_306" => Some(ImproveBloodGems {
             attack: 0,
-            health: 2,
+            health: 3,
         }),
         "BG34_Giant_306_G" => Some(ImproveBloodGems {
             attack: 0,
-            health: 4,
+            health: 6,
         }),
         "BG34_Giant_328" => Some(SummonRandomTribeAndGet {
             tribe: Tribe::Pirate,
@@ -1085,8 +1091,15 @@ pub(crate) fn avenge(card_id: &str) -> Option<Avenge> {
                 count: NonZeroU8::new(if card_id.ends_with("_G") { 2 } else { 1 }).unwrap(),
             },
         ),
-        "BG34_Giant_598" | "BG34_Giant_598_G" | "BG34_Giant_605" | "BG34_Giant_605_G" => (
+        "BG34_Giant_598" | "BG34_Giant_598_G" => (
             4,
+            AvengeEffect::GainHandCards {
+                count: NonZeroU8::new(if card_id.ends_with("_G") { 2 } else { 1 }).unwrap(),
+            },
+        ),
+        // 37.2.2: Timewarped Traveler is Avenge (3); was (4).
+        "BG34_Giant_605" | "BG34_Giant_605_G" => (
+            3,
             AvengeEffect::GainHandCards {
                 count: NonZeroU8::new(if card_id.ends_with("_G") { 2 } else { 1 }).unwrap(),
             },
@@ -1271,7 +1284,8 @@ pub(crate) fn on_summon_with_tags(
             let hp = script_num_2
                 .and_then(|v| u16::try_from(v).ok())
                 .filter(|&v| v > 0)
-                .unwrap_or(3 * scale);
+                .unwrap_or(4 * scale);
+            // 37.2.2: the printed buff is +4/+4 (golden +8/+8); was +4/+3 (+8/+6).
             OnSummonEffect::BuffSummonedTribe {
                 tribe: Tribe::Beast,
                 attack: atk,
@@ -1318,23 +1332,25 @@ pub(crate) fn on_friendly_death(card_id: &str) -> Option<OnFriendlyDeathEffect> 
         "BG25_013_G" => OnFriendlyDeathEffect::RotHideGnoll { attack: 2 },
         // bgsim patch: Flesheating Ghoul (no golden version) and Timewarped Ghoul-acabra.
         "BG26_tt_004" => OnFriendlyDeathEffect::AnyDeathGainAttack { attack: 1 },
+        // 37.2.2: Ghoul-acabra +4/+3 (golden +8/+6), was +3/+2 (+6/+4); Hyena +3/+4 (golden
+        // +6/+8), was +2/+3 (+4/+6).
         "BG34_Giant_609" => OnFriendlyDeathEffect::BuffWarbandOnDeathrattle {
-            attack: 3,
-            health: 2,
+            attack: 4,
+            health: 3,
         },
         "BG34_Giant_609_G" => OnFriendlyDeathEffect::BuffWarbandOnDeathrattle {
-            attack: 6,
-            health: 4,
+            attack: 8,
+            health: 6,
         },
         "BG34_Giant_581" => OnFriendlyDeathEffect::BuffSelfOnTribeDeath {
             tribe: Tribe::Beast,
-            attack: 2,
-            health: 3,
+            attack: 3,
+            health: 4,
         },
         "BG34_Giant_581_G" => OnFriendlyDeathEffect::BuffSelfOnTribeDeath {
             tribe: Tribe::Beast,
-            attack: 4,
-            health: 6,
+            attack: 6,
+            health: 8,
         },
         _ => return None,
     })
@@ -1363,8 +1379,9 @@ pub(crate) fn deathrattle_scaling(card_id: &str) -> Option<(u16, u16)> {
     Some(match card_id {
         "BG35_342" => (4, 2),
         "BG35_342_G" => (8, 4),
-        "BG34_Giant_202" => (4, 3),
-        "BG34_Giant_202_G" => (8, 6),
+        // 37.2.2: +5/+4 (golden +10/+8); was +4/+3 (+8/+6).
+        "BG34_Giant_202" => (5, 4),
+        "BG34_Giant_202_G" => (10, 8),
         _ => return None,
     })
 }
@@ -1550,23 +1567,25 @@ pub(crate) fn on_friendly_taunt_attacked(_card_id: &str) -> Option<OnFriendlyTau
 
 pub(crate) fn on_card_added_to_hand(card_id: &str) -> Option<OnHandAddEffect> {
     Some(match card_id {
+        // 37.2.2: The Shadow of Doubt +5/+5 (golden +10/+10), was +4/+5 (+8/+10); Timewarped Peggy
+        // +2/+3 (golden: twice), was +1/+1.
         "BG36_109" => OnHandAddEffect::BuffDeity {
-            attack: 4,
+            attack: 5,
             health: 5,
         },
         "BG36_109_G" => OnHandAddEffect::BuffDeity {
-            attack: 8,
+            attack: 10,
             health: 10,
         },
         "BG34_Giant_327" => OnHandAddEffect::BuffTribe {
             tribe: Tribe::Pirate,
-            attack: 1,
-            health: 1,
+            attack: 2,
+            health: 3,
         },
         "BG34_Giant_327_G" => OnHandAddEffect::BuffTribe {
             tribe: Tribe::Pirate,
-            attack: 2,
-            health: 2,
+            attack: 4,
+            health: 6,
         },
         "BG25_032" => OnHandAddEffect::BuffRandomOtherTribe {
             tribe: Tribe::Pirate,
@@ -1590,10 +1609,11 @@ pub(crate) fn on_battlecry_triggered(card_id: &str) -> Option<OnBattlecryEffect>
         "TB_BaconUps_109" => 2,
         _ => return None,
     };
+    // 37.2.2: +3/+3 (golden +6/+6); was +2/+2 (+4/+4).
     Some(OnBattlecryEffect::BuffTribe {
         tribe: Tribe::Dragon,
-        attack: 2 * scale,
-        health: 2 * scale,
+        attack: 3 * scale,
+        health: 3 * scale,
     })
 }
 
@@ -1704,10 +1724,11 @@ pub(crate) fn battlecry_effect(card_id: &str) -> Option<BattlecryEffect> {
         "BG37_322" => Some(BattlecryEffect::GainHandCards {
             count: NonZeroU8::new(1).unwrap(),
         }),
-        "BG32_820" | "BG36_103" => Some(BattlecryEffect::GainHandCards {
+        // 37.2.2: Leyline Surfacer (BG35_881) is back in the pool.
+        "BG32_820" | "BG35_881" | "BG36_103" => Some(BattlecryEffect::GainHandCards {
             count: NonZeroU8::new(1).unwrap(),
         }),
-        "BG32_820_G" | "BG36_103_G" => Some(BattlecryEffect::GainHandCards {
+        "BG32_820_G" | "BG35_881_G" | "BG36_103_G" => Some(BattlecryEffect::GainHandCards {
             count: NonZeroU8::new(2).unwrap(),
         }),
         "BG34_319" => Some(BattlecryEffect::GainRandomTier6 {

@@ -357,31 +357,37 @@ fn reborn_listeners_of_the_middle_tier() {
 
 #[test]
 fn tavern_spell_modifiers_of_the_middle_tier() {
-    // A Beast attacks, Timewarped Cage Gnawer (slot 2, a Beast, 0 Attack) casts Goldrinn's
-    // Blessing: +1/+1 to our Beasts, plus what the modifiers add.
+    // Timewarped Goldrinn (a 1/1 Taunt here) dies first and its Deathrattle casts Goldrinn's
+    // Blessing twice: +2/+2 to our Beasts each (37.2.2), plus what the modifiers add. (Before
+    // 37.2.2 this test cast one +1/+1 Blessing with Timewarped Cage Gnawer, which now has an Avenge.)
     let blessing = |first: M| {
-        let s = fight(side(vec![first, v("BEAST", 1, 50), m("BG37_Giant_303").stats(0, 100)]), wall(0));
-        (gain_at_first_attack(&s, 1, 0), gain_at_first_attack(&s, 1, 2))
+        let step = first_death(vec![m("BG34_Giant_362").stats(1, 1).kw("TAUNT"), first.stats(0, 100), v("BEAST", 0, 50)], 5);
+        let got = our_stats(&step, &[1, 2]);
+        ((got[0].0, got[0].1 - 100), (got[1].0, got[1].1 - 50))
     };
     // Humongous: Tavern spells give +1/+2 more (golden +2/+4).
-    assert_eq!(blessing(m("BG32_341").stats(0, 100)).1, (2, 3));
-    assert_eq!(blessing(m("BG32_341_G").stats(0, 100)).1, (3, 5));
+    assert_eq!(blessing(m("BG32_341")).1, (2 * 3, 2 * 4));
+    assert_eq!(blessing(m("BG32_341_G")).1, (2 * 4, 2 * 6));
     // Cruel Mindflayer: itself +1/+2 per Tavern spell (golden +2/+4).
-    assert_eq!(blessing(m("BG36_108").stats(0, 100)), ((1, 2), (1, 1)));
-    assert_eq!(blessing(m("BG36_108_G").stats(0, 100)), ((2, 4), (1, 1)));
+    assert_eq!(blessing(m("BG36_108")), ((2, 4), (4, 4)));
+    assert_eq!(blessing(m("BG36_108_G")), ((4, 8), (4, 4)));
     // Charging Czarina: your minions with Divine Shield +4 Attack (golden +8).
-    assert_eq!(blessing(m("BG28_741").stats(0, 100)), ((4, 0), (1, 1)));
-    assert_eq!(blessing(m("BG28_741_G").stats(0, 100)), ((8, 0), (1, 1)));
+    assert_eq!(blessing(m("BG28_741")), ((8, 0), (4, 4)));
+    assert_eq!(blessing(m("BG28_741_G")), ((16, 0), (4, 4)));
     // Deathrattles that improve Tavern spells for the rest of the game: Dark Puppeteer +4 Health
-    // (golden +8), Friendly ghoul BG32_880 +1 Attack (golden +2). They die first.
+    // (golden +8), Friendly ghoul BG32_880 +1 Attack (golden +2). They die first, Goldrinn second.
     let after_death = |dying: &'static str| {
-        let s = fight(side(vec![m(dying).stats(1, 1).kw("TAUNT"), v("BEAST", 1, 5000), m("BG37_Giant_303").stats(0, 100)]), wall(1));
-        gain_at_first_attack(&s, 1, 2)
+        let s = fight(side(vec![m(dying).stats(1, 1).kw("TAUNT"), m("BG34_Giant_362").stats(1, 1).kw("TAUNT"), v("BEAST", 0, 5000)]), wall(1));
+        let all = steps(&s, 0);
+        let (before, after) = death_resolution(&all, 2);
+        assert!(ours(&before, 1).is_some() && ours(&after, 1).is_none(), "{dying}: Goldrinn dies second:\n{}", story(&all));
+        let (b, a) = (ours(&before, 2).unwrap(), ours(&after, 2).unwrap());
+        (a.attack - b.attack, a.health - b.health)
     };
-    assert_eq!(after_death("BG36_104"), (1, 5));
-    assert_eq!(after_death("BG36_104_G"), (1, 9));
-    assert_eq!(after_death("BG32_880"), (2, 1));
-    assert_eq!(after_death("BG32_880_G"), (3, 1));
+    assert_eq!(after_death("BG36_104"), (2 * 2, 2 * 6));
+    assert_eq!(after_death("BG36_104_G"), (2 * 2, 2 * 10));
+    assert_eq!(after_death("BG32_880"), (2 * 3, 2 * 2));
+    assert_eq!(after_death("BG32_880_G"), (2 * 4, 2 * 2));
 }
 
 // ---- Start of Combat ----

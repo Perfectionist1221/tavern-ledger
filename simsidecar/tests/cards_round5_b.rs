@@ -186,11 +186,16 @@ fn golden_prickly_piper_improves_blood_gems_by_two_attack() {
 
 #[test]
 fn golden_blue_whelp_improves_tavern_spells() {
-    // Blue Whelp attacks first (Rally: Tavern spells +2 Health more; normal +1), then a Beast
-    // attacks and Timewarped Cage Gnawer casts Goldrinn's Blessing (+1/+1 to Beasts).
+    // Blue Whelp attacks first (Rally: Tavern spells +2 Health more; normal +1), then the enemy
+    // kills Timewarped Goldrinn (a 1/1 Taunt here), whose Deathrattle casts Goldrinn's Blessing
+    // twice (+2/+2 to Beasts each since 37.2.2). (Before 37.2.2 Timewarped Cage Gnawer cast one
+    // +1/+1 Blessing here; it now has an Avenge.)
     for (id, extra) in [("BG33_924", 1), ("BG33_924_G", 2)] {
-        let s = fight(side(vec![m(id).stats(1, 100), v("BEAST", 1, 50), m("BG37_Giant_303").stats(0, 100)]), wall(0));
-        assert_eq!(gain_at_first_attack(&s, 1, 2), (1, 1 + extra), "{id}");
+        let s = fight(side(vec![m(id).stats(1, 100), m("BG34_Giant_362").stats(1, 1).kw("TAUNT"), v("BEAST", 0, 50)]), wall(5));
+        let all = steps(&s, 0);
+        assert_eq!(all.iter().find_map(|st| st.active_attacker), Some((0, 0)), "{id}: the Whelp attacks first:\n{}", story(&all));
+        let step = after_our_death(&all, 1).unwrap_or_else(|| panic!("{id}: Goldrinn never died:\n{}", story(&all)));
+        assert_eq!(our_stats(&step, &[2]), [(2 * 2, 50 + 2 * (2 + extra))], "{id}");
     }
 }
 
@@ -260,15 +265,23 @@ fn golden_zergling_summons_two_copies() {
 // ---- Rally, attacks and kills ----
 
 #[test]
-fn straight_shot_removes_all_bonus_keywords_from_its_target() {
+fn straight_shot_removes_taunt_reborn_and_resilient_from_its_target() {
+    // 37.2.2: "Rally: Remove Taunt, Reborn, and Resilient from the target" (37.2 removed every
+    // Bonus Keyword): Windfury and Venomous stay.
     use Keyword::*;
     for id in ["BG25_016", "BG25_016_G"] {
-        let enemy = v("NONE", 0, 100).kw("TAUNT").kw("REBORN").kw("WINDFURY").kw("VENOMOUS");
+        let enemy = v("NONE", 0, 100).kw("TAUNT").kw("REBORN").kw("RESILIENT").kw("WINDFURY").kw("VENOMOUS");
         let all = steps(&fight(side(vec![m(id).stats(1, 100)]), side(vec![enemy])), 0);
-        let (_, at) = our_attacks(&all, 0).into_iter().next().unwrap_or_else(|| panic!("{}", story(&all)));
+        let (before, at) = our_attacks(&all, 0).into_iter().next().unwrap_or_else(|| panic!("{}", story(&all)));
+        for k in [Taunt, Reborn, Resilient, Windfury, Venomous] {
+            assert!(has(&before.opponent[0], k), "{id}: the target had no {k:?}: {:?}", before.opponent[0].keywords);
+        }
         let target = &at.opponent[0];
-        for k in [Taunt, Reborn, Windfury, Venomous, DivineShield] {
+        for k in [Taunt, Reborn, Resilient] {
             assert!(!has(target, k), "{id}: target kept {k:?}: {:?}", target.keywords);
+        }
+        for k in [Windfury, Venomous] {
+            assert!(has(target, k), "{id}: target lost {k:?}: {:?}", target.keywords);
         }
     }
 }

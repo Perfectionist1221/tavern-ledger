@@ -592,9 +592,10 @@ fn plaguerunner_buffs_undead_summons_and_reborn_in_its_death_wave() {
         &mut test_random(),
         &mut 0,
     );
-    assert_eq!(board.undead_attack_bonus, 7);
+    // 37.2.2: Plaguerunner gives +3 Attack (was +2).
+    assert_eq!(board.undead_attack_bonus, 8);
     assert_eq!(board.len(), 4);
-    assert!(board.slots[..3].iter().all(|unit| unit.attack == 8));
+    assert!(board.slots[..3].iter().all(|unit| unit.attack == 9));
     assert_eq!(board.slots[3].attack, 1);
 }
 
@@ -5790,7 +5791,7 @@ fn resilient_halves_primary_attacks_but_not_retaliation_or_effect_damage() {
 }
 
 #[test]
-fn season_15_straight_shot_strips_keywords_and_multi_hit_shield() {
+fn season_15_straight_shot_strips_taunt_reborn_and_resilient_only() {
     let mut ctx = TestCtx::new();
     ctx.static_effects[0].season_15 = true;
     let mut defenders = Board::default();
@@ -5814,8 +5815,17 @@ fn season_15_straight_shot_strips_keywords_and_multi_hit_shield() {
         &mut test_random(),
         &mut 0,
     );
-    assert_eq!(defenders.slots[0].shield_hits(), 0);
-    assert_eq!(defenders.slots[0].flags(), Keyword::Cleave.bit());
+    // 37.2.2: "Remove Taunt, Reborn, and Resilient from the target"; the other keywords and the
+    // multi-hit Divine Shield stay (37.2 removed every Bonus Keyword).
+    assert_eq!(defenders.slots[0].shield_hits(), 5);
+    assert_eq!(
+        defenders.slots[0].flags(),
+        Keyword::DivineShield.bit()
+            | Keyword::Windfury.bit()
+            | Keyword::Venomous.bit()
+            | Keyword::Stealth.bit()
+            | Keyword::Cleave.bit()
+    );
 }
 
 #[test]
@@ -6156,7 +6166,8 @@ fn prototype_builder_waits_and_copies_current_bonus_keywords_once() {
     let automaton = board.slots[MAX_BOARD_SIZE - 1];
     assert!(automaton.has(Keyword::Resilient, &ctx.templates));
     assert!(!automaton.has(Keyword::Cleave, &ctx.templates));
-    assert_eq!((automaton.attack, automaton.health), (9, 8));
+    // 37.2.2: +4/+2 per earlier Automaton (was +3/+2).
+    assert_eq!((automaton.attack, automaton.health), (11, 8));
     assert_eq!(automaton.shield_hits(), 1);
     assert_eq!(board.space_queue_len, 0);
 }
@@ -6408,7 +6419,8 @@ fn catacomb_crasher_buffs_warband_for_each_repeated_excess_summon() {
     assert!(
         board.slots[..board.len()]
             .iter()
-            .all(|unit| (unit.attack, unit.health) == (17, 26))
+            // 37.2.2: golden +6/+4 per excess summon (was +4/+4), four excess summons.
+            .all(|unit| (unit.attack, unit.health) == (25, 26))
     );
 }
 
@@ -6555,6 +6567,8 @@ fn seasonal_deathrattles_use_their_own_game_counters() {
                         friendly_effect: Some(FriendlyDeathrattle::BuffElementalsByPlayed {
                             base: 2,
                             per_elemental: 1,
+                            base_health: 4,
+                            per_elemental_health: 2,
                         }),
                         ..Default::default()
                     }),
@@ -6606,7 +6620,8 @@ fn seasonal_deathrattles_use_their_own_game_counters() {
     };
     assert!(monkey.is_tribe(Tribe::Beast));
     assert_eq!((monkey.attack, monkey.health), (12, 12));
-    assert_eq!((elemental.attack, elemental.health), (6, 15));
+    // Attack 1 + 2 + 3 x 1; Health 10 + 4 + 3 x 2 (the Health has its own pair since 37.2.2).
+    assert_eq!((elemental.attack, elemental.health), (6, 20));
     assert_eq!(untyped.attack, 1);
     assert_eq!(other.attack, 1);
 }
@@ -6791,7 +6806,7 @@ fn season_15_card_rules_cover_golden_manasaber_effusive_dancer_and_loti() {
     crate::apply_season_15_card_rules("BG37_324", &mut loti);
     let loti_mission = loti.combat_mission.expect("loti mission");
     assert_eq!(loti_mission.event, crate::CombatMissionEvent::DamageDealt);
-    assert_eq!(loti_mission.remaining, 60);
+    assert_eq!(loti_mission.remaining, 40);
     assert_eq!(
         loti_mission.reward,
         crate::CombatMissionReward::GainHandCards {
@@ -7089,7 +7104,8 @@ fn golden_season_15_multipliers_and_remaining_hooks_work() {
                     shield_prevented_attack_mult: 2,
                     ..Default::default()
                 },
-                // Slot 4: Golden Timewarped Soldier (2x SelfStatsToDeity).
+                // Slot 4: 2x SelfStatsToDeity (golden Timewarped Soldier's rule before 37.2.2; the
+                // card now acts only outside combat and no longer maps to this effect).
                 Minion {
                     attack: 4,
                     health: 6,
@@ -7232,7 +7248,7 @@ fn golden_season_15_multipliers_and_remaining_hooks_work() {
                     ),
                     ..Default::default()
                 },
-                // Slot 4: Timewarped Spawn of N'Zoth (DR GiveMaxStatsToDeity 1x).
+                // Slot 4: Timewarped Spawn of N'Zoth (DR GiveMaxAttackToDeity 1x; 37.2.2: Attack only).
                 Minion {
                     attack: 7,
                     health: 9,
@@ -7240,7 +7256,7 @@ fn golden_season_15_multipliers_and_remaining_hooks_work() {
                     tribes: vec![Tribe::Aberration],
                     deathrattle: Some(Deathrattle {
                         count: 0,
-                        friendly_effect: Some(FriendlyDeathrattle::GiveMaxStatsToDeity {
+                        friendly_effect: Some(FriendlyDeathrattle::GiveMaxAttackToDeity {
                             multiplier: NonZeroU8::MIN,
                         }),
                         ..Deathrattle::default()
@@ -7309,7 +7325,7 @@ fn golden_season_15_multipliers_and_remaining_hooks_work() {
     let compiled2 = Combat::from_scenario(&scenario2).unwrap();
     let [mut board2, mut enemy2] = compiled2.boards;
 
-    // Kill slots 4, 5, 6 in one wave -> tests Shackled Shade, GiveMaxStatsToDeity, Underrot Infestor (summons Aberrations -> triggers Eyestalk!), BuffEachTribe, and Avenge hooks.
+    // Kill slots 4, 5, 6 in one wave -> tests Shackled Shade, GiveMaxAttackToDeity, Underrot Infestor (summons Aberrations -> triggers Eyestalk!), BuffEachTribe, and Avenge hooks.
     for s in 4..=6 {
         board2.slots[s].health = 0;
     }
@@ -7472,8 +7488,8 @@ fn season_15_nzoth_has_taunt_returns_to_sleep_and_reawakens_and_bg37_ids_bind() 
     assert_eq!(
         colossus.on_excess_summon,
         Some(crate::OnExcessSummonEffect::BuffHighestHealthAlly {
-            attack: 10,
-            health: 10,
+            attack: 12,
+            health: 12,
         })
     );
 
@@ -7699,22 +7715,26 @@ fn season_15_nzoth_has_taunt_returns_to_sleep_and_reawakens_and_bg37_ids_bind() 
     ));
     let mut cage = Minion::default();
     crate::apply_season_15_card_rules("BG37_Giant_303", &mut cage);
+    // 37.2.2: "Avenge (3): Cast Goldrinn's Blessing" (it was "whenever another friendly Beast attacks").
+    assert_eq!(cage.on_friendly_attack, None);
     assert!(matches!(
-        cage.on_friendly_attack,
-        Some(crate::OnFriendlyAttackEffect::CastGoldrinnBlessing { count }) if count.get() == 1
+        cage.avenge,
+        Some(crate::Avenge { deaths, effect: crate::AvengeEffect::CastGoldrinnBlessing { count } })
+            if deaths.get() == 3 && count.get() == 1
     ));
 }
 
 #[test]
 fn season_15_discard_scaling_and_nzoth_awake_buff_and_reborn_order() {
-    // 1. Timewarped Converter scales +4/+4 per discard (+8/+8 golden), Tainted Tormentor +3 (+6 golden).
+    // 1. Timewarped Converter scales +3/+3 per discard (+6/+6 golden; 37.2.2, was +4/+4 and +8/+8),
+    //    Tainted Tormentor +3 (+6 golden).
     let mut conv = Minion::default();
     crate::apply_season_15_card_rules("BG37_Giant_528", &mut conv);
     assert!(matches!(
         conv.deathrattle.as_ref().and_then(|d| d.friendly_effect),
         Some(FriendlyDeathrattle::BuffDeityByDiscards {
-            base: 4,
-            per_discard: 4
+            base: 3,
+            per_discard: 3
         })
     ));
     let mut conv_g = Minion::default();
@@ -7722,8 +7742,8 @@ fn season_15_discard_scaling_and_nzoth_awake_buff_and_reborn_order() {
     assert!(matches!(
         conv_g.deathrattle.as_ref().and_then(|d| d.friendly_effect),
         Some(FriendlyDeathrattle::BuffDeityByDiscards {
-            base: 8,
-            per_discard: 8
+            base: 6,
+            per_discard: 6
         })
     ));
     let mut tormentor_g = Minion::default();
@@ -7766,7 +7786,7 @@ fn season_15_discard_scaling_and_nzoth_awake_buff_and_reborn_order() {
         friendly: crate::Warband {
             hero_health: 30,
             tavern_tier: 6,
-            discarded_this_game: 17, // Timewarped Converter = 4 + 4*17 = +72/+72
+            discarded_this_game: 17, // Timewarped Converter = 3 + 3*17 = +54/+54
             effects: crate::CombatEffects {
                 season_15: true,
                 ..Default::default()
@@ -7799,7 +7819,7 @@ fn season_15_discard_scaling_and_nzoth_awake_buff_and_reborn_order() {
     let mut random = test_random();
 
     // Slot 0 (Timewarped Converter with Reborn) dies on a 7-minion board with remaining=1:
-    // Deathrattle buffs N'Zoth by +72/+72 (290/231 -> 362/303), then N'Zoth awakens BEFORE Reborn!
+    // Deathrattle buffs N'Zoth by +54/+54 (290/231 -> 344/285), then N'Zoth awakens BEFORE Reborn!
     board.slots[0].health = 0;
     board.resolve_deaths(&mut enemy, compiled.pools(), &mut random, &mut 0);
     assert_eq!(board.len(), 7);
@@ -7809,7 +7829,7 @@ fn season_15_discard_scaling_and_nzoth_awake_buff_and_reborn_order() {
         .expect("N'Zoth must awaken before Reborn fills the 7th slot");
     assert_eq!(
         (board.slots[nzoth_idx].attack, board.slots[nzoth_idx].health),
-        (362, 303)
+        (344, 285)
     );
 
     // Buffing Deity while N'Zoth is awake must update BOTH the live N'Zoth AND stored Deity stats
@@ -7817,9 +7837,9 @@ fn season_15_discard_scaling_and_nzoth_awake_buff_and_reborn_order() {
     board.buff_deity_stat_delta(72, 72, compiled.pools().templates);
     assert_eq!(
         (board.slots[nzoth_idx].attack, board.slots[nzoth_idx].health),
-        (434, 375)
+        (416, 357)
     );
-    assert_eq!((board.deity_attack, board.deity_health), (434, 375));
+    assert_eq!((board.deity_attack, board.deity_health), (416, 357));
 }
 
 #[test]

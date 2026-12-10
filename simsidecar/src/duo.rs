@@ -62,6 +62,9 @@ pub struct RoundOdds {
     pub opp_reserve_age: Option<u32>,
     /// Card ids of the minions on the table (each once; never a board in reserve).
     pub minions: Vec<String>,
+    /// What makes these odds a rough guide only, as card ids (a card that needs a hand the log hides,
+    /// a counter the log does not give); empty when nothing.
+    pub unsure: Vec<String>,
 }
 
 #[derive(Default)]
@@ -73,6 +76,8 @@ pub struct Duo {
     next_opponent: Option<u32>,
     /// The last board seen of each player, and the round it was seen in.
     boards: HashMap<u32, (DuoWarband, u32)>,
+    /// What made the odds of that board a rough guide (see `RoundOdds::unsure`).
+    unsure: HashMap<u32, Vec<String>>,
     /// How fast each player's board grew between the last two times it was seen: the factor per
     /// round on the sum of its minions' Attack and Health.
     growth: HashMap<u32, f64>,
@@ -106,7 +111,7 @@ fn grown(board: &DuoWarband, rate: f64, age: u32) -> DuoWarband {
 }
 
 fn empty_warband() -> DuoWarband {
-    DuoWarband { tavern_tier: 1, minions: Vec::new(), blood_gem: Default::default(), undead_attack_bonus: 0, next_attacker: 0 }
+    DuoWarband { tavern_tier: 1, minions: Vec::new(), blood_gem: Default::default(), undead_attack_bonus: 0, next_attacker: 0, hand: Vec::new() }
 }
 
 impl Duo {
@@ -202,8 +207,9 @@ impl Duo {
         if table.friendly.is_empty() {
             return;
         }
-        if let Ok(board) = observed::duo_warband_from_table(&table, CombatSide::Friendly, cards, false) {
+        if let Ok((board, unsure)) = observed::duo_warband_from_table(&table, CombatSide::Friendly, cards, false) {
             self.remember(local, board, table.round);
+            self.unsure.insert(local, unsure);
         }
     }
 
@@ -234,6 +240,7 @@ impl Duo {
         let round = table.round;
         let sides = [CombatSide::Friendly, CombatSide::Opposing];
         let mut now: [Option<DuoWarband>; 2] = [None, None];
+        let mut unsure: Vec<String> = Vec::new();
         for side in 0..2 {
             if let Some(player) = came_on[side] {
                 self.on_table[side] = Some(player);
@@ -244,7 +251,8 @@ impl Duo {
             // A board that came on in this window is fresh (its Start of Combat is still to come);
             // one that stays on has had it.
             let fresh = came_on[side].is_some();
-            let mut board = observed::duo_warband_from_table(&table, sides[side], cards, !fresh).ok()?;
+            let (mut board, side_unsure) = observed::duo_warband_from_table(&table, sides[side], cards, !fresh).ok()?;
+            unsure.extend(side_unsure.iter().cloned());
             if fresh {
                 self.last_attack[side] = None;
             } else if let Some((order, at)) = &self.last_attack[side] {
@@ -255,6 +263,7 @@ impl Duo {
             }
             if let (true, Some(player)) = (fresh, came_on[side]) {
                 self.remember(player, board.clone(), round);
+                self.unsure.insert(player, side_unsure);
             }
             now[side] = Some(board);
         }
@@ -273,6 +282,7 @@ impl Duo {
             // the player's own earlier pace.
             let rate = self.growth.get(&on).or_else(|| self.growth.get(&partner)).copied().unwrap_or(1.0);
             reserve[side] = grown(board, rate, age);
+            unsure.extend(self.unsure.get(&partner).into_iter().flatten().cloned());
             ages[side] = Some(age);
         }
         let [own_now, opp_now] = now;
@@ -301,6 +311,11 @@ impl Duo {
             own_reserve_age: ages[0],
             opp_reserve_age: ages[1],
             minions: table_minions(&table),
+            unsure: {
+                unsure.sort();
+                unsure.dedup();
+                unsure
+            },
         })
     }
 }

@@ -122,7 +122,8 @@ fn timewarped_amalgadon_has_its_keywords_and_two_plants() {
     }
 }
 
-// ---- Tavern spells cast in combat (Goldrinn's Blessing: your Beasts +1/+1 wherever they are) ----
+// ---- Tavern spells cast in combat (Goldrinn's Blessing: your Beasts +2/+2 wherever they are;
+// +1/+1 before 37.2.2) ----
 
 #[test]
 fn tavern_spell_listeners_fire_for_each_blessing_cast_in_combat() {
@@ -133,11 +134,11 @@ fn tavern_spell_listeners_fire_for_each_blessing_cast_in_combat() {
         ((got[0].0 - l.attack, got[0].1 - l.health), got[1])
     };
     // Timewarped Goldrinn itself (BG34_Giant_362, see `two_blessings`): two casts (golden: four),
-    // +1/+1 each.
+    // +2/+2 each.
     assert_eq!(m("BG34_Giant_362").id, two_blessings().id);
-    assert_eq!(after("T_NONE", v("BEAST", 1, 50)), ((0, 0), (3, 52)));
+    assert_eq!(after("T_NONE", v("BEAST", 1, 50)), ((0, 0), (5, 54)));
     let step = first_death(vec![m("BG34_Giant_362_G").stats(1, 1).kw("TAUNT"), v("BEAST", 1, 50), v("NONE", 1, 50)], 5);
-    assert_eq!(our_stats(&step, &[1, 2]), [(5, 54), (1, 50)]);
+    assert_eq!(our_stats(&step, &[1, 2]), [(9, 58), (1, 50)]);
     // Timecap'n Hooktail: your minions +1 Attack per cast (golden: twice).
     assert_eq!(after("BG27_005", v("NONE", 1, 50)), ((2, 0), (3, 50)));
     assert_eq!(after("BG27_005_G", v("NONE", 1, 50)), ((4, 0), (5, 50)));
@@ -148,9 +149,10 @@ fn tavern_spell_listeners_fire_for_each_blessing_cast_in_combat() {
     // Sha of Fear: your minions +3/+3 per cast (golden +6/+6).
     assert_eq!(after("BG36_111", v("NONE", 1, 50)), ((6, 6), (7, 56)));
     assert_eq!(after("BG36_111_G", v("NONE", 1, 50)), ((12, 12), (13, 62)));
-    // Enchanted Sentinel: Tavern spells give an extra +1/+1 (golden +2/+2).
-    assert_eq!(after("BG35_341", v("BEAST", 1, 50)), ((0, 0), (5, 54)));
-    assert_eq!(after("BG35_341_G", v("BEAST", 1, 50)), ((0, 0), (7, 56)));
+    // Enchanted Sentinel: Tavern spells give an extra +1/+1 (golden +2/+2): two casts of +3/+3
+    // (golden +4/+4).
+    assert_eq!(after("BG35_341", v("BEAST", 1, 50)), ((0, 0), (7, 56)));
+    assert_eq!(after("BG35_341_G", v("BEAST", 1, 50)), ((0, 0), (9, 58)));
 }
 
 #[test]
@@ -265,20 +267,21 @@ fn deathly_striker_summons_the_undead_it_got() {
 
 #[test]
 fn auto_assembler_summons_an_automaton_that_counts_the_earlier_ones() {
-    // Ancestral Automaton: 3/4, +3/+2 for each other one summoned this game (golden 6/8, +6/+4).
-    // Three were summoned before, one of them is on the board (3/4 + 2 others = 9/8).
+    // Ancestral Automaton: 3/4, +4/+2 for each other one summoned this game (golden 6/8, +8/+4;
+    // 37.2.2, the Attack step was 3). Three were summoned before, one of them is on the board
+    // (its 9/8 is given); the new one is 3/4 + 3 x 4/2, and the old one gains +4/+2.
     let board = |assembler: &'static str| {
         let mut s = side(vec![m(assembler).stats(2, 1).kw("TAUNT"), m("BG_TTN_401").stats(9, 8)]);
         s.automatons_summoned = Some(3);
         after_first_death(&fight(s, wall(5)))
     };
     let step = board("BG32_172");
-    assert_eq!(summoned(&step.friendly), [(12, 10)]);
-    assert_eq!(our_stats(&step, &[1]), [(12, 10)]);
+    assert_eq!(summoned(&step.friendly), [(15, 10)]);
+    assert_eq!(our_stats(&step, &[1]), [(13, 10)]);
     let step = board("BG32_172_G");
-    assert_eq!(summoned(&step.friendly), [(24, 20)]);
+    assert_eq!(summoned(&step.friendly), [(30, 20)]);
     assert!(step.friendly.iter().any(|u| u.origin_slot.is_none() && u.golden));
-    assert_eq!(our_stats(&step, &[1]), [(12, 10)]);
+    assert_eq!(our_stats(&step, &[1]), [(13, 10)]);
 }
 
 #[test]
@@ -304,24 +307,25 @@ fn prototype_builder_summons_an_automaton_with_its_bonus_keywords() {
 #[test]
 fn beast_summon_listeners() {
     // Foul Egg's 3/3 Chicken is an Undead Beast. Banana Slamma doubles its Attack (golden: x3);
-    // Timewarped Tamuzo doubles both stats (golden: x3); Lurking Leviathan gives +2 Attack and
-    // then +2 more to the next one (golden +4); Timewarped Jungle King +4/+3 (golden +8/+6); Arms
-    // Dealer +1 Attack to a summoned Undead; Humming Bird's +1 Attack reaches Beasts summoned later.
+    // Timewarped Tamuzo doubles both stats (golden: x3); Lurking Leviathan gives +3 Attack and
+    // then +3 more to the next one (golden +6); Timewarped Jungle King +4/+4 (golden +8/+8); Arms
+    // Dealer +1 Attack to a summoned Undead; Humming Bird's +1 Attack reaches minions summoned
+    // later. (37.2.2: Leviathan was +2/+4, Jungle King +4/+3 and +8/+6, Humming Bird Beasts only.)
     let chicken = |listener: M| summoned(&first_death(vec![m("BG26_RLK_833").kw("TAUNT"), listener.stats(0, 100)], 5).friendly);
     assert_eq!(chicken(m("BG26_802")), [(6, 3)]);
     assert_eq!(chicken(m("BG26_802_G")), [(9, 3)]);
     assert_eq!(chicken(m("BG34_Giant_595")), [(6, 6)]);
     assert_eq!(chicken(m("BG34_Giant_595_G")), [(9, 9)]);
-    assert_eq!(chicken(m("BG35_602")), [(5, 3)]);
-    assert_eq!(chicken(m("BG35_602_G")), [(7, 3)]);
-    assert_eq!(chicken(m("BG34_PreMadeChamp_004")), [(7, 6)]);
-    assert_eq!(chicken(m("BG34_PreMadeChamp_004_G")), [(11, 9)]);
+    assert_eq!(chicken(m("BG35_602")), [(6, 3)]);
+    assert_eq!(chicken(m("BG35_602_G")), [(9, 3)]);
+    assert_eq!(chicken(m("BG34_PreMadeChamp_004")), [(7, 7)]);
+    assert_eq!(chicken(m("BG34_PreMadeChamp_004_G")), [(11, 11)]);
     assert_eq!(chicken(m("BG26_RLK_824")), [(4, 3)]);
     assert_eq!(chicken(m("BG26_805")), [(4, 3)]);
     assert_eq!(chicken(m("BG26_805_G")), [(5, 3)]);
-    // Leviathan improves: with Titus the second Chicken gets +4 (its logged value comes first).
+    // Leviathan improves: with Titus the second Chicken gets +3 more (its logged value comes first).
     let step = first_death(vec![m("BG26_RLK_833").kw("TAUNT"), m("BG25_354").stats(0, 100), m("BG35_602").stats(0, 100).tag("TAG_SCRIPT_DATA_NUM_2", 10)], 5);
-    assert_eq!(summoned(&step.friendly), [(13, 3), (15, 3)]);
+    assert_eq!(summoned(&step.friendly), [(13, 3), (16, 3)]);
 }
 
 #[test]
@@ -336,10 +340,10 @@ fn ghastcoiler_summons_random_deathrattle_minions() {
 
 #[test]
 fn humming_bird_amber_guardian_boom_box_and_costume_enthusiast_open_the_fight() {
-    // Humming Bird: your Beasts +1 Attack (golden +2).
+    // Humming Bird: your minions +1 Attack (golden +2). Before 37.2.2 only your Beasts.
     for (id, gain) in [("BG26_805", 1), ("BG26_805_G", 2)] {
         let step = opening(&fight(side(vec![m(id), v("BEAST", 1, 50), v("NONE", 1, 50)]), wall(0)), 0);
-        assert_eq!(our_stats(&step, &[0, 1, 2]), [(m(id).attack + gain, m(id).health), (1 + gain, 50), (1, 50)], "{id}");
+        assert_eq!(our_stats(&step, &[0, 1, 2]), [(m(id).attack + gain, m(id).health), (1 + gain, 50), (1 + gain, 50)], "{id}");
     }
     // Amber Guardian: another friendly Dragon +2/+2 and Divine Shield (golden: two others).
     let step = opening(&fight(side(vec![m("BG24_500"), v("DRAGON", 1, 50), v("NONE", 1, 50)]), wall(0)), 0);
@@ -375,7 +379,8 @@ fn scarlet_survivor_gets_divine_shield_at_six_attack() {
 fn bonus_keyword_listeners() {
     // Amber Guardian gives a Dragon Divine Shield at the start: one bonus keyword gained.
     // Driftaway Djinni: +3/+4 (golden twice). Desert Duelist: your minions +6/+6 (golden twice).
-    // Voidtouched Geopriestess: 2 Blood Gems on all your minions (golden 4).
+    // Voidtouched Geopriestess: 2 Blood Gems on your other minions (golden 4; 37.2.2, it was all
+    // your minions, itself included).
     let open = |listener: &'static str| {
         let s = fight(side(vec![m("BG24_500"), v("DRAGON", 1, 50), m(listener)]).gems(1, 1), wall(0));
         let step = opening(&s, 0);
@@ -387,8 +392,8 @@ fn bonus_keyword_listeners() {
     assert_eq!(open("BG37_887_G"), ((3, 2), (3, 52), (6, 8)));
     assert_eq!(open("BG37_888"), ((9, 8), (9, 58), (6, 6)));
     assert_eq!(open("BG37_888_G"), ((15, 14), (15, 64), (12, 12)));
-    assert_eq!(open("BG37_034"), ((5, 4), (5, 54), (2, 2)));
-    assert_eq!(open("BG37_034_G"), ((7, 6), (7, 56), (4, 4)));
+    assert_eq!(open("BG37_034"), ((5, 4), (5, 54), (0, 0)));
+    assert_eq!(open("BG37_034_G"), ((7, 6), (7, 56), (0, 0)));
     // A Dragon that already has Divine Shield gains no keyword: no trigger.
     let s = fight(side(vec![m("BG24_500"), v("DRAGON", 1, 50).kw("DIVINE_SHIELD"), m("BG37_887")]), wall(0));
     assert_eq!(our_stats(&opening(&s, 0), &[2]), [(6, 5)]);
@@ -397,7 +402,8 @@ fn bonus_keyword_listeners() {
 #[test]
 fn cards_added_to_the_hand_buff_pirates() {
     // Rescue Bot's Deathrattle gets one Repair Job (golden: two). Peggy Sturdybone: another
-    // friendly Pirate +2/+2 (golden twice). Timewarped Peggy: your Pirates +1/+1 (golden twice).
+    // friendly Pirate +2/+2 (golden twice). Timewarped Peggy: your Pirates +2/+3 (golden twice;
+    // +1/+1 before 37.2.2).
     let after = |bot: &'static str, peggy: &'static str| {
         let step = first_death(vec![m(bot).stats(1, 1), m(peggy), v("PIRATE", 1, 50), v("NONE", 1, 50)], 5);
         let p = m(peggy);
@@ -407,9 +413,9 @@ fn cards_added_to_the_hand_buff_pirates() {
     assert_eq!(after("BG36_854", "BG25_032"), ((0, 0), (3, 52), (1, 50)));
     assert_eq!(after("BG36_854", "BG25_032_G"), ((0, 0), (5, 54), (1, 50)));
     assert_eq!(after("BG36_854_G", "BG25_032"), ((0, 0), (5, 54), (1, 50)));
-    assert_eq!(after("BG36_854", "BG34_Giant_327"), ((1, 1), (2, 51), (1, 50)));
-    assert_eq!(after("BG36_854", "BG34_Giant_327_G"), ((2, 2), (3, 52), (1, 50)));
-    assert_eq!(after("BG36_854_G", "BG34_Giant_327"), ((2, 2), (3, 52), (1, 50)));
+    assert_eq!(after("BG36_854", "BG34_Giant_327"), ((2, 3), (3, 53), (1, 50)));
+    assert_eq!(after("BG36_854", "BG34_Giant_327_G"), ((4, 6), (5, 56), (1, 50)));
+    assert_eq!(after("BG36_854_G", "BG34_Giant_327"), ((4, 6), (5, 56), (1, 50)));
     // Peggy's pick is random: with two other Pirates each of them gets the buff in some trial
     // (upstream picked the same one in every trial of a fight).
     let s = fight(side(vec![m("BG36_854").stats(1, 1), m("BG25_032"), v("PIRATE", 1, 50), v("PIRATE", 1, 50)]), wall(5));
@@ -459,8 +465,9 @@ fn blood_gem_deathrattles_and_roogug() {
 
 #[test]
 fn shackled_shade_counts_deathrattle_minions_only() {
-    // "Whenever a friendly Deathrattle minion dies, your Undead have +2 Attack" (golden +4).
-    for (id, gain) in [("BG37_876", 2), ("BG37_876_G", 4)] {
+    // "Whenever a friendly Deathrattle minion dies, your Undead have +3 Attack" (golden +6;
+    // +2 and +4 before 37.2.2).
+    for (id, gain) in [("BG37_876", 3), ("BG37_876_G", 6)] {
         let step = first_death(vec![m("BG26_RLK_833").kw("TAUNT"), m(id), v("NONE", 1, 50)], 5);
         assert_eq!((ours(&step, 1).unwrap().attack, ours(&step, 2).unwrap().attack), (m(id).attack + gain, 1), "{id}");
         assert_eq!(summoned(&step.friendly), [(3 + gain, 3)], "{id}: the Undead Chicken");
@@ -492,8 +499,9 @@ fn wildfire_elemental_excess_damage() {
 #[test]
 fn kalecgos_buffs_dragons_when_a_battlecry_triggers_in_combat() {
     // Timewarped Rylak's Deathrattle triggers the Battlecries of adjacent minions (golden: twice);
-    // Rescue Bot has one. Kalecgos: after a Battlecry triggers, your Dragons +2/+2 (golden +4/+4).
-    for (rylak, kalecgos, gain) in [("BG37_Giant_300", "BGS_041", 2), ("BG37_Giant_300", "TB_BaconUps_109", 4), ("BG37_Giant_300_G", "BGS_041", 4)] {
+    // Rescue Bot has one. Kalecgos: after a Battlecry triggers, your Dragons +3/+3 (golden +6/+6;
+    // +2/+2 and +4/+4 before 37.2.2).
+    for (rylak, kalecgos, gain) in [("BG37_Giant_300", "BGS_041", 3), ("BG37_Giant_300", "TB_BaconUps_109", 6), ("BG37_Giant_300_G", "BGS_041", 6)] {
         let step = first_death(vec![m(rylak).stats(1, 1), m("BG36_854").stats(1, 50).without("TAUNT"), m(kalecgos), v("DRAGON", 1, 50)], 5);
         let k = m(kalecgos);
         assert_eq!(our_stats(&step, &[2, 3]), [(k.attack + gain, k.health + gain), (1 + gain, 50 + gain)], "{rylak} {kalecgos}");
@@ -542,7 +550,7 @@ fn deathrattles_that_summon_and_get_minions() {
 #[test]
 fn summons_from_the_hand() {
     // Timewarped Bassgill: the highest-Health hand minion with Divine Shield (golden: two).
-    // Timewarped Scourfin: a random hand minion with +7/+7 (golden +14/+14).
+    // Timewarped Scourfin: a random hand minion with +10/+10 (golden +20/+20; +7 and +14 before 37.2.2).
     let hand = || vec![v("NONE", 1, 5), v("NONE", 1, 9), v("NONE", 1, 7)];
     for (id, expect) in [("BG34_Giant_071", vec![(1, 9)]), ("BG34_Giant_071_G", vec![(1, 9), (1, 7)])] {
         let s = fight(side(vec![m(id).stats(1, 1).kw("TAUNT"), v("NONE", 0, 50)]).hand(hand()), wall(5));
@@ -550,7 +558,7 @@ fn summons_from_the_hand() {
         assert_eq!(summoned(&step.friendly), expect, "{id}");
         assert!(step.friendly.iter().filter(|u| u.origin_slot.is_none()).all(|u| has(u, Keyword::DivineShield)), "{id}");
     }
-    for (id, expect) in [("BG34_Giant_017", (8, 8)), ("BG34_Giant_017_G", (15, 15))] {
+    for (id, expect) in [("BG34_Giant_017", (11, 11)), ("BG34_Giant_017_G", (21, 21))] {
         let s = fight(side(vec![m(id).stats(1, 1), v("NONE", 0, 50)]).hand(vec![v("NONE", 1, 1)]), wall(5));
         assert_eq!(summoned(&after_first_death(&s).friendly), [expect], "{id}");
     }
@@ -612,7 +620,8 @@ fn carrier_summons_an_interceptor_by_card_id() {
 #[test]
 fn death_and_deathrattle_listeners() {
     // Lost Spirit dies (+1 Attack to all). Timewarped Ghoul-acabra: after a Deathrattle triggers,
-    // your minions +3/+2 (golden +6/+4). Timewarped Saurolisk: itself +4/+3 (golden +8/+6).
+    // your minions +4/+3 (golden +8/+6). Timewarped Saurolisk: itself +5/+4 (golden +10/+8).
+    // (37.2.2; they were +3/+2, +6/+4 and +4/+3, +8/+6.)
     // Timewarped Whelp Smuggler: a friendly minion that gains Attack gets +3 Health (golden +6).
     let gain = |listener: &'static str| {
         // (0 Attack: the listeners do not attack before the Lost Spirit died.)
@@ -620,24 +629,25 @@ fn death_and_deathrattle_listeners() {
         let got = our_stats(&step, &[1, 2]);
         ((got[0].0, got[0].1 - 100), (got[1].0, got[1].1 - 50))
     };
-    assert_eq!(gain("BG34_Giant_609"), ((4, 2), (4, 2)));
-    assert_eq!(gain("BG34_Giant_609_G"), ((7, 4), (7, 4)));
-    assert_eq!(gain("BG34_Giant_202"), ((5, 3), (1, 0)));
-    assert_eq!(gain("BG34_Giant_202_G"), ((9, 6), (1, 0)));
+    assert_eq!(gain("BG34_Giant_609"), ((5, 3), (5, 3)));
+    assert_eq!(gain("BG34_Giant_609_G"), ((9, 6), (9, 6)));
+    assert_eq!(gain("BG34_Giant_202"), ((6, 4), (1, 0)));
+    assert_eq!(gain("BG34_Giant_202_G"), ((11, 8), (1, 0)));
     assert_eq!(gain("BG34_Giant_064"), ((1, 3), (1, 3)));
     assert_eq!(gain("BG34_Giant_064_G"), ((1, 6), (1, 6)));
     // With Titus the Deathrattle triggers twice: two Ghoul-acabra buffs.
     let step = first_death(vec![m("BG26_GIL_513").kw("TAUNT"), m("BG25_354").stats(0, 100), m("BG34_Giant_609").stats(0, 100)], 5);
-    assert_eq!(our_stats(&step, &[1, 2]), [(8, 104), (8, 104)]);
-    // Timewarped Hyena: +2/+3 when a friendly Beast dies (golden +4/+6); other deaths do not count.
+    assert_eq!(our_stats(&step, &[1, 2]), [(10, 106), (10, 106)]);
+    // Timewarped Hyena: +3/+4 when a friendly Beast dies (golden +6/+8; +2/+3 and +4/+6 before
+    // 37.2.2); other deaths do not count.
     // Flesheating Ghoul: +1 Attack for any death.
     let after = |dying: &'static str, listener: &'static str| {
         let step = first_death(vec![v(dying, 0, 1).kw("TAUNT"), m(listener).stats(0, 100)], 5);
         let got = our_stats(&step, &[1])[0];
         (got.0, got.1 - 100)
     };
-    assert_eq!(after("BEAST", "BG34_Giant_581"), (2, 3));
-    assert_eq!(after("BEAST", "BG34_Giant_581_G"), (4, 6));
+    assert_eq!(after("BEAST", "BG34_Giant_581"), (3, 4));
+    assert_eq!(after("BEAST", "BG34_Giant_581_G"), (6, 8));
     assert_eq!(after("NONE", "BG34_Giant_581"), (0, 0));
     assert_eq!(after("NONE", "BG26_tt_004"), (1, 0));
 }
@@ -678,8 +688,9 @@ fn blood_gem_size_changes_in_combat() {
         assert_eq!(our_stats(&step, &[0]), [(m(id).attack + gems, m(id).health + gems)], "{id}");
     }
     let weaver = || m("BG33_883").stats(4, 50);
-    // Timewarped Jazzer: Deathrattle: your Blood Gems give +2 Health more (golden +4).
-    for (id, health) in [("BG34_Giant_306", 3), ("BG34_Giant_306_G", 5)] {
+    // Timewarped Jazzer: Deathrattle: your Blood Gems give +3 Health more (golden +6; +2 and +4
+    // before 37.2.2).
+    for (id, health) in [("BG34_Giant_306", 4), ("BG34_Giant_306_G", 7)] {
         let all = steps(&fight(side(vec![m(id).stats(1, 1).kw("TAUNT"), weaver()]).gems(1, 1), wall(1)), 0);
         assert_eq!(vineweaver_attack(&all, 1), (4, 4 * health), "{id}");
     }
@@ -779,15 +790,20 @@ fn attack_effects_ravager_collector_cage_gnawer_and_eclipsion() {
         let step = first_attack(&fight(side(vec![m(id).stats(12, 50), m("BG25_001").stats(0, 5)]), row()), 0);
         assert!(!has(&step.friendly[0], Keyword::DivineShield), "{id}: no other golden minion");
     }
-    // Timewarped Cage Gnawer: whenever another friendly Beast attacks, cast Goldrinn's Blessing
-    // (golden: twice); its own attack casts nothing.
+    // Timewarped Cage Gnawer, 37.2.2: "Avenge (3): Cast Goldrinn's Blessing" (golden: twice; the
+    // Blessing is +2/+2 to your Beasts). Before it cast one whenever another friendly Beast
+    // attacked: attacks no longer cast anything.
     for (id, casts) in [("BG37_Giant_303", 1), ("BG37_Giant_303_G", 2)] {
         let s = fight(side(vec![v("BEAST", 1, 50), m(id).stats(4, 50)]), wall(0));
         let all = steps(&s, 0);
         let first = all.iter().find(|st| st.active_attacker == Some((0, 0))).unwrap();
-        assert_eq!(stats(&first.friendly), [(1 + casts, 50 + casts), (4 + casts, 50 + casts)], "{id}");
-        let second = all.iter().find(|st| st.active_attacker == Some((0, 1))).unwrap();
-        assert_eq!(stats(&second.friendly), [(1 + casts, 50 + casts), (4 + casts, 50 + casts)], "{id}: its own attack");
+        assert_eq!(stats(&first.friendly), [(1, 50), (4, 50)], "{id}: an attack casts nothing");
+        let s = fight(side(four_deaths_then(m(id).stats(0, 50))), wall(1));
+        let all = steps(&s, 0);
+        let (_, second) = death_resolution(&all, 2);
+        assert_eq!(our_stats(&second, &[4]), [(0, 50)], "{id}: two deaths");
+        let (_, third) = death_resolution(&all, 3);
+        assert_eq!(our_stats(&third, &[4]), [(2 * casts, 50 + 2 * casts)], "{id}:\n{}", story(&all));
     }
     // Eclipsion Illidari: your first minion that attacks is Immune for that attack (golden: the
     // first two).
@@ -800,12 +816,14 @@ fn attack_effects_ravager_collector_cage_gnawer_and_eclipsion() {
 }
 
 #[test]
-fn timewarped_spawn_of_nzoth_gives_its_stats_to_the_deity() {
+fn timewarped_spawn_of_nzoth_gives_its_attack_to_the_deity() {
+    // 37.2.2: "Deathrattle: Give your deity this minion's maximum Attack" (golden: twice); before,
+    // both stats.
     for (id, mult) in [("BG37_Giant_531", 1), ("BG37_Giant_531_G", 2)] {
         let mut s = fight(side(vec![m(id).stats(7, 7).kw("TAUNT"), v("NONE", 0, 500)]), wall(10));
         s.friendly.deity = Some(Deity { kind: DeityKind::YShaarj, golden: false, remaining: 1, attack: 10, health: 10 });
         let step = after_first_death(&s);
-        assert_eq!(summoned(&step.friendly), [(10 + 7 * mult, 10 + 7 * mult)], "{id}");
+        assert_eq!(summoned(&step.friendly), [(10 + 7 * mult, 10)], "{id}");
     }
 }
 
@@ -847,18 +865,19 @@ fn timewarped_chameleon_becomes_a_copy_of_the_minion_to_its_left() {
 
 #[test]
 fn jungle_king_improves_when_a_spell_is_cast_in_combat() {
-    // rulings.md 12: Timewarped Jungle King "After you summon a Beast, give it +4/+3. Improves after
-    // you cast a spell" also improves for spells cast in combat (for that combat). Timewarped
-    // Goldrinn dies first and casts Goldrinn's Blessing twice (Beasts +1/+1 each, summoned ones
-    // too); then Foul Egg dies and its 3/3 Chicken (a Beast) is 5/5 before the King's buff. Each
-    // cast improves the buff by +3/+2 (golden +6/+4): the step is Firestone's, not confirmed.
+    // rulings.md 12: Timewarped Jungle King "After you summon a Beast, give it +4/+4. Improves after
+    // you cast a spell" (37.2.2; +4/+3 before) also improves for spells cast in combat (for that
+    // combat). Timewarped Goldrinn dies first and casts Goldrinn's Blessing twice (Beasts +2/+2
+    // each, summoned ones too); then Foul Egg dies and its 3/3 Chicken (a Beast) is 7/7 before the
+    // King's buff. Each cast improves the buff by +3/+2 (golden +6/+4): the step is Firestone's,
+    // not confirmed.
     let chicken = |king: &'static str, first: M| {
         let s = fight(side(vec![first, m("BG26_RLK_833").stats(0, 1).kw("TAUNT"), m(king).stats(0, 100)]), wall(5));
         summoned(&after_our_death(&steps(&s, 0), 1).expect("the egg dies").friendly)
     };
-    assert_eq!(chicken("BG34_PreMadeChamp_004", two_blessings()), [(5 + 4 + 2 * 3, 5 + 3 + 2 * 2)]);
-    assert_eq!(chicken("BG34_PreMadeChamp_004_G", two_blessings()), [(5 + 8 + 2 * 6, 5 + 6 + 2 * 4)]);
+    assert_eq!(chicken("BG34_PreMadeChamp_004", two_blessings()), [(7 + 4 + 2 * 3, 7 + 4 + 2 * 2)]);
+    assert_eq!(chicken("BG34_PreMadeChamp_004_G", two_blessings()), [(7 + 8 + 2 * 6, 7 + 8 + 2 * 4)]);
     // No spell cast: the buff as printed. Arms Dealer's buff (same kind of rule) never improves.
-    assert_eq!(chicken("BG34_PreMadeChamp_004", v("NONE", 1, 1).kw("TAUNT")), [(7, 6)]);
-    assert_eq!(chicken("BG26_RLK_824", two_blessings()), [(5 + 1, 5)]);
+    assert_eq!(chicken("BG34_PreMadeChamp_004", v("NONE", 1, 1).kw("TAUNT")), [(7, 7)]);
+    assert_eq!(chicken("BG26_RLK_824", two_blessings()), [(7 + 1, 7)]);
 }

@@ -179,6 +179,8 @@ fn odds_json(o: &Outcome) -> Option<Value> {
         out.insert("scope".into(), json!(if round.is_some() { "round" } else { "front" }));
         if let Some(r) = round {
             out.insert("stage".into(), json!(r.stage));
+            // the round's own list: the one above is of the first pair of boards only
+            out.insert("unsupported".into(), json!(r.unsure));
             if let Some(age) = r.own_reserve_age {
                 out.insert("reserve_age_own".into(), json!(age));
             }
@@ -677,7 +679,7 @@ mod tests {
     #[test]
     fn a_duos_line_with_odds_for_the_round_leads_with_them_and_keeps_the_first_pairs() {
         let round = duo::RoundOdds { wins: 30, ties: 10, losses: 60, stage: 1, own_reserve_age: Some(0),
-                                     opp_reserve_age: Some(3), minions: vec!["BG1".into()] };
+                                     opp_reserve_age: Some(3), minions: vec!["BG1".into()], unsure: Vec::new() };
         let v = odds_json(&Outcome { duo: true, round: Some(round.clone()), ..outcome() }).unwrap();
         assert_eq!((&v["win"], &v["tie"], &v["loss"]), (&json!(0.3), &json!(0.1), &json!(0.6)));
         assert_eq!((&v["scope"], &v["stage"], &v["sims"]), (&json!("round"), &json!(1), &json!(100)));
@@ -685,8 +687,11 @@ mod tests {
         assert_eq!(v["front"]["win"], odds_json(&outcome()).unwrap()["win"]);
         assert_eq!(v["minions"], json!(["BG1"]));
         // later in the fight: no first pair any more, and nobody left in reserve
-        let late = duo::RoundOdds { stage: 3, own_reserve_age: None, opp_reserve_age: None, ..round };
+        // the round's own list of what makes it unsure replaces the first pair's
+        assert_eq!(v["unsupported"], json!([]));
+        let late = duo::RoundOdds { stage: 3, own_reserve_age: None, opp_reserve_age: None, unsure: vec!["BG27_556".into()], ..round };
         let v = odds_json(&Outcome { turn: 7, line: 9, duo: true, round: Some(late), ..Outcome::default() }).unwrap();
+        assert_eq!(v["unsupported"], json!(["BG27_556"]));
         assert!(v.get("front").is_none() && v.get("reserve_age_own").is_none() && v.get("reserve_age_opp").is_none());
         assert_eq!((&v["scope"], &v["stage"], &v["turn"]), (&json!("round"), &json!(3), &json!(7)));
         // a Duos line without odds for the round is the first pair's

@@ -555,3 +555,46 @@ done
 - 改动：留在场上的阵容从"轮到的那个随从"接着打，新上场的阵容从最左边开始；局面里可以给一个已经在打的阵容指定轮到谁（`simsidecar/src/duo.rs` 从日志里上一个攻击者算出）。先手仍按随从数量多的一方、相同则随机。
 - 证据：8 份双打存档的 173 个上场阶段。留场一方的上一个攻击者还在场的 27 次里，下一个攻击的都是它右边那个（26 次不是最左边）；先手一方随从数多于对方 135 次、相等 37 次、少于 1 次。独立复查（把留场一方在新一段的第一次攻击全算上，142 次）：83 次不在最左边，“接着上一个攻击者右边”对 132 次，“从最左重新开始”只对 52 次。保留意见：“本轮还没攻击过的最左边”这种延续规则与本补丁的规则在样本里分不开（只有 9 次分歧）；先手有 1 个已核实、未解释的反例（1 个随从对 7 个却先手）；数量相同时看不出规律，按随机处理；只有 8 局、同一版本。2026-12-10 恩佐斯一局第 1 回合：留场的两个随从里轮到第二个攻击，实际平局，修正前算成必胜。
 - 测试：`tests/duos.rs` 的 `a_board_that_stays_on_continues_its_attack_order_against_the_partner`、`a_board_already_in_the_fight_starts_from_the_attacker_the_scenario_names`；`simsidecar/src/duo.rs` 的 `a_board_that_stays_on_goes_on_from_the_minion_after_its_last_attacker`、`the_attacker_is_read_from_both_forms_of_the_attack_line`。
+
+### 57. 双打：整轮模拟带上手牌，并报告依赖看不到的手牌的卡
+
+- 位置：`bg-sim-core/src/lib.rs`（`DuoWarband::hand`）；`bg-sim-core/src/fight/mod.rs`（`DuoCombat::from_scenario` 装入手牌）；`bg-sim-core/src/observed/mod.rs`（`to_duo_warband` 保留手牌，`has_non_duo_warband_features` 不再把手牌算作丢掉的内容，`duo_warband_from_table` 读手牌并多返回一个"可能不准"的清单）；上游测试 `tests/duos.rs` 跟着补字段。
+- 上游行为：双打整轮的局面只带随从、鲜血宝石和亡灵攻击力加成，手牌被丢掉；我们加的 `duo_warband_from_table` 把"不支持"清单丢弃，所以整轮的行从不提示。
+- 改动：日志里看得到卡牌的手牌随从带进整轮模拟（从手牌召唤、手牌里的开战时效果，和单场模拟同一套实现）；留在场上的阵容，手牌里的开战时效果算已经触发过。`duo_warband_from_table` 另外返回单场模拟会从快照里报告的不支持效果（需要对手手牌而手牌看不到的卡、日志里没有的计数），由 `simsidecar` 写进整轮那一行的 `unsupported`。神明仍然没有带进整轮模拟，也不报告：存档里一半的行都有神明，这些行并不比其余的更常出错。
+- 证据：2026-12-06 一局第 14 回合最后一段，对面场上有泥沼觅食者（BG27_556），手牌里的随从开战后被召出两个一千多身材的复制，我方输了；修正前算成必胜且没有提示。那一刻对面 7 张手牌在日志里都看不到卡牌，所以带上手牌救不了这一例，修正后仍算成必胜，但标了"可能不准"。8 份双打存档里整轮的行有 16 行带上这类标记。
+- 测试：`tests/duos.rs` 的 `a_card_in_hand_acts_at_start_of_combat_in_a_duos_round`；`simsidecar/src/main.rs` 的 `a_duos_line_with_odds_for_the_round_leads_with_them_and_keeps_the_first_pairs`。
+
+### 58. 37.2.2 平衡补丁（2026-12-10）：数值、触发条件和目标范围
+
+- 位置：`bg-sim-core/src/rules/minions.rs`、`bg-sim-core/src/rules/spells_enchantments.rs`、`bg-sim-core/src/lib.rs`（`apply_season_15_card_rules`、`has_season_15_combat_rule` 和几个枚举）、`bg-sim-core/src/fight/mod.rs`、`bg-sim-core/src/fight/state.rs`、`bg-sim-core/src/fight/pools.rs`、`bg-sim-core/src/season_15.rs`、`bg-sim-core/src/observed/mod.rs`、`bg-sim-core/src/observed/effects.rs`、`bg-sim-core/data/combat_relevance.tsv`；上游测试 `fight/tests.rs`、`observed/tests.rs` 跟着改成新数值。
+- 之前的行为：按 37.2 的卡面。
+- 改动（旧值 → 新值，金色都是双倍，另有说明的除外）：
+  - 蜂鸟 `BG26_805`：开战时"你的野兽"获得攻击力 → "你的随从"。新增 `StartOfCombatRule::MinionCombatAttackAura`（原 `BeastCombatAttackAura`），场上多一个只在本场战斗有效的全体攻击力加成（`Warband::minion_aura_attack`），之后召唤的随从也有；从第一次攻击的快照起算时，已经加在随从身上的部分不重复加。
+  - 直射手 `BG25_016`：进击移除目标的全部额外关键词 → 只移除嘲讽、复生和坚韧。
+  - 最后的幸存者 `BG34_320`：+10/+10 → +8/+8；每次提升的幅度同样按 8 计（推断，questions 第 19 条）。
+  - 瘟疫行者 `BG34_690`：亡灵 +2 攻击力 → +3。
+  - 时空扭曲污鳍 `BG34_Giant_017`：从手牌召唤的随从 +7/+7 → +10/+10。
+  - 时空扭曲爵士乐手 `BG34_Giant_306`：鲜血宝石生命值 +2 → +3。
+  - 时空扭曲旅行者 `BG34_Giant_605`：复仇（4）→ 复仇（3）。
+  - 时空扭曲丛林之王 `BG34_PreMadeChamp_004`：+4/+3 → +4/+4（战斗中每次法术的提升幅度没动）。
+  - 时空扭曲食尸鬼 `BG34_Giant_609`：+3/+2 → +4/+3。时空扭曲土狼 `BG34_Giant_581`：+2/+3 → +3/+4。时空扭曲蜥蜴 `BG34_Giant_202`：+4/+3 → +5/+4。
+  - 怀疑之影 `BG36_109`：神祇 +4/+5 → +5/+5。时空扭曲佩吉 `BG34_Giant_327`：海盗 +1/+1 → +2/+3。卡雷苟斯 `BGS_041`：龙 +2/+2 → +3/+3。
+  - 高德林 `BGS_018`：野兽 +5/+5 → +6/+6，身材 5/5 → 6/6。高德林的祝福 `BG37_320`（时空扭曲高德林和啃笼者在战斗中施放的）：+1/+1 → +2/+2。
+  - 潜伏的利维坦 `BG35_602`：每次提升 +2 攻击力 → +3，生命值 8 → 9。
+  - 墓穴冲撞者 `BG30_129`：+2/+2 → +3/+2。雷鸣憎恶 `BG30_124`：+2/+2、放不下时 +6/+6 → +3/+3、+9/+9。萨隆邪铁巨像 `BG37_039`：+10/+10 → +12/+12。
+  - 使命门槛：地穴爬行者 `BG37_042` 18 个友方随从死亡 → 15；灰雾渗透者 `BG37_863` "受到 20 点伤害" → "造成 15 点伤害"；洛缇 `BG37_324` 造成 60 点伤害 → 40。
+  - 裂地元素 `BG37_014`：+2/+2、每个元素再 +2/+2 → +3/+2、每个元素再 +3/+2（每个元素的幅度是推断）。`FriendlyDeathrattle::BuffElementalsByPlayed` 的攻击力和生命值分开；日志里有自身 NUM_1 时攻击力取它、生命值取 NUM_2（没有 NUM_2 时同 NUM_1；questions 第 20 条）。金色的判断改为看卡牌编号，不再按数值大小猜。
+  - 时空扭曲转化者 `BG37_Giant_528`：神祇 +4/+4、每弃一张再 +4/+4 → +3/+3（每张的幅度是推断，questions 第 21 条）。
+  - 被缚的暗影 `BG37_876`：亡灵 +2 攻击力 → +3。
+  - 时空扭曲恩佐斯的子嗣 `BG37_Giant_531`：亡语把最大攻击力和生命值给神祇 → 只给攻击力（`GiveMaxStatsToDeity` 改名 `GiveMaxAttackToDeity`）。
+  - 时空扭曲士兵 `BG37_Giant_521`：卡面加了"在战斗外"，战斗中的规则移除，`combat_relevance.tsv` 改为无战斗效果。
+  - 时空扭曲啃笼者 `BG37_Giant_303`：其他友方野兽攻击时施放高德林的祝福 → 复仇（3）施放（新增 `AvengeEffect::CastGoldrinnBlessing`）。
+  - 虚空地卜师 `BG37_034`：鲜血宝石给全部友方随从 → 只给其他友方随从（新增 `OnBonusKeywordGainedEffect::PlayOtherMinionsBloodGems`）。
+  - 先祖机械体 `BG_TTN_401`：每个其他机械体 +3/+2 → +4/+2（三处：召唤时、同场提升、饰品带来的那一份）。
+  - 邪恶仪式 `BG37_900e`：亡语召唤两只 1/1 骷髅 → 一只。
+  - 魔网浮灵 `BG35_881` 回归卡池：补上战吼（被战斗中的效果触发时得一张牌，亡语原来就有），`combat_relevance.tsv` 改为有战斗效果；`season_15.rs` 的移出名单去掉它和空气球手 `BG36_181`，加进回归名单。洛缇和灰雾渗透者在 `combat_relevance.tsv` 里原来标成"只在酒馆生效"，规则其实一直在，一并改为有战斗效果。
+  - `season_15.rs` 的基础数值：冲浪希尔瓦 `BG32_235` 3 级 2/4 → 3/5，魔鬼干扰者 `BG36_762` 5/8 → 4/8，巨怪金刚鹦鹉 `BGS_078` 3 级 → 4 级，时空扭曲高德林的费用 1 → 2，高德林和利维坦见上。
+  - `fight/pools.rs`（随机召唤用的池）：13 张改动牌的等级和身材同步（`BG20_101` 2/5、`BG26_805` 1/3、`BG32_235` 3 级 3/5、`BG32_336` 3 级 3/3、`BG32_873` 8/8、`BG33_823` 6/10、`BG34_320` 8/8、`BG34_690` 6/3、`BG34_856` 3/1、`BG36_109` 10/10、`BG36_116` 2/1、`BG36_762` 4/8、`BGS_018` 6 级 6/6）。池里的名单本身仍是上游 37.2 之前的，没有按轮换增删。
+- 没有按版本号区分：`is_season_15_build` 比较的是"不小于 258741"，37.2.2 的版本号仍然成立；37.2.0 的旧存档现在也按新数值模拟。
+- 证据：补丁后的 enUS 卡牌数据（卡面文字和身材）。没有补丁后的对局存档；上面标了"推断"的三处幅度没有来源可查。
+- 测试：`simsidecar/tests/cards_patch_37_2_2.rs`（15 条，按卡牌编号）；`tests/cards_round3.rs`、`cards_round4.rs`、`cards_round4_mid.rs`、`cards_round5_a.rs`、`cards_round5_b.rs`、`cards_round5_c.rs` 里涉及这些牌的断言改成新数值，其中三条原来靠啃笼者"野兽攻击时施放祝福"来施放法术的测试，改用时空扭曲高德林的亡语施放；测试用的卡牌表 `tests/fixtures/pool_cards.json` 按补丁后的数据重新生成。`tests/cinder_patches.rs` 的 `every_titus_repeat_of_a_deathrattle_feeds_thundering_abomination_on_a_full_board` 重现的是补丁前一场实战的数值（338/330），雷鸣憎恶改值后不再通过，没有改它。

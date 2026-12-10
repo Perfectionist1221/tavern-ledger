@@ -5,6 +5,7 @@ fn warband(tavern_tier: u8, attack: i32, health: i32, tier: u8) -> DuoWarband {
         blood_gem: Default::default(),
         undead_attack_bonus: 0,
         next_attacker: 0,
+        hand: Vec::new(),
         tavern_tier,
         minions: vec![Minion {
             attack,
@@ -106,6 +107,7 @@ fn empty_and_stalled_teams_are_distinct() {
         blood_gem: Default::default(),
         undead_attack_bonus: 0,
         next_attacker: 0,
+        hand: Vec::new(),
         tavern_tier: 1,
         minions: Vec::new(),
     };
@@ -131,6 +133,7 @@ fn maximum_fourteen_minion_damage_fits_the_histogram() {
         blood_gem: Default::default(),
         undead_attack_bonus: 0,
         next_attacker: 0,
+        hand: Vec::new(),
         tavern_tier: 7,
         minions: vec![minion; 7],
     };
@@ -138,6 +141,7 @@ fn maximum_fourteen_minion_damage_fits_the_histogram() {
         blood_gem: Default::default(),
         undead_attack_bonus: 0,
         next_attacker: 0,
+        hand: Vec::new(),
         tavern_tier: 1,
         minions: Vec::new(),
     };
@@ -183,7 +187,7 @@ fn plain(attack: i32, health: i32) -> Minion {
 }
 
 fn board(minions: Vec<Minion>, next_attacker: u8) -> DuoWarband {
-    DuoWarband { tavern_tier: 1, minions, blood_gem: Default::default(), undead_attack_bonus: 0, next_attacker }
+    DuoWarband { tavern_tier: 1, minions, blood_gem: Default::default(), undead_attack_bonus: 0, next_attacker, hand: Vec::new() }
 }
 
 // bgsim patch: a board that stays on while the other side's partner comes on goes on with its attack
@@ -216,4 +220,30 @@ fn a_board_already_in_the_fight_starts_from_the_attacker_the_scenario_names() {
     assert_eq!((result.wins, result.ties, result.losses), (0, 1, 0));
     let result = simulate_duos(&scenario(0), settings()).unwrap();
     assert_eq!((result.wins, result.ties, result.losses), (1, 0, 0));
+}
+
+// bgsim patch: the known cards in hand come into a Duos round (a card that summons a copy of itself
+// from the hand at Start of Combat decided a round the scenario had called a sure win).
+#[test]
+fn a_card_in_hand_acts_at_start_of_combat_in_a_duos_round() {
+    let round = |hand: Vec<Minion>| {
+        let scenario = DuoScenario {
+            friendly: DuoTeam {
+                effective_health: 30,
+                warbands: [DuoWarband { hand, ..board(vec![plain(1, 1)], 0) }, board(vec![], 0)],
+            },
+            opponent: DuoTeam { effective_health: 30, warbands: [board(vec![plain(4, 4)], 0), board(vec![], 0)] },
+            damage_cap: None,
+        };
+        let result = simulate_duos(&scenario, Settings { iterations: 200, ..Settings::default() }).unwrap();
+        (result.wins, result.ties, result.losses, result.completed)
+    };
+    let scout = Minion {
+        in_hand_soc: Some(bg_sim_core::InHandStartOfCombat::SummonCopy { double_stats: true }),
+        ..plain(3, 3)
+    };
+    let (wins, _, _, completed) = round(vec![scout]);
+    assert_eq!(wins, completed, "the 6/6 copy from the hand wins the round");
+    let (_, _, losses, completed) = round(Vec::new());
+    assert_eq!(losses, completed, "without the hand the 1/1 loses");
 }

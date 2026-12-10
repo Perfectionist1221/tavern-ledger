@@ -60,7 +60,7 @@ BG25_013	对照卡面核对（非实战）；单元测试 tests/cards_round5_b.r
 BG25_013_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_b.rs 的 listeners_rot_hide_gnoll_many_whelps_and_sentry
 BG25_014	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 relentless_sentry_and_hungering_abomination_avenge
 BG25_014_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 relentless_sentry_and_hungering_abomination_avenge
-BG25_016	对照卡面核对（非实战）；单元测试 tests/cards_round5_b.rs 的 straight_shot_removes_all_bonus_keywords_from_its_target
+BG25_016	对照卡面核对（非实战）；单元测试 tests/cards_round5_b.rs 的 straight_shot_removes_taunt_reborn_and_resilient_from_its_target
 BG25_016_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_b.rs 的 keyword_only_cards_and_tokens
 BG25_032	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 cards_added_to_the_hand_buff_pirates
 BG25_032_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 cards_added_to_the_hand_buff_pirates
@@ -122,9 +122,11 @@ BG29_816	对照卡面核对（非实战）；单元测试 tests/cards_round4_mid
 BG29_816_G	对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 listeners_on_friendly_attacks
 BG29_888	对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 rallies_of_the_middle_tier
 BG29_888_G	对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 rallies_of_the_middle_tier
+BG30_124	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 thundering_abomination_and_catacomb_crasher_on_a_full_board
 BG30_124_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 undead_summon_and_excess_summon_listeners
 BG30_125	对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 summoning_deathrattles
 BG30_125_G	对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 summoning_deathrattles
+BG30_129	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 thundering_abomination_and_catacomb_crasher_on_a_full_board
 BG30_129_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 undead_summon_and_excess_summon_listeners
 BG31_801	对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 summoning_deathrattles
 BG31_801_G	对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 summoning_deathrattles
@@ -200,6 +202,7 @@ BG34_175	对照卡面核对（非实战）：效果只在磁力吸附时触发�
 BG34_175_G	同上（第 5 轮）
 BG34_319	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 deathrattles_that_summon_and_get_minions
 BG34_319_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 deathrattles_that_summon_and_get_minions
+BG34_320	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 the_last_one_standing_gives_eight_eight_and_improves
 BG34_320_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 golden_last_one_standing_buffs_twice_and_improves_in_between
 BG34_322	对照卡面核对（非实战）；单元测试 tests/cards_round5_b.rs 的 stalwart_kodo_buffs_summoned_minions
 BG34_322_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_b.rs 的 stalwart_kodo_buffs_summoned_minions
@@ -209,6 +212,7 @@ BG34_405	对照卡面核对（非实战）；单元测试 tests/cards_round4_mid
 BG34_405_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 avenges_deflector_duskmaw_and_lichling
 BG34_604	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 rally_attackers_underdog_and_bloodsnout_warlord
 BG34_604_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 rally_attackers_underdog_and_bloodsnout_warlord
+BG34_690	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 plaguerunner_gives_undead_three_attack
 BG34_690_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 undead_attack_for_the_game_plaguerunner_and_caretaker
 BG34_692	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 tavern_spell_listeners_fire_for_each_blessing_cast_in_combat
 BG34_692_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 tavern_spell_listeners_fire_for_each_blessing_cast_in_combat
@@ -233,7 +237,8 @@ BG34_Giant_081_G	对照卡面核对（非实战）；单元测试 tests/cards_ro
 BG34_Giant_088	对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 start_of_combat_buffs
 BG34_Giant_088_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 start_of_combat_of_golden_timewarped_minions
 BG34_Giant_102_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 keyword_only_cards_carry_their_keywords
-BG34_Giant_110_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 keyword_only_cards_carry_their_keywords
+BG34_Giant_110	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 timewarped_sea_glass_has_no_divine_shield_any_more
+BG34_Giant_110_G	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 timewarped_sea_glass_has_no_divine_shield_any_more
 BG34_Giant_202	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 death_and_deathrattle_listeners
 BG34_Giant_202_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 death_and_deathrattle_listeners
 BG34_Giant_306	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 blood_gem_size_changes_in_combat
@@ -266,6 +271,8 @@ BG34_Giant_597	对照卡面核对（非实战）；单元测试 tests/cards_roun
 BG34_Giant_597_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 timewarped_start_of_combat_effects
 BG34_Giant_599	对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 whirl_o_tron_copies_the_two_left_most_deathrattles
 BG34_Giant_599_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 whirl_o_tron_golden_copies_two_deathrattles_twice
+BG34_Giant_605	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 timewarped_traveler_is_avenge_three
+BG34_Giant_605_G	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 timewarped_traveler_is_avenge_three
 BG34_Giant_608	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 blood_gem_deathrattles_and_roogug
 BG34_Giant_608_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 blood_gem_deathrattles_and_roogug
 BG34_Giant_609	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 death_and_deathrattle_listeners
@@ -291,6 +298,8 @@ BG35_602_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.r
 BG35_604_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 golden_sewer_lord_summons_two_golden_rats
 BG35_814	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 scarlet_survivor_gets_divine_shield_at_six_attack
 BG35_814_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 scarlet_survivor_golden_gets_divine_shield_at_six_attack
+BG35_881	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 leyline_surfacer_gets_an_arcane_absorption
+BG35_881_G	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 leyline_surfacer_gets_an_arcane_absorption
 BG35_883_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 seafloor_recruiter_and_golden_balinda
 BG36_102	对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 listeners_on_friendly_attacks
 BG36_102_G	对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 listeners_on_friendly_attacks
@@ -300,6 +309,7 @@ BG36_104	对照卡面核对（非实战）；单元测试 tests/cards_round4_mid
 BG36_104_G	对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 tavern_spell_modifiers_of_the_middle_tier
 BG36_108	对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 tavern_spell_modifiers_of_the_middle_tier
 BG36_108_G	对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 tavern_spell_modifiers_of_the_middle_tier
+BG36_109	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 the_shadow_of_doubt_gives_the_deity_five_five
 BG36_109_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 deity_buffs_from_golden_cards
 BG36_111	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 tavern_spell_listeners_fire_for_each_blessing_cast_in_combat
 BG36_111_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 tavern_spell_listeners_fire_for_each_blessing_cast_in_combat
@@ -351,6 +361,9 @@ BG37_018_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.r
 BG37_019_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 golden_hammer_hero_buffs_on_a_lost_shield
 BG37_034	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 bonus_keyword_listeners
 BG37_034_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 bonus_keyword_listeners
+BG37_039	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 thundering_abomination_and_catacomb_crasher_on_a_full_board
+BG37_039_G	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 thundering_abomination_and_catacomb_crasher_on_a_full_board
+BG37_042	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 mission_thresholds
 BG37_042_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 crypt_crawler_golden_mission
 BG37_049_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 summon_listeners_embalmer_deflect_o_bot_and_tormentor
 BG37_050_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 underrot_infestor_golden_and_erupting_eyestalk_golden
@@ -360,12 +373,16 @@ BG37_054_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.r
 BG37_176_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 keyword_only_cards_carry_their_keywords
 BG37_181	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 deathswarmer_and_mecherel
 BG37_181_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 deathswarmer_and_mecherel
+BG37_324	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 mission_thresholds
+BG37_324_G	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 mission_thresholds
 BG37_510	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 merciless_warden_hits_the_highest_health_enemy_with_its_attack
 BG37_510_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 merciless_warden_hits_the_highest_health_enemy_with_its_attack
 BG37_512	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 keyword_only_cards_carry_their_keywords
 BG37_512_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 keyword_only_cards_carry_their_keywords
 BG37_515	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 timewarped_replicator_discards_two_cards_to_summon_another
 BG37_515_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 timewarped_replicator_discards_two_cards_to_summon_another
+BG37_863	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 greymist_infiltrator_counts_the_damage_it_deals
+BG37_863_G	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 greymist_infiltrator_counts_the_damage_it_deals
 BG37_876	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 shackled_shade_counts_deathrattle_minions_only
 BG37_876_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 shackled_shade_counts_deathrattle_minions_only
 BG37_887	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 bonus_keyword_listeners
@@ -378,10 +395,12 @@ BG37_Giant_300	对照卡面核对（非实战）；单元测试 tests/cards_roun
 BG37_Giant_300_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 kalecgos_buffs_dragons_when_a_battlecry_triggers_in_combat
 BG37_Giant_303	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 attack_effects_ravager_collector_cage_gnawer_and_eclipsion
 BG37_Giant_303_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 attack_effects_ravager_collector_cage_gnawer_and_eclipsion
+BG37_Giant_521	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 timewarped_soldier_does_nothing_in_combat
 BG37_Giant_521_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 deity_buffs_from_golden_cards
+BG37_Giant_528	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 timewarped_converter_gives_the_deity_three_three
 BG37_Giant_528_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 deity_buffs_from_golden_cards
-BG37_Giant_531	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 timewarped_spawn_of_nzoth_gives_its_stats_to_the_deity
-BG37_Giant_531_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 timewarped_spawn_of_nzoth_gives_its_stats_to_the_deity
+BG37_Giant_531	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 timewarped_spawn_of_nzoth_gives_its_attack_to_the_deity
+BG37_Giant_531_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 timewarped_spawn_of_nzoth_gives_its_attack_to_the_deity
 BG37_Giant_534_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 start_of_combat_of_golden_timewarped_minions
 BG37_Giant_820_G	对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 sergeant_golden_gives_six_health_and_improves
 BG37_Giant_822	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 undead_deathrattles_nightmare_and_eternal_summoner
@@ -408,6 +427,7 @@ BGFYM_011	对照卡面核对（非实战）；单元测试 tests/cards_round5_a.
 BGFYM_011_G	对照卡面核对（非实战）：神明按种类设置，不按卡牌编号；单元测试 tests/cards_round5_c.rs 的 golden_deities
 BGS_008	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 ghastcoiler_summons_random_deathrattle_minions
 BGS_012	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 kangors_apprentice_summons_the_first_dead_mech
+BGS_018	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 goldrinn_gives_beasts_six_six
 BGS_034	对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 keyword_only_tokens
 BGS_040	对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 buffing_deathrattles
 BGS_041	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 kalecgos_buffs_dragons_when_a_battlecry_triggers_in_combat

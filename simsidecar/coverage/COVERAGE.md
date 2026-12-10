@@ -11,7 +11,7 @@
 | BATTLEGROUND_SPELL | 0 | 0 | 24 | 0 | 0 | 145 | 169 |
 | ENCHANTMENT | 1 | 0 | 29 | 0 | 2 | 274 | 306 |
 | HERO_POWER | 6 | 0 | 9 | 0 | 0 | 111 | 126 |
-| MINION | 94 | 437 | 0 | 0 | 2 | 973 | 1506 |
+| MINION | 94 | 442 | 0 | 0 | 2 | 968 | 1506 |
 
 ## 已实现并核对（101 张）
 
@@ -21,11 +21,11 @@
 | `BG28_300` | Harmless Bonehead | MINION | 1 | 是 | 69331 | 结果级核对（未逐值）：20261205-222301_game2 第 1 回合触发 1 次（实际结果预测概率 1.00）；20261206-142413_game5 第 3 回合触发 3 次（实际结果预测概率 0.99） 等 9 场；无标记、实际伤害在预测区间内 |
 | `BG22_402` | Mantid Queen | MINION | 6 | 是 | 64995 | 结果级核对（未逐值）：20261205-222301_game2 第 12 回合触发 4 次（实际结果预测概率 1.00）；20261206-142413_game5 第 12 回合触发 5 次（实际结果预测概率 0.98） 等 6 场；无标记、实际伤害在预测区间内 |
 | `BG_LOE_077` | Brann Bronzebeard | MINION | 5 | 是 | 53356 | 结果级核对（未逐值）：20261206-132507_game2 第 7 回合触发 1 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
-| `BGS_078` | Monstrous Macaw | MINION | 3 | 是 | 53024 | 同上：进击触发最左侧随从的全部亡语，乘提图斯倍数 |
+| `BGS_078` | Monstrous Macaw | MINION | 4 | 是 | 53024 | 同上：进击触发最左侧随从的全部亡语，乘提图斯倍数 |
 | `BGS_119` | Crackling Cyclone | MINION | 1 | 是 | 51141 | 结果级核对（未逐值）：20261206-151854_game7 第 6 回合触发 1 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
 | `BG32_330` | Flighty Scout | MINION | 1 | 是 | 47399 | 20261206-220026_game5 第 1、2 回合：手牌中开战召唤 3/3 复制，结果平、胜与实战一致（PATCHES #5，测试 a_flighty_scout_…） |
 | `BG26_800` | Manasaber | MINION | 1 | 是 | 43076 | 结果级核对（未逐值）：20261205-222301_game2 第 1 回合触发 1 次（实际结果预测概率 1.00）；20261205-222301_game2 第 2 回合触发 1 次（实际结果预测概率 1.00） 等 8 场；无标记、实际伤害在预测区间内 |
-| `BG30_129` | Catacomb Crasher | MINION | 6 | 是 | 40844 | 结果级核对（未逐值）：20261205-222301_game2 第 12 回合触发 255 次（实际结果预测概率 1.00）；20261206-142413_game5 第 12 回合触发 47 次（实际结果预测概率 0.98） 等 4 场；无标记、实际伤害在预测区间内 |
+| `BG30_129` | Catacomb Crasher | MINION | 6 | 是 | 40844 | 结果级核对（未逐值）：20261205-222301_game2 第 12 回合触发 255 次（实际结果预测概率 1.00）；20261206-142413_game5 第 12 回合触发 47 次（实际结果预测概率 0.98） 等 4 场；无标记、实际伤害在预测区间内；37.2.2 补丁（PATCHES #58）：每个放不下的随从使全体 +3/+2（原 +2/+2）；实战核对记录是补丁前的对局，新数值只按卡面和单元测试核对 |
 | `BG23_318` | Leeroy the Reckless | MINION | 5 | 是 | 39185 | 结果级核对（未逐值）：20261206-213315_game4 第 12 回合触发 1 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
 | `BG26_963` | Electric Synthesizer | MINION | 2 | 是 | 39135 | 结果级核对（未逐值）：20261205-215738_game1 第 3 回合触发 1 次（实际结果预测概率 0.50）；20261206-145623_game6 第 6 回合触发 1 次（实际结果预测概率 0.99）；无标记、实际伤害在预测区间内 |
 | `BG36_116` | Underrot Spawn | MINION | 2 | 是 | 37080 | 结果级核对（未逐值）：20261205-215738_game1 第 4 回合触发 1 次（实际结果预测概率 1.00）；20261206-124359_game1 第 8 回合触发 1 次（实际结果预测概率 0.83） 等 6 场；无标记、实际伤害在预测区间内 |
@@ -41,21 +41,21 @@
 | `BG33_822` | Bigwig Bandit | MINION | 4 | 是 | 27647 | 结果级核对（未逐值）：20261205-222301_game2 第 4 回合触发 1 次（实际结果预测概率 0.62）；20261205-222301_game2 第 11 回合触发 2 次（实际结果预测概率 1.00） 等 5 场；无标记、实际伤害在预测区间内 |
 | `BG26_817` | Blade Collector | MINION | 4 | 是 | 27244 | 结果级核对（未逐值）：20261206-220026_game5 第 11 回合触发 2 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
 | `BG36_113` | Drifting Sacrifice | MINION | 3 | 是 | 26634 | 结果级核对（未逐值）：20261206-124359_game1 第 6 回合触发 1 次（实际结果预测概率 0.89）；20261206-211343_game3 第 3 回合触发 1 次（实际结果预测概率 1.00） 等 8 场；无标记、实际伤害在预测区间内 |
-| `BG30_124` | Thundering Abomination | MINION | 5 | 是 | 26400 | 20261206-151854_game7 第 10 回合：溢出召唤每只 +6/+6，鹦鹉进击后 338/330、二次进击后 658，与实战逐值一致（PATCHES #1，测试 every_titus_repeat_…） |
+| `BG30_124` | Thundering Abomination | MINION | 5 | 是 | 26400 | 20261206-151854_game7 第 10 回合：溢出召唤每只 +6/+6，鹦鹉进击后 338/330、二次进击后 658，与实战逐值一致（PATCHES #1，测试 every_titus_repeat_…）；37.2.2 补丁（PATCHES #58）：每召唤一个亡灵 +3/+3、放不下时 +9/+9（原 +2/+2、+6/+6）；实战核对记录是补丁前的对局，新数值只按卡面和单元测试核对；重现补丁前那场战斗的测试 every_titus_repeat_… 因此不再通过，未改 |
 | `BG32_820` | Firescale Hoarder | MINION | 5 | 是 | 26005 | 结果级核对（未逐值）：20261206-135835_game4 第 8 回合触发 1 次（实际结果预测概率 0.95）；20261206-211343_game3 第 10 回合触发 1 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
 | `BG32_822` | Fire-forged Evoker | MINION | 6 | 是 | 25995 | 20261206-132507_game2 第 9 回合：对手唤魔师 TAG_SCRIPT_DATA_NUM_1/2 为 16，实战每个 BG32_822e +16/+16，含自身；20261206-211343_game3 第 7 回合 +8/+8，融合怪也算龙（PATCHES #10，测试 fire_forged_evoker_buffs_dragons_by_its_logged_value）；金色按同一标签取值，未见实战样本 |
-| `BG25_016` | Sin'dorei Straight Shot | MINION | 4 | 是 | 25150 | 结果级核对（未逐值）：20261206-135835_game4 第 8 回合触发 1 次（实际结果预测概率 0.95）；20261206-135835_game4 第 9 回合触发 1 次（实际结果预测概率 1.00） 等 7 场；无标记、实际伤害在预测区间内 |
-| `BG34_690` | Plaguerunner | MINION | 4 | 是 | 25104 | 结果级核对（未逐值）：20261206-213315_game4 第 9 回合触发 1 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
+| `BG25_016` | Sin'dorei Straight Shot | MINION | 4 | 是 | 25150 | 结果级核对（未逐值）：20261206-135835_game4 第 8 回合触发 1 次（实际结果预测概率 0.95）；20261206-135835_game4 第 9 回合触发 1 次（实际结果预测概率 1.00） 等 7 场；无标记、实际伤害在预测区间内；37.2.2 补丁（PATCHES #58）：进击只移除目标的嘲讽、复生和坚韧（原为移除全部额外关键词）；实战核对记录是补丁前的对局，新数值只按卡面和单元测试核对 |
+| `BG34_690` | Plaguerunner | MINION | 4 | 是 | 25104 | 结果级核对（未逐值）：20261206-213315_game4 第 9 回合触发 1 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内；37.2.2 补丁（PATCHES #58）：亡灵 +3 攻击力（原 +2）；实战核对记录是补丁前的对局，新数值只按卡面和单元测试核对 |
 | `BG37_330` | U'cha the Mighty | MINION | 4 | 是 | 24647 | 20261206-132507_game2：自身 TAG_SCRIPT_DATA_NUM_1 为 28，亡语召唤 28/28 的猴子，与模拟（法术计数 2+2×13）一致（PATCHES #26，测试 game_counter_effects_use_the_minions_own_logged_value） |
 | `BG33_924` | Blue Whelp | MINION | 3 | 是 | 24136 | 结果级核对（未逐值）：20261206-145623_game6 第 4 回合触发 1 次（实际结果预测概率 1.00）；20261206-145623_game6 第 6 回合触发 1 次（实际结果预测概率 0.99） 等 3 场；无标记、实际伤害在预测区间内 |
 | `BG36_245` | Runic Arcanist | MINION | 4 | 是 | 23934 | 结果级核对（未逐值）：20261206-135835_game4 第 8 回合触发 1 次（实际结果预测概率 0.95）；无标记、实际伤害在预测区间内 |
 | `BG27_556` | Diremuck Forager | MINION | 3 | 是 | 23208 | 20261206-204011_game14 第 12、14、15 回合：用对手手牌身份后模拟召唤手牌鱼人，伤害区间向实战收敛（PATCHES #4 与 2026-12-07 决定）；召唤位置在 Forager 右边紧邻，Forager 离场后待召唤作废（规则参考 Firestone，PATCHES #38）；手牌身份按 2026-12-07 用户决定使用日志 |
 | `BG20_101` | Roadboar | MINION | 2 | 是 | 22999 | 结果级核对（未逐值）：20261206-134215_game3 第 4 回合触发 2 次（实际结果预测概率 0.92）；20261206-211343_game3 第 6 回合触发 2 次（实际结果预测概率 1.00） 等 5 场；无标记、实际伤害在预测区间内 |
-| `BG37_014` | Land Upheaver | MINION | 6 | 是 | 22613 | 20261206-201425_game13 第 12 回合：开战快照里对手裂地元素的 TAG_SCRIPT_DATA_NUM_1 为 88，实战六次亡语各 +88/+88（PATCHES #9，测试 land_upheaver_uses_the_buff_the_log_shows）；标签缺失时仍按"本局打出元素数"计并列入 unsupported（PATCHES #3） |
-| `BG37_039` | Saronite Colossus | MINION | 4 | 是 | 22198 | 结果级核对（未逐值）：20261206-213315_game4 第 9 回合触发 6 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
-| `BG36_109` | The Shadow of Doubt | MINION | 6 | 是 | 22107 | 结果级核对（未逐值）：20261206-124359_game1 第 8 回合触发 1 次（实际结果预测概率 0.83）；20261206-124359_game1 第 10 回合触发 1 次（实际结果预测概率 0.99）；无标记、实际伤害在预测区间内 |
-| `BG37_042` | Crypt Crawler | MINION | 3 | 是 | 20870 | 结果级核对（未逐值）：20261205-222301_game2 第 4 回合触发 1 次（实际结果预测概率 0.62）；20261205-222301_game2 第 5 回合触发 3 次（实际结果预测概率 1.00） 等 6 场；无标记、实际伤害在预测区间内 |
-| `BGS_018` | Goldrinn, the Great Wolf | MINION | 6 | 是 | 20864 | 结果级核对（未逐值）：20261206-204011_game14 第 9 回合触发 7 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
+| `BG37_014` | Land Upheaver | MINION | 6 | 是 | 22613 | 20261206-201425_game13 第 12 回合：开战快照里对手裂地元素的 TAG_SCRIPT_DATA_NUM_1 为 88，实战六次亡语各 +88/+88（PATCHES #9，测试 land_upheaver_uses_the_buff_the_log_shows）；标签缺失时仍按"本局打出元素数"计并列入 unsupported（PATCHES #3）；37.2.2 补丁（PATCHES #58）：卡面改为 +3/+2。日志里有 TAG_SCRIPT_DATA_NUM_1 时攻击力取它，生命值取 NUM_2（没有 NUM_2 时与 NUM_1 相同）；没有时按“3 加 3 乘元素数”和“2 加 2 乘元素数”算。每打出一个元素提升 +3/+2 和 NUM_2 的含义都没有补丁后的对局可核对（questions 第 20 条）；实战核对记录是补丁前的对局，新数值只按卡面和单元测试核对 |
+| `BG37_039` | Saronite Colossus | MINION | 4 | 是 | 22198 | 结果级核对（未逐值）：20261206-213315_game4 第 9 回合触发 6 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内；37.2.2 补丁（PATCHES #58）：+12/+12（原 +10/+10）；实战核对记录是补丁前的对局，新数值只按卡面和单元测试核对 |
+| `BG36_109` | The Shadow of Doubt | MINION | 6 | 是 | 22107 | 结果级核对（未逐值）：20261206-124359_game1 第 8 回合触发 1 次（实际结果预测概率 0.83）；20261206-124359_game1 第 10 回合触发 1 次（实际结果预测概率 0.99）；无标记、实际伤害在预测区间内；37.2.2 补丁（PATCHES #58）：神祇 +5/+5（原 +4/+5）；实战核对记录是补丁前的对局，新数值只按卡面和单元测试核对 |
+| `BG37_042` | Crypt Crawler | MINION | 3 | 是 | 20870 | 结果级核对（未逐值）：20261205-222301_game2 第 4 回合触发 1 次（实际结果预测概率 0.62）；20261205-222301_game2 第 5 回合触发 3 次（实际结果预测概率 1.00） 等 6 场；无标记、实际伤害在预测区间内；37.2.2 补丁（PATCHES #58）：使命从 15 个友方随从死亡开始计（原 18）；每场战斗从头计，没有读跨回合的进度（questions 第 18 条）；实战核对记录是补丁前的对局，新数值只按卡面和单元测试核对 |
+| `BGS_018` | Goldrinn, the Great Wolf | MINION | 6 | 是 | 20864 | 结果级核对（未逐值）：20261206-204011_game14 第 9 回合触发 7 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内；37.2.2 补丁（PATCHES #58）：野兽 +6/+6（原 +5/+5），身材 6/6；实战核对记录是补丁前的对局，新数值只按卡面和单元测试核对 |
 | `BG37_050` | Erupting Eyestalk | MINION | 3 | 是 | 20626 | 结果级核对（未逐值）：20261206-213315_game4 第 6 回合触发 3 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
 | `BG26_160` | Prickly Piper | MINION | 3 | 是 | 19585 | 结果级核对（未逐值）：20261206-132507_game2 第 6 回合触发 1 次（实际结果预测概率 0.68）；20261206-134215_game3 第 5 回合触发 1 次（实际结果预测概率 0.82） 等 4 场；无标记、实际伤害在预测区间内 |
 | `BG29_813` | Persistent Poet | MINION | 4 | 是 | 19150 | 结果级核对（未逐值）：20261206-135835_game4 第 8 回合触发 4 次（实际结果预测概率 0.95）；无标记、实际伤害在预测区间内 |
@@ -69,13 +69,13 @@
 | `BG37_182` | Defense Mechanism | MINION | 5 | 是 | 12767 | 结果级核对（未逐值）：20261206-201425_game13 第 11 回合触发 1 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
 | `BG37_019` | Hammer Hero | MINION | 4 | 是 | 11942 | 20261206-142413_game5 第 13 回合：对手两张的 TAG_SCRIPT_DATA_NUM_1 为 14、26，实战每个 BG37_019e 为 +14/+14；20261206-201425_game13 第 7、8 回合本方为 3，实战 +3/+3（PATCHES #8，测试 hammer_hero_buffs_by_the_amount_the_log_shows）；金色按同一标签取值，未见实战样本 |
 | `BG26_867` | Three Lil' Quilboar | MINION | 5 | 是 | 11364 | 结果级核对（未逐值）：20261206-222248_game6 第 9 回合触发 1 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
-| `BG34_320` | The Last One Standing | MINION | 7 | 是 | 7494 | 结果级核对（未逐值）：20261205-222301_game2 第 11 回合触发 2 次（实际结果预测概率 1.00）；20261205-222301_game2 第 12 回合触发 1 次（实际结果预测概率 1.00） 等 3 场；无标记、实际伤害在预测区间内 |
+| `BG34_320` | The Last One Standing | MINION | 7 | 是 | 7494 | 结果级核对（未逐值）：20261205-222301_game2 第 11 回合触发 2 次（实际结果预测概率 1.00）；20261205-222301_game2 第 12 回合触发 1 次（实际结果预测概率 1.00） 等 3 场；无标记、实际伤害在预测区间内；37.2.2 补丁（PATCHES #58）：每次 +8/+8（原 +10/+10）；“提升”的幅度按卡面数值 +8/+8 计，未确认（questions 第 19 条）；实战核对记录是补丁前的对局，新数值只按卡面和单元测试核对 |
 | `BG34_Giant_042` | Timewarped Chameleon | MINION | 5 | 是 | 4663 | 20261206-124359_game1 第 9 回合：开战时变成左边随从（BG37_041_G）的复制并带上它的附魔，与模拟一致；改后该场不再带标记，实际结果预测概率 1.00，实际伤害在预测区间内（PATCHES #48，测试 timewarped_chameleon_…）；第 4 轮新实现：变成左边随从的复制（PATCHES #48，用户确认，rulings 第 14 条）；此前覆盖度表误列为已实现 |
 | `BG37_Giant_820` | Timewarped Sergeant | MINION | 5 | 是 | 4249 | 20261206-213315_game4 第 9 回合：开战 NUM_1 为 3，战斗中三次获得攻击力各 +3，亡语给其他随从 +12 生命值（PATCHES #14，测试 sergeant_deathrattle_grows_after_it_gains_attack） |
 | `BG34_Giant_041` | Timewarped Greenskeeper | MINION | 3 | 是 | 3758 | 20261206-201425_game13 第 7 回合进击只触发最右边的亡语随从；20261206-220026_game5 第 8 回合触发最右边的战吼（钢铁场地管理员获取 2 张强固），第 9 回合触发最右边的亡语（PATCHES #11，测试 greenskeeper_triggers_the_right_most_battlecry_and_deathrattle）；金色两次仅按卡面 |
-| `BG37_Giant_528` | Timewarped Converter | MINION | 5 | 是 | 3487 | 20261206-201425_game13：自身 NUM_1 为 68，亡语每次使神祇 +68/+68（PATCHES #26） |
+| `BG37_Giant_528` | Timewarped Converter | MINION | 5 | 是 | 3487 | 20261206-201425_game13：自身 NUM_1 为 68，亡语每次使神祇 +68/+68（PATCHES #26）；37.2.2 补丁（PATCHES #58）：神祇 +3/+3（原 +4/+4）；日志里有 NUM_1 时仍取它；每弃一张牌提升的幅度按 +3/+3 计，未确认（questions 第 21 条）；实战核对记录是补丁前的对局，新数值只按卡面和单元测试核对 |
 | `BG34_Giant_331` | Timewarped Warghoul | MINION | 5 | 是 | 3091 | 20261206-204011_game14 第 13 回合：1 号位阵亡，亡语触发唯一相邻随从（金色断手被遗忘者）的亡语（PATCHES #15，测试 warghoul_triggers_an_adjacent_deathrattle）；两侧都有亡语时随机选一个是按卡面 |
-| `BG37_Giant_521` | Timewarped Soldier | MINION | 3 | 是 | 3018 | 结果级核对（未逐值）：20261206-211343_game3 第 6 回合触发 4 次（实际结果预测概率 1.00）；20261206-211343_game3 第 7 回合触发 2 次（实际结果预测概率 1.00） 等 3 场；无标记、实际伤害在预测区间内 |
+| `BG37_Giant_521` | Timewarped Soldier | MINION | 3 | 是 | 3018 | 结果级核对（未逐值）：20261206-211343_game3 第 6 回合触发 4 次（实际结果预测概率 1.00）；20261206-211343_game3 第 7 回合触发 2 次（实际结果预测概率 1.00） 等 3 场；无标记、实际伤害在预测区间内；37.2.2 补丁（PATCHES #58）：卡面改为“在战斗外获得属性值时”，战斗中不再有效果，规则已移除 |
 | `BG31_999` | Stitched Salvager | MINION | 7 | 是 | 2922 | 结果级核对（未逐值）：20261206-142413_game5 第 10 回合触发 2 次（实际结果预测概率 0.98）；20261206-213315_game4 第 8 回合触发 3 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内；第 5 轮修正：亡语召回的复制保留被消灭时的关键词和附加的亡语（PATCHES #53） |
 | `BG34_Giant_618` | Timewarped Caretaker | MINION | 5 | 是 | 2753 | 结果级核对（未逐值）：20261206-213315_game4 第 9 回合触发 2 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
 | `BG34_322` | Stalwart Kodo | MINION | 7 | 是 | 2540 | 结果级核对（未逐值）：20261205-222301_game2 第 11 回合触发 1 次（实际结果预测概率 1.00）；20261205-222301_game2 第 12 回合触发 3 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
@@ -109,17 +109,17 @@
 | `BG29_300_G` | Very Hungry Winterfinner | MINION | 2 | 是 | 0 | 结果级核对（未逐值）：20261206-220026_game5 第 5 回合触发 2 次（实际结果预测概率 0.58）；无标记、实际伤害在预测区间内 |
 | `BG29_611_G` | Cord Puller | MINION | 1 | 是 | 0 | 结果级核对（未逐值）：20261206-134215_game3 第 9 回合触发 2 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
 | `BG33_886_G` | Tusked Camper | MINION | 1 | 是 | 0 | 结果级核对（未逐值）：20261206-124359_game1 第 8 回合触发 2 次（实际结果预测概率 0.83）；无标记、实际伤害在预测区间内 |
-| `BG37_014_G` | Land Upheaver | MINION | 6 | 是 | 0 | 结果级核对（未逐值）：20261206-135835_game4 第 12 回合触发 2 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
-| `BG37_018_G` | Prototype Builder | MINION | 3 | 是 | 0 | 20261206-201425_game13 第 10 回合：金色构筑机实战创建的是金色星元自动机 BG_TTN_401_G（6/8），与模拟一致；实际结果预测概率 0.96，实际伤害在预测区间内（PATCHES #46，测试 prototype_builder_…）；第 4 轮修正：金色召唤金色自动机；20261206-201425_game13 第 10 回合实战创建的是 BG_TTN_401_G（PATCHES #46） |
-| `BG37_039_G` | Saronite Colossus | MINION | 4 | 是 | 0 | 结果级核对（未逐值）：20261206-142413_game5 第 10 回合触发 8 次（实际结果预测概率 0.98）；无标记、实际伤害在预测区间内 |
+| `BG37_014_G` | Land Upheaver | MINION | 6 | 是 | 0 | 结果级核对（未逐值）：20261206-135835_game4 第 12 回合触发 2 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内；同上，金色双倍 |
+| `BG37_018_G` | Prototype Builder | MINION | 4 | 是 | 0 | 20261206-201425_game13 第 10 回合：金色构筑机实战创建的是金色星元自动机 BG_TTN_401_G（6/8），与模拟一致；实际结果预测概率 0.96，实际伤害在预测区间内（PATCHES #46，测试 prototype_builder_…）；第 4 轮修正：金色召唤金色自动机；20261206-201425_game13 第 10 回合实战创建的是 BG_TTN_401_G（PATCHES #46） |
+| `BG37_039_G` | Saronite Colossus | MINION | 4 | 是 | 0 | 结果级核对（未逐值）：20261206-142413_game5 第 10 回合触发 8 次（实际结果预测概率 0.98）；无标记、实际伤害在预测区间内；37.2.2 补丁（PATCHES #58）：+24/+24（原 +20/+20）；实战核对记录是补丁前的对局，新数值只按卡面和单元测试核对 |
 | `BG37_182_G` | Defense Mechanism | MINION | 5 | 是 | 0 | 结果级核对（未逐值）：20261206-135835_game4 第 12 回合触发 1 次（实际结果预测概率 1.00）；20261206-145623_game6 第 8 回合触发 2 次（实际结果预测概率 0.84）；无标记、实际伤害在预测区间内 |
 | `BG37_330_G` | U'cha the Mighty | MINION | 4 | 是 | 0 | 结果级核对（未逐值）：20261206-142413_game5 第 8 回合触发 2 次（实际结果预测概率 0.99）；无标记、实际伤害在预测区间内 |
-| `BG37_900e` | Unholy Ritual | ENCHANTMENT | - | 是 | 0 | 同上：9 个邪恶仪式乘提图斯 3 倍，每次两只 1/1 骷髅，与实战块数一致 |
+| `BG37_900e` | Unholy Ritual | ENCHANTMENT | - | 是 | 0 | 同上：9 个邪恶仪式乘提图斯 3 倍，每次两只 1/1 骷髅，与实战块数一致；37.2.2 补丁（PATCHES #58）：亡语召唤一只 1/1 骷髅（原为两只）；实战核对记录是补丁前的对局，新数值只按卡面和单元测试核对 |
 | `TB_BaconShop_HERO_76_Buddy_G` | Spirit of Air | MINION | 1 | 是 | 0 | 结果级核对（未逐值）：20261206-201425_game13 第 9 回合触发 3 次（实际结果预测概率 1.00）；20261206-201425_game13 第 10 回合触发 1 次（实际结果预测概率 0.88）；无标记、实际伤害在预测区间内 |
 | `TB_BaconShop_HP_107` | Sprout It Out! | HERO_POWER | - | 是 | 0 | 结果级核对（未逐值）：20261205-222301_game2 第 1 回合触发 2 次（实际结果预测概率 1.00）；20261205-222301_game2 第 2 回合触发 2 次（实际结果预测概率 1.00） 等 5 场；无标记、实际伤害在预测区间内 |
-| `TB_BaconUps_135` | Monstrous Macaw | MINION | 3 | 是 | 0 | 结果级核对（未逐值）：20261205-222301_game2 第 12 回合触发 2 次（实际结果预测概率 1.00）；20261206-204011_game14 第 9 回合触发 1 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
+| `TB_BaconUps_135` | Monstrous Macaw | MINION | 4 | 是 | 0 | 结果级核对（未逐值）：20261205-222301_game2 第 12 回合触发 2 次（实际结果预测概率 1.00）；20261206-204011_game14 第 9 回合触发 1 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
 
-## 已实现、按卡面核对（437 张）
+## 已实现、按卡面核对（442 张）
 
 | 编号 | 名称 | 类型 | 等级 | 存档出现 | 本版出场 | 依据 |
 |---|---|---|---|---|---|---|
@@ -128,9 +128,10 @@
 | `BG37_512` | Faceless Necromancer | MINION | 3 | 是 | 46828 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 keyword_only_cards_carry_their_keywords |
 | `BG35_814` | Scarlet Survivor | MINION | 1 | 是 | 44233 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 scarlet_survivor_gets_divine_shield_at_six_attack |
 | `BG27_005` | Timecap'n Hooktail | MINION | 3 | 是 | 35891 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 tavern_spell_listeners_fire_for_each_blessing_cast_in_combat |
-| `BG32_172` | Auto Assembler | MINION | 4 | 是 | 35597 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 auto_assembler_summons_an_automaton_that_counts_the_earlier_ones |
+| `BG32_172` | Auto Assembler | MINION | 3 | 是 | 35597 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 auto_assembler_summons_an_automaton_that_counts_the_earlier_ones |
 | `BG35_341` | Enchanted Sentinel | MINION | 4 | 是 | 33200 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 tavern_spell_listeners_fire_for_each_blessing_cast_in_combat |
-| `BG_TTN_401` | Ancestral Automaton | MINION | 2 | 是 | 28475 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 auto_assembler_summons_an_automaton_that_counts_the_earlier_ones |
+| `BG37_863` | Greymist Infiltrator | MINION | 4 | 是 | 30283 | 对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 greymist_infiltrator_counts_the_damage_it_deals；37.2.2 补丁（PATCHES #58）：使命改为“本随从造成 15 点伤害”（原为受到 20 点伤害）；每场战斗从头计 |
+| `BG_TTN_401` | Ancestral Automaton | MINION | 2 | 是 | 28475 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 auto_assembler_summons_an_automaton_that_counts_the_earlier_ones；37.2.2 补丁（PATCHES #58）：每有一个其他机械体 +4/+2（原 +3/+2） |
 | `BGS_126` | Wildfire Elemental | MINION | 3 | 是 | 28338 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 wildfire_elemental_excess_damage |
 | `BG37_888` | Desert Duelist | MINION | 6 | 是 | 28026 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 bonus_keyword_listeners；任何友方随从获得额外关键词都触发；简体中文卡面写"友方元素"，其他语言写"友方随从"（用户确认，rulings 第 11 条） |
 | `BG34_692` | Forsaken Weaver | MINION | 6 | 是 | 26803 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 tavern_spell_listeners_fire_for_each_blessing_cast_in_combat |
@@ -142,11 +143,12 @@
 | `BG33_884` | Bloodsnout Warlord | MINION | 6 | 是 | 18760 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 rally_attackers_underdog_and_bloodsnout_warlord |
 | `BG24_500` | Amber Guardian | MINION | 3 | 是 | 18741 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 humming_bird_amber_guardian_boom_box_and_costume_enthusiast_open_the_fight |
 | `BG34_604` | Heroic Underdog | MINION | 4 | 是 | 18125 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 rally_attackers_underdog_and_bloodsnout_warlord |
-| `BG37_018` | Prototype Builder | MINION | 3 | 是 | 18048 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 prototype_builder_summons_an_automaton_with_its_bonus_keywords |
+| `BG37_018` | Prototype Builder | MINION | 4 | 是 | 18048 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 prototype_builder_summons_an_automaton_with_its_bonus_keywords |
 | `BG37_054` | Vindictive Preacher | MINION | 4 | 是 | 16818 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 sha_of_fear_and_preacher_buff_the_deity |
-| `BG37_034` | Voidtouched Geopriestess | MINION | 5 | 是 | 15533 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 bonus_keyword_listeners |
-| `BG26_805` | Humming Bird | MINION | 2 | 是 | 14322 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 beast_summon_listeners |
+| `BG37_034` | Voidtouched Geopriestess | MINION | 5 | 是 | 15533 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 bonus_keyword_listeners；37.2.2 补丁（PATCHES #58）：鲜血宝石改为只给其他友方随从（原包括自己） |
+| `BG26_805` | Humming Bird | MINION | 2 | 是 | 14322 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 beast_summon_listeners；37.2.2 补丁（PATCHES #58）：开战时的攻击力加成改为给全部友方随从（原只给野兽），之后召唤的随从也有 |
 | `BGS_008` | Ghastcoiler | MINION | 5 | 是 | 14142 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 ghastcoiler_summons_random_deathrattle_minions |
+| `BG37_324` | Loti, Devilsaur Form | MINION | 5 | 是 | 14005 | 对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 mission_thresholds；37.2.2 补丁（PATCHES #58）：使命改为造成 40 点伤害（原 60）；每场战斗从头计 |
 | `BG28_583` | Geomagus Roogug | MINION | 4 | 是 | 12980 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 blood_gem_deathrattles_and_roogug |
 | `BG37_876` | Shackled Shade | MINION | 5 | 是 | 12587 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 shackled_shade_counts_deathrattle_minions_only |
 | `BG26_802` | Banana Slamma | MINION | 4 | 是 | 12400 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 beast_summon_listeners |
@@ -158,8 +160,8 @@
 | `BG33_883` | Razorfen Vineweaver | MINION | 5 | 是 | 8056 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 blood_gem_size_changes_in_combat |
 | `BG34_Giant_590` | Timewarped Festergut | MINION | 3 | 是 | 7210 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 deathrattles_that_summon_and_get_minions |
 | `BGS_012` | Kangor's Apprentice | MINION | 5 | 是 | 6451 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 kangors_apprentice_summons_the_first_dead_mech；仅按卡面与用户裁定：原始版＝普通版基础身材，金色机械也召普通版（rulings 第 7 条，PATCHES #19、#31） |
-| `BG35_602` | Lurking Leviathan | MINION | 5 | 是 | 5543 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 beast_summon_listeners |
-| `BG37_Giant_303` | Timewarped Cage Gnawer | MINION | 5 | 是 | 4772 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 attack_effects_ravager_collector_cage_gnawer_and_eclipsion |
+| `BG35_602` | Lurking Leviathan | MINION | 5 | 是 | 5543 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 beast_summon_listeners；37.2.2 补丁（PATCHES #58）：每次提升 +3 攻击力（原 +2），生命值 9 |
+| `BG37_Giant_303` | Timewarped Cage Gnawer | MINION | 5 | 是 | 4772 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 attack_effects_ravager_collector_cage_gnawer_and_eclipsion；37.2.2 补丁（PATCHES #58）：改为“复仇（3）：施放高德林的祝福”（原为其他友方野兽攻击时施放）；祝福本身改为 +2/+2 |
 | `BG37_Giant_300` | Timewarped Rylak | MINION | 3 | 是 | 4727 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 kalecgos_buffs_dragons_when_a_battlecry_triggers_in_combat |
 | `BG34_Giant_306` | Timewarped Jazzer | MINION | 3 | 是 | 3238 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 blood_gem_size_changes_in_combat |
 | `BG37_Giant_822` | Timewarped Nightmare | MINION | 5 | 是 | 3226 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 undead_deathrattles_nightmare_and_eternal_summoner |
@@ -210,13 +212,13 @@
 | `BG26_817_G` | Blade Collector | MINION | 4 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 blade_collector_golden_hits_the_neighbours_of_its_target |
 | `BG26_963_G` | Electric Synthesizer | MINION | 2 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 start_of_combat_buffs |
 | `BG27_556_G` | Diremuck Forager | MINION | 3 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 start_of_combat_summons |
-| `BG30_124_G` | Thundering Abomination | MINION | 5 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 undead_summon_and_excess_summon_listeners |
-| `BG30_129_G` | Catacomb Crasher | MINION | 6 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 undead_summon_and_excess_summon_listeners |
+| `BG30_124_G` | Thundering Abomination | MINION | 5 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 undead_summon_and_excess_summon_listeners；37.2.2 补丁（PATCHES #58）：+6/+6、放不下时 +18/+18（原 +4/+4、+12/+12） |
+| `BG30_129_G` | Catacomb Crasher | MINION | 6 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 undead_summon_and_excess_summon_listeners；37.2.2 补丁（PATCHES #58）：+6/+4（原 +4/+4） |
 | `BG32_330_G` | Flighty Scout | MINION | 1 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 start_of_combat_summons |
 | `BG33_822_G` | Bigwig Bandit | MINION | 4 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 golden_rally_minions |
 | `BG33_883_G` | Razorfen Vineweaver | MINION | 5 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 blood_gem_size_changes_in_combat |
 | `BG33_885_G` | Sanguine Refiner | MINION | 5 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 golden_rally_minions |
-| `BG34_320_G` | The Last One Standing | MINION | 7 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 golden_last_one_standing_buffs_twice_and_improves_in_between |
+| `BG34_320_G` | The Last One Standing | MINION | 7 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 golden_last_one_standing_buffs_twice_and_improves_in_between；37.2.2 补丁（PATCHES #58）：同普通版，+8/+8、触发两次；提升幅度未确认（questions 第 19 条） |
 | `BG34_692_G` | Forsaken Weaver | MINION | 6 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 tavern_spell_listeners_fire_for_each_blessing_cast_in_combat |
 | `BG35_604_G` | Sewer Lord | MINION | 5 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 golden_sewer_lord_summons_two_golden_rats；第 5 轮修正：召唤的两只下水道老鼠是金色（PATCHES #54） |
 | `BG35_883_G` | Balinda Stonehearth | MINION | 6 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 seafloor_recruiter_and_golden_balinda |
@@ -227,17 +229,17 @@
 | `BG37_510_G` | Merciless Warden | MINION | 6 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 merciless_warden_hits_the_highest_health_enemy_with_its_attack；第 4 轮修正：金色复仇触发两次，第二次重新选目标，都在亡语结算之前（PATCHES #45；用户确认，rulings 第 13 条） |
 | `BG37_887_G` | Driftaway Djinni | MINION | 3 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 bonus_keyword_listeners；"触发两次"按一次 +6/+8 结算 |
 | `BG37_888_G` | Desert Duelist | MINION | 6 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 bonus_keyword_listeners；"触发两次"按一次 +12/+12 结算（只在"每次获得属性值"类监听上与两次 +6/+6 有差别） |
-| `BG37_Giant_303_G` | Timewarped Cage Gnawer | MINION | 5 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 attack_effects_ravager_collector_cage_gnawer_and_eclipsion |
+| `BG37_Giant_303_G` | Timewarped Cage Gnawer | MINION | 5 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 attack_effects_ravager_collector_cage_gnawer_and_eclipsion；同上，施放两次 |
 | `BGDUO31_203` | Shifty Snake | MINION | 4 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 teammate_only_deathrattles_and_avenges_give_us_nothing |
 | `BGDUO31_208` | San'layn Scribe | MINION | 4 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 sanlayn_scribe_grows_when_another_scribe_dies |
 | `BGDUO_701` | C'Thrax Wrecker | MINION | 5 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 cthrax_wrecker_buffs_the_deity_with_rally_and_deathrattle |
-| `BG_TTN_401_G` | Ancestral Automaton | MINION | 2 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 golden_ancestral_automaton_counts_other_automatons |
+| `BG_TTN_401_G` | Ancestral Automaton | MINION | 2 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 golden_ancestral_automaton_counts_other_automatons；37.2.2 补丁（PATCHES #58）：+8/+4（原 +6/+4） |
 | `TB_BaconShop_HERO_39_Buddy_G` | Titanic Guardian | MINION | 3 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 buddies_that_react_to_deaths_and_stat_gains |
 | `TB_BaconShop_HERO_41_Buddy_G` | Sr. Tomb Diver | MINION | 1 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 keyword_only_cards_carry_their_keywords |
 | `TB_BaconUps_045` | Brann Bronzebeard | MINION | 5 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 golden_brann_triggers_battlecries_three_times |
 | `TB_BaconUps_159` | Crackling Cyclone | MINION | 1 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 keyword_only_cards_carry_their_keywords |
 | `TB_BaconUps_166` | Wildfire Elemental | MINION | 3 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 wildfire_elemental_excess_damage |
-| `BG37_Giant_531` | Timewarped Spawn of N'Zoth | MINION | 5 |  | 3884 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 timewarped_spawn_of_nzoth_gives_its_stats_to_the_deity |
+| `BG37_Giant_531` | Timewarped Spawn of N'Zoth | MINION | 5 |  | 3884 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 timewarped_spawn_of_nzoth_gives_its_attack_to_the_deity；37.2.2 补丁（PATCHES #58）：亡语只把最大攻击力给神祇（原为攻击力和生命值） |
 | `BG27_017` | Obsidian Ravager | MINION | 7 |  | 3295 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 attack_effects_ravager_collector_cage_gnawer_and_eclipsion |
 | `BG36_111` | Sha of Fear | MINION | 7 |  | 2518 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 tavern_spell_listeners_fire_for_each_blessing_cast_in_combat |
 | `BG34_Giant_609` | Timewarped Ghoul-acabra | MINION | 5 |  | 2485 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 death_and_deathrattle_listeners；仅按卡面（PATCHES #18） |
@@ -287,6 +289,7 @@
 | `BG35_342` | Falling Sky Golem | MINION | 6 |  | 56 | 对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 buffing_deathrattles |
 | `BG36_241` | Crimson Vindicator | MINION | 6 |  | 52 | 对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 keyword_only_tokens |
 | `BG36_104` | Dark Puppeteer | MINION | 6 |  | 51 | 对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 tavern_spell_modifiers_of_the_middle_tier |
+| `BG35_881` | Leyline Surfacer | MINION | 4 |  | 50 | 对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 leyline_surfacer_gets_an_arcane_absorption；37.2.2 补丁（PATCHES #58）：回归卡池。亡语和（被触发的）战吼各使手牌加一张；奥术吸收本身只在酒馆阶段施放 |
 | `BG20_HERO_201_Buddy` | Master Gadrin | MINION | 4 |  | 48 | 对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 start_of_combat_of_the_middle_tier |
 | `BG36_849` | Heroic Broodmother | MINION | 6 |  | 48 | 对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 rallies_of_the_middle_tier |
 | `TB_BaconShop_HERO_33_Buddy` | Mishmash | MINION | 3 |  | 48 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 mishmash_copies_what_the_amalgam_gains；"你的融合怪"按任何全类型随从算（上游做法；questions 第 15 条） |
@@ -382,7 +385,7 @@
 | `BG26_800_G` | Manasaber | MINION | 1 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_b.rs 的 golden_manasaber_summons_four_cublings；第 5 轮修正：召唤四只 0/1 豹宝宝（上游是两只 0/2，PATCHES #51；questions 第 17 条） |
 | `BG26_800_Gt` | Cubling | MINION | 1 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_b.rs 的 keyword_only_cards_and_tokens |
 | `BG26_802_G` | Banana Slamma | MINION | 4 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 beast_summon_listeners |
-| `BG26_805_G` | Humming Bird | MINION | 2 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 beast_summon_listeners |
+| `BG26_805_G` | Humming Bird | MINION | 2 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 beast_summon_listeners；同上 |
 | `BG26_867_G` | Three Lil' Quilboar | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_b.rs 的 golden_deathrattles_that_buff |
 | `BG27_005_G` | Timecap'n Hooktail | MINION | 3 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 tavern_spell_listeners_fire_for_each_blessing_cast_in_combat |
 | `BG27_017_G` | Obsidian Ravager | MINION | 7 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 attack_effects_ravager_collector_cage_gnawer_and_eclipsion |
@@ -416,7 +419,7 @@
 | `BG31_HERO_811t6_G` | Mutalisk | MINION | 2 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_b.rs 的 golden_zerg_tokens_mutalisk_lurker_and_viper；仅按卡面（PATCHES #21） |
 | `BG31_HERO_811t7_G` | Lurker | MINION | 2 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_b.rs 的 keyword_only_cards_and_tokens；仅按卡面（PATCHES #21） |
 | `BG31_HERO_811t8_G` | Viper | MINION | 3 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_b.rs 的 keyword_only_cards_and_tokens |
-| `BG32_172_G` | Auto Assembler | MINION | 4 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 auto_assembler_summons_an_automaton_that_counts_the_earlier_ones |
+| `BG32_172_G` | Auto Assembler | MINION | 3 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 auto_assembler_summons_an_automaton_that_counts_the_earlier_ones |
 | `BG32_324_G` | Drustfallen Butcher | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 deathrattles_and_avenges_that_put_cards_into_the_hand |
 | `BG32_341_G` | Humon'gozz | MINION | 4 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 tavern_spell_modifiers_of_the_middle_tier |
 | `BG32_820_G` | Firescale Hoarder | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_b.rs 的 golden_cards_that_put_cards_into_the_hand |
@@ -438,7 +441,7 @@
 | `BG34_403_G` | Eternal Tycoon | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 avenges_of_the_middle_tier |
 | `BG34_405_G` | Relentless Deflector | MINION | 3 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 avenges_deflector_duskmaw_and_lichling |
 | `BG34_604_G` | Heroic Underdog | MINION | 4 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 rally_attackers_underdog_and_bloodsnout_warlord |
-| `BG34_690_G` | Plaguerunner | MINION | 4 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 undead_attack_for_the_game_plaguerunner_and_caretaker |
+| `BG34_690_G` | Plaguerunner | MINION | 4 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 undead_attack_for_the_game_plaguerunner_and_caretaker；37.2.2 补丁（PATCHES #58）：亡灵 +6 攻击力（原 +4） |
 | `BG34_925_G` | Seafloor Recruiter | MINION | 4 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 rallies_of_timewarped_and_golden_minions |
 | `BG34_Giant_017_G` | Timewarped Scourfin | MINION | 3 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 summons_from_the_hand；同上，+14/+14（PATCHES #30） |
 | `BG34_Giant_041_G` | Timewarped Greenskeeper | MINION | 3 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 rallies_of_timewarped_and_golden_minions；仅按卡面：金色触发两次（PATCHES #11） |
@@ -450,7 +453,7 @@
 | `BG34_Giant_081_G` | Timewarped Deathswarmer | MINION | 3 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 deathswarmer_and_mecherel |
 | `BG34_Giant_088_G` | Timewarped Promo-Drake | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 start_of_combat_of_golden_timewarped_minions |
 | `BG34_Giant_102_G` | Timewarped Bonker | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 keyword_only_cards_carry_their_keywords |
-| `BG34_Giant_110_G` | Timewarped Sea Glass | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 keyword_only_cards_carry_their_keywords |
+| `BG34_Giant_110_G` | Timewarped Sea Glass | MINION | 5 |  | 0 | 对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 timewarped_sea_glass_has_no_divine_shield_any_more |
 | `BG34_Giant_202_G` | Timewarped Saurolisk | MINION | 3 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 death_and_deathrattle_listeners；仅按卡面（PATCHES #18） |
 | `BG34_Giant_306_G` | Timewarped Jazzer | MINION | 3 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 blood_gem_size_changes_in_combat |
 | `BG34_Giant_314_G` | Timewarped Poet | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 keyword_only_cards_carry_their_keywords |
@@ -479,13 +482,14 @@
 | `BG34_PreMadeChamp_020_G` | Timewarped Duskmaw | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 avenges_deflector_duskmaw_and_lichling |
 | `BG35_341_G` | Enchanted Sentinel | MINION | 4 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 tavern_spell_listeners_fire_for_each_blessing_cast_in_combat |
 | `BG35_342_G` | Falling Sky Golem | MINION | 6 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 buffing_deathrattles |
-| `BG35_602_G` | Lurking Leviathan | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 beast_summon_listeners |
+| `BG35_602_G` | Lurking Leviathan | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 beast_summon_listeners；37.2.2 补丁（PATCHES #58）：每次提升 +6 攻击力（原 +4） |
 | `BG35_814_G` | Scarlet Survivor | MINION | 1 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 scarlet_survivor_golden_gets_divine_shield_at_six_attack |
+| `BG35_881_G` | Leyline Surfacer | MINION | 4 |  | 0 | 对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 leyline_surfacer_gets_an_arcane_absorption；同上，两张 |
 | `BG36_102_G` | De-volition-ist | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 listeners_on_friendly_attacks |
 | `BG36_103_G` | N'raqi Sapper | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 deathrattles_and_avenges_that_put_cards_into_the_hand |
 | `BG36_104_G` | Dark Puppeteer | MINION | 6 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 tavern_spell_modifiers_of_the_middle_tier |
 | `BG36_108_G` | Vicious Mindslasher | MINION | 3 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 tavern_spell_modifiers_of_the_middle_tier |
-| `BG36_109_G` | The Shadow of Doubt | MINION | 6 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 deity_buffs_from_golden_cards |
+| `BG36_109_G` | The Shadow of Doubt | MINION | 6 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 deity_buffs_from_golden_cards；37.2.2 补丁（PATCHES #58）：神祇 +10/+10（原 +8/+10） |
 | `BG36_111_G` | Sha of Fear | MINION | 7 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 tavern_spell_listeners_fire_for_each_blessing_cast_in_combat |
 | `BG36_113_G` | Drifting Sacrifice | MINION | 3 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 keyword_only_cards_carry_their_keywords |
 | `BG36_116_G` | Underrot Spawn | MINION | 2 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 underrot_spawn_golden_summons_two_tentacles_then_buffs |
@@ -509,19 +513,20 @@
 | `BG36_620_G` | Boom-in-a-Box | MINION | 4 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 humming_bird_amber_guardian_boom_box_and_costume_enthusiast_open_the_fight |
 | `BG36_848_G` | Lichling Hoarder | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 avenges_deflector_duskmaw_and_lichling；同上，2 张（PATCHES #31） |
 | `BG36_849_G` | Heroic Broodmother | MINION | 6 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4_mid.rs 的 rallies_of_the_middle_tier |
-| `BG37_034_G` | Voidtouched Geopriestess | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 bonus_keyword_listeners |
-| `BG37_042_G` | Crypt Crawler | MINION | 3 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 crypt_crawler_golden_mission；使命每场战斗从 18 开始计，没有读跨回合的进度（questions 第 18 条） |
+| `BG37_034_G` | Voidtouched Geopriestess | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 bonus_keyword_listeners；同上 |
+| `BG37_042_G` | Crypt Crawler | MINION | 3 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 crypt_crawler_golden_mission；使命每场战斗从 15 开始计（37.2.2 由 18 改为 15），没有读跨回合的进度（questions 第 18 条） |
 | `BG37_049_G` | Tainted Tormentor | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 summon_listeners_embalmer_deflect_o_bot_and_tormentor |
 | `BG37_054_G` | Vindictive Preacher | MINION | 4 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 sha_of_fear_and_preacher_buff_the_deity |
 | `BG37_176_G` | Timewarped Hardlight | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 keyword_only_cards_carry_their_keywords |
 | `BG37_181_G` | Timewarped Mecherel | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 deathswarmer_and_mecherel |
+| `BG37_324_G` | Loti, Devilsaur Form | MINION | 5 |  | 0 | 对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 mission_thresholds；同上，获得两张 |
 | `BG37_515_G` | Timewarped Replicator | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 timewarped_replicator_discards_two_cards_to_summon_another |
+| `BG37_863_G` | Greymist Infiltrator | MINION | 4 |  | 0 | 对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 greymist_infiltrator_counts_the_damage_it_deals；同上，获得两张 |
 | `BG37_876_G` | Shackled Shade | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 shackled_shade_counts_deathrattle_minions_only |
 | `BG37_Giant_172_G` | Timewarped Bubblebot | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 timewarped_start_of_combat_effects |
 | `BG37_Giant_300_G` | Timewarped Rylak | MINION | 3 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 kalecgos_buffs_dragons_when_a_battlecry_triggers_in_combat |
-| `BG37_Giant_521_G` | Timewarped Soldier | MINION | 3 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 deity_buffs_from_golden_cards |
-| `BG37_Giant_528_G` | Timewarped Converter | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 deity_buffs_from_golden_cards |
-| `BG37_Giant_531_G` | Timewarped Spawn of N'Zoth | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 timewarped_spawn_of_nzoth_gives_its_stats_to_the_deity |
+| `BG37_Giant_528_G` | Timewarped Converter | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 deity_buffs_from_golden_cards；同上，金色 +6/+6 |
+| `BG37_Giant_531_G` | Timewarped Spawn of N'Zoth | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 timewarped_spawn_of_nzoth_gives_its_attack_to_the_deity；同上，两次 |
 | `BG37_Giant_534_G` | Timewarped Eye of Go'rath | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 start_of_combat_of_golden_timewarped_minions |
 | `BG37_Giant_820_G` | Timewarped Sergeant | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 sergeant_golden_gives_six_health_and_improves；仅按卡面：金色每次 +6（PATCHES #14） |
 | `BG37_Giant_822_G` | Timewarped Nightmare | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 undead_deathrattles_nightmare_and_eternal_summoner |
@@ -552,7 +557,7 @@
 | `TB_BaconShop_HP_033t_SKIN_B_G` | Book-eating Amalgam | MINION | 1 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 keyword_only_cards_carry_their_keywords |
 | `TB_BaconShop_HP_033t_SKIN_D_G` | Abominable Amalgam | MINION | 1 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 keyword_only_cards_carry_their_keywords |
 | `TB_BaconUps_057` | Ghastcoiler | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 ghastcoiler_summons_random_deathrattle_minions |
-| `TB_BaconUps_085` | Goldrinn, the Great Wolf | MINION | 6 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 goldrinn_golden_buffs_beasts_wherever_they_are |
+| `TB_BaconUps_085` | Goldrinn, the Great Wolf | MINION | 6 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 goldrinn_golden_buffs_beasts_wherever_they_are；37.2.2 补丁（PATCHES #58）：野兽 +12/+12（原 +10/+10），身材 12/12 |
 | `TB_BaconUps_087` | Kangor's Apprentice | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 kangors_apprentice_summons_the_first_dead_mech；同上，4 个（PATCHES #31） |
 | `TB_BaconUps_109` | Kalecgos, Arcane Aspect | MINION | 5 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 kalecgos_buffs_dragons_when_a_battlecry_triggers_in_combat |
 | `TB_BaconUps_123` | Deflect-o-Bot | MINION | 3 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 keyword_only_cards_carry_their_keywords |
@@ -642,7 +647,7 @@
 | `BG37_Giant_825e` | Fading Reflection | ENCHANTMENT | - | 是 | 0 | deathrattle: summon a copy of n. |
 | `BG37_Giant_825_G` | Timewarped Graverobber | MINION | 3 |  | 0 | untagged combat text: n): destroy another friendly minion to gain "deathrattle: summon 2 copies of that minion" until next |
 
-## 无战斗效果（1503 张）
+## 无战斗效果（1498 张）
 
 | 编号 | 名称 | 类型 | 等级 | 存档出现 | 本版出场 | 依据 |
 |---|---|---|---|---|---|---|
@@ -654,13 +659,13 @@
 | `BG28_800` | Careful Investment | BATTLEGROUND_SPELL | 3 | 是 | 205307 | Tavern spell cast in the Recruit phase；卡面：Gain 2 Gold next turn. |
 | `BG28_827` | Leaf Through the Pages | BATTLEGROUND_SPELL | 2 | 是 | 203076 | Tavern spell cast in the Recruit phase；卡面：Gain 2 free Refreshes. |
 | `BG37_893` | Invocation of Air | BATTLEGROUND_SPELL | 4 | 是 | 190923 | Tavern spell cast in the Recruit phase；卡面：[x]Give a minion +5/+5. If it's an Elemental, also give it Windfury until next turn. |
-| `BG37_320` | Goldrinn's Blessing | BATTLEGROUND_SPELL | 4 | 是 | 190607 | Tavern spell cast in the Recruit phase；卡面：Your Beasts have +1/+1 this game (wherever they are). |
+| `BG37_320` | Goldrinn's Blessing | BATTLEGROUND_SPELL | 4 | 是 | 190607 | Tavern spell cast in the Recruit phase；卡面：Your Beasts have +2/+2 this game (wherever they are). |
 | `BG37_892` | Invocation of Fire | BATTLEGROUND_SPELL | 3 | 是 | 187055 | Tavern spell cast in the Recruit phase；卡面：[x]Give a minion +4/+4. If it's an Elemental, also give it Reborn until next turn. |
 | `BG37_890` | Invocation of Water | BATTLEGROUND_SPELL | 5 | 是 | 182397 | Tavern spell cast in the Recruit phase；卡面：[x]Give a minion +6/+6. If it's an Elemental, also give it Divine Shield until next turn. |
 | `BG37_891` | Invocation of Earth | BATTLEGROUND_SPELL | 2 | 是 | 180855 | Tavern spell cast in the Recruit phase；卡面：[x]Give a minion +3/+3. If it's an Elemental, also give it Taunt until next turn. |
 | `BG33_815` | Wealthy Bounty | BATTLEGROUND_SPELL | 3 | 是 | 180745 | Tavern spell cast in the Recruit phase；卡面：Gain 2 Gold. |
 | `BG33_814` | Friendly Bounty | BATTLEGROUND_SPELL | 3 | 是 | 178681 | Tavern spell cast in the Recruit phase；卡面：Get a random minion of your most common type. |
-| `BG37_900` | Unholy Ritual | BATTLEGROUND_SPELL | 3 | 是 | 162574 | bgsim: cast in the Recruit phase; the combat effect is the enchantment BG37_900e (simulated)；卡面：Give an Undead "Deathrattle: Summon two 1/1 Skeletons." |
+| `BG37_900` | Unholy Ritual | BATTLEGROUND_SPELL | 3 | 是 | 162574 | bgsim: cast in the Recruit phase; the combat effect is the enchantment BG37_900e (simulated)；卡面：Give an Undead "Deathrattle: Summon one 1/1 Skeleton." |
 | `BG28_521` | Planar Telescope | BATTLEGROUND_SPELL | 3 | 是 | 160408 | Tavern spell cast in the Recruit phase；卡面：[x]Discover a minion of your most common type. |
 | `BG33_813` | Selfish Bounty | BATTLEGROUND_SPELL | 3 | 是 | 156119 | Tavern spell cast in the Recruit phase；卡面：Give your left-most minion +6/+6. |
 | `BG36_624` | Repair Job | BATTLEGROUND_SPELL | 3 | 是 | 153304 | Tavern spell cast in the Recruit phase；卡面：Give a minion +4/+8. |
@@ -698,7 +703,7 @@
 | `BG36_100` | Wandering Willbreaker | MINION | 2 | 是 | 85541 | recruit-only text；卡面：When you sell this, get 2 random Tavern spells. When you cast one, discard the other. |
 | `BG36_640` | Gatekeeper Amalgam | MINION | 6 | 是 | 85540 | recruit-only text；卡面：Whenever you cast a spell on this, it casts Misplaced Tea Set. |
 | `BG_DEEP_015` | Prosthetic Hand | MINION | 3 | 是 | 85150 | recruit-only text；卡面：Magnetic, Reborn Can Magnetize to Mechs or Undead. |
-| `BG33_817` | Sanctify | BATTLEGROUND_SPELL | 4 | 是 | 84798 | Tavern spell cast in the Recruit phase；卡面：[x]Give your minions with Divine Shield +4 Attack. |
+| `BG33_817` | Sanctify | BATTLEGROUND_SPELL | 4 | 是 | 84798 | Tavern spell cast in the Recruit phase；卡面：[x]Give your minions with Divine Shield +4/+2. |
 | `BG34_330` | Search Through Time | BATTLEGROUND_SPELL | 2 | 是 | 82564 | Tavern spell cast in the Recruit phase；卡面：Discover a minion of your Tier. Lock it in your hand for 1 turn. |
 | `BG28_571` | Hasty Excavation | BATTLEGROUND_SPELL | 2 | 是 | 82394 | Tavern spell cast in the Recruit phase；卡面：Gain 1 Gold. This costs Health to buy instead of Gold. |
 | `BGS_115t` | Water Droplet | MINION | 1 | 是 | 81010 | no rules text |
@@ -730,7 +735,7 @@
 | `BG31_816` | Fire Baller | MINION | 2 | 是 | 59405 | recruit-only text；卡面：[x]When you sell this, give your minions +1 Attack. Improve your future Ballers. |
 | `BG31_818` | Snow Baller | MINION | 2 | 是 | 56715 | recruit-only text；卡面：[x]When you sell this, give your minions +1 Health. Improve your future Ballers. |
 | `BG37_325` | Young Mukla | MINION | 2 | 是 | 56492 | recruit-only text；卡面：Battlecry: Get 2 Tavern Dish Bananas. |
-| `BG37_312` | Temple Keeper | MINION | 4 | 是 | 55739 | recruit-only text (Activate)；卡面：[x]Activate (0): Give another minion 2 random Bonus Keywords until next turn. |
+| `BG37_312` | Temple Keeper | MINION | 5 | 是 | 55739 | recruit-only text (Activate)；卡面：[x]Activate (0): Give another minion 2 random Bonus Keywords until next turn. |
 | `BG26_147` | Accord-o-Tron | MINION | 3 | 是 | 55680 | recruit-only text；卡面：[x]Magnetic At the start of your turn, gain 1 Gold. |
 | `BG35_912` | Eonar's Favor | BATTLEGROUND_SPELL | 4 | 是 | 55581 | Tavern spell cast in the Recruit phase；卡面：Choose a minion. Give minions of its type in the Tavern +3/+3 this game. |
 | `BG37_031` | Hostile Haggler | MINION | 2 | 是 | 54895 | recruit-only text；卡面：At the start of your turn, reduce the cost of two random cards in the Tavern by (1). |
@@ -738,7 +743,7 @@
 | `BG34_633` | Draconic Warden | MINION | 5 | 是 | 52718 | recruit-only text；卡面：Battlecry and Deathrattle: Get a random Chromadrake. |
 | `BG28_849` | Saloon's Finest | BATTLEGROUND_SPELL | 5 | 是 | 52674 | Tavern spell cast in the Recruit phase；卡面：Refresh the Tavern with Tavern spells. |
 | `BG36_354` | Decoy Conjurer | MINION | 2 | 是 | 51843 | recruit-only text (Activate)；卡面：Activate (2): Steal the highest-Attack minion in the Tavern. |
-| `BG33_823` | Sky Admiral Rogers | MINION | 6 | 是 | 51602 | recruit-only text；卡面：[x]After you spend 9 Gold, get a random Bounty. (9 Gold left!) |
+| `BG33_823` | Sky Admiral Rogers | MINION | 6 | 是 | 51602 | recruit-only text；卡面：[x]After you spend 10 Gold, get a random Bounty. (10 Gold left!) |
 | `BG27_084` | Sprightly Scarab | MINION | 3 | 是 | 51283 | recruit-only text；卡面：[x]Choose One - Give a Beast +1/+1 and Reborn; or +4 Attack and Windfury. |
 | `BG26_525` | Imposing Percussionist | MINION | 4 | 是 | 51227 | recruit-only card text；卡面：[x]Battlecry: Discover a Demon. Deal damage to    your hero equal to its Tier. |
 | `BG35_951` | Might of Stormwind | BATTLEGROUND_SPELL | 2 | 是 | 51178 | Tavern spell cast in the Recruit phase；卡面：Give four random friendly minions +1/+2. |
@@ -750,7 +755,7 @@
 | `BG36_110` | Joyous | MINION | 1 | 是 | 49048 | recruit-only text；卡面：Battlecry: Give your Deity +2/+1. |
 | `BG26_ICC_901` | Drakkari Enchanter | MINION | 5 | 是 | 48357 | recruit-only text；卡面：Your end of turn effects trigger twice. |
 | `BG30_123` | Fearless Foodie | MINION | 3 | 是 | 48129 | recruit-only text；卡面：Choose One - Your Blood Gems give an extra +1/+1 this game; or Get 4 Blood Gems. |
-| `BG37_314` | Ambitious Cannoneer | MINION | 2 | 是 | 47464 | recruit-only text；卡面：[x]Mission: End your turn with this at 7 Attack or higher to increase your maximum Gold by 1. |
+| `BG37_314` | Ambitious Cannoneer | MINION | 2 | 是 | 47464 | recruit-only text；卡面：[x]Mission: End your turn with this at 6 Attack or higher to increase your maximum Gold by 1. |
 | `BG37_016` | Effusive Dancer | MINION | 4 | 是 | 46421 | recruit-only text；卡面：Battlecry and Deathrattle: Get a random Elemental Invocation. |
 | `BG26_524` | Malchezaar, Prince of Dance | MINION | 3 | 是 | 46229 | recruit-only text；卡面：Two Refreshes each turn cost Health instead of Gold. (2 left!) |
 | `BG36_311` | Abyssal Envoy | MINION | 3 | 是 | 46077 | recruit-only text (Activate)；卡面：[x]Activate (0): Discard a card to get a random Tavern spell. |
@@ -762,8 +767,8 @@
 | `BG26_146` | Lullabot | MINION | 1 | 是 | 43723 | recruit-only text；卡面：[x]Magnetic At the end of your turn, gain +1 Health. |
 | `BG36_312` | Mindbending Recruiter | MINION | 4 | 是 | 43124 | recruit-only text；卡面：Activate (0): Discard a card to get a random Aberration. |
 | `BGS_020` | Primalfin Lookout | MINION | 5 | 是 | 42992 | recruit-only text；卡面：Battlecry: If you control another Murloc, Discover a Murloc. |
-| `BG31_300` | Reverber Drake | MINION | 3 | 是 | 42788 | recruit-only text；卡面：[x]Battlecry: Cast Echoing Roar on a friendly Dragon. |
-| `BG32_336` | Gormling Gourmet | MINION | 4 | 是 | 41887 | recruit-only text；卡面：Taunt Battlecry and Deathrattle: Get a Seafood Stew. |
+| `BG31_300` | Reverber Drake | MINION | 3 | 是 | 42788 | recruit-only text；卡面：[x]Battlecry: Cast Echoing Roar on a friendly minion. |
+| `BG32_336` | Gormling Gourmet | MINION | 3 | 是 | 41887 | recruit-only text；卡面：Taunt Battlecry and Deathrattle: Get a Seafood Stew. |
 | `BG37_514` | Ominous Ooze | MINION | 5 | 是 | 41779 | recruit-only text；卡面：Battlecry and Deathrattle: Get a Growing Ooze. |
 | `BG28_830` | Golden Touch | BATTLEGROUND_SPELL | 5 | 是 | 41545 | Tavern spell cast in the Recruit phase；卡面：Make a random minion in the Tavern Golden. |
 | `BG28_888` | Misplaced Tea Set | BATTLEGROUND_SPELL | 4 | 是 | 41144 | Tavern spell cast in the Recruit phase；卡面：Give a friendly minion of each type +3/+3. |
@@ -776,12 +781,12 @@
 | `BG32_237` | Intrepid Botanist | MINION | 3 | 是 | 39645 | recruit-only text；卡面：[x]Choose One - Your Tavern spells give an extra +2 Attack this game; or +2 Health. |
 | `BG36_099` | Brain Rotter | MINION | 2 | 是 | 39372 | recruit-only text (Activate)；卡面：Activate (0): Discard a card to give your Deity +2/+2. |
 | `BG28_966` | Them Apples | BATTLEGROUND_SPELL | 1 | 是 | 38929 | Tavern spell cast in the Recruit phase；卡面：Give minions in the Tavern +1/+2. |
-| `BG36_763` | Treasure Parrot | MINION | 3 | 是 | 38913 | recruit-only text；卡面：[x]Mission: Once this deals 35 damage, get a Golden Touch. (35 left!) |
+| `BG36_763` | Treasure Parrot | MINION | 3 | 是 | 38913 | recruit-only text；卡面：[x]Mission: Once this deals 30 damage, get a Golden Touch. (30 left!) |
 | `BG28_882` | Contracted Corpse | BATTLEGROUND_SPELL | 5 | 是 | 38823 | recruit-only text；卡面：Discover a Deathrattle minion. |
 | `BG31_301` | Efficient Engineer | MINION | 5 | 是 | 37662 | recruit-only text (Activate)；卡面：Activate (1): Trigger another friendly minion's end of turn effects. |
 | `BG37_864` | Ambitious Recruit | MINION | 4 | 是 | 37460 | recruit-only text；卡面：[x]Battlecry: Give a minion in your hand +6/+6. (Improved by Tavern spells   you've cast this turn!) |
 | `BG37_Giant_885` | Timewarped Fuel | BATTLEGROUND_SPELL | 5 | 是 | 37044 | Tavern spell cast in the Recruit phase；卡面：[x]Discover two Tier 6 minions with Dark Gifts. |
-| `BG37_521` | Sickly Ooze | MINION | 3 | 是 | 36957 | recruit-only text；卡面：Rally: Get a Growing Ooze. |
+| `BG37_521` | Sickly Ooze | MINION | 4 | 是 | 36957 | recruit-only text；卡面：Rally: Get a Growing Ooze. |
 | `BG37_013` | Thunder Knight | MINION | 5 | 是 | 36690 | recruit-only text；卡面：When you sell this, get a Command the Elements. |
 | `BG37_011` | Scaled Sovereign | MINION | 6 | 是 | 35966 | recruit-only text (Activate)；卡面：[x]Activate (2): Cast  Dragonstorm. After you play a Dragon, refresh this. |
 | `BG32_340` | Maw Caster | MINION | 4 | 是 | 34921 | recruit-only text；卡面：Battlecry: Destroy a friendly Undead to Discover an Undead. |
@@ -802,8 +807,7 @@
 | `BG37_009` | Future Fighter | MINION | 2 | 是 | 30882 | recruit-only text；卡面：At the end of your turn, reduce the cost of the next Battlecry minion you buy by (1). |
 | `BG34_865` | En-Djinn Blazer | MINION | 4 | 是 | 30739 | recruit-only text；卡面：[x]Battlecry: After the Tavern is Refreshed this game, give a random minion in it +10/+10. |
 | `BG37_052` | Shambling Shadowfiend | MINION | 5 | 是 | 30562 | recruit-only text (Activate)；卡面：[x]Activate (0): Discard a card and its neighbors. Gain 1 Gold for each discarded. |
-| `BG32_873` | Ashen Corruptor | MINION | 4 | 是 | 30358 | recruit-only text；卡面：[x]After your hero takes damage, rewind it and give minions in the Tavern +1/+2 this turn. |
-| `BG37_863` | Greymist Infiltrator | MINION | 3 | 是 | 30283 | recruit-only text；卡面：[x]Mission: Once this takes 20 damage, get a Big Brann Play. (20 left!) |
+| `BG32_873` | Ashen Corruptor | MINION | 4 | 是 | 30358 | recruit-only text；卡面：[x]After your hero takes damage, rewind it and give minions in the Tavern +1/+1 this turn. |
 | `BG37_870` | Graveyard Skulker | MINION | 3 | 是 | 30021 | recruit-only text (Activate)；卡面：Activate (0): Destroy another friendly Undead to gain 2 Gold. |
 | `BG36_344` | Hooktusk, Master Marauder | MINION | 6 | 是 | 29722 | recruit-only text；卡面：[x]After you Discover a card, give your other Pirates +2/+2. (Improved by Golden minions    you played this game!) |
 | `BG31_871` | Batty Terrorguard | MINION | 6 | 是 | 29309 | recruit-only text；卡面：[x]After you cast a Tavern spell, another friendly Demon consumes a minion in the   Tavern to gain its stats. |
@@ -813,14 +817,14 @@
 | `BG35_432` | Bristleback Bully | MINION | 2 | 是 | 27177 | recruit-only text；卡面：[x]Taunt Deathrattle: Get a Blood Gem that also gives a Quilboar Taunt. |
 | `BG34_694` | Wintergrasp Ghoul | MINION | 5 | 是 | 27175 | recruit-only text；卡面：Deathrattle: Get a Tomb Turning. |
 | `BG32_891` | Shadowdancer | MINION | 4 | 是 | 27149 | recruit-only text；卡面：[x]Taunt Deathrattle: Get a Staff of Enrichment. |
-| `BG35_431` | Earthsong Shaman | MINION | 6 | 是 | 26970 | recruit-only text；卡面：[x]Windfury. At the end of your turn, this plays a Blood Gem on your minions. Repeat for each     Bonus Keyword this has. |
+| `BG35_431` | Earthsong Shaman | MINION | 6 | 是 | 26970 | recruit-only text；卡面：[x]Windfury. At the end of your turn, this plays a Blood Gem on your  other minions. Repeat for each     Bonus Keyword this has. |
 | `BG33_825` | Proud Privateer | MINION | 5 | 是 | 26903 | recruit-only text；卡面：Your Bounties cast twice. |
 | `BG37_005` | Hardy Felhound | MINION | 2 | 是 | 26483 | recruit-only text；卡面：Resilient |
 | `BG37_886` | Crafty Cookfire | MINION | 4 | 是 | 26179 | recruit-only text；卡面：[x]Mission: Once friendly minions gain Bonus Keywords 8 times, get an Elemental of Surprise. (8 left!) |
 | `BG37_326` | Flying Monkey | MINION | 3 | 是 | 25347 | recruit-only text；卡面：Deathrattle: Get 2 Tavern Dish Bananas. |
 | `BG26_523` | Tichondrius | MINION | 6 | 是 | 24905 | recruit-only card text；卡面：[x]After your hero takes damage, give your Demons +2/+2. At the end of     your turn, improve this. |
-| `BG34_856` | Waveling | MINION | 3 | 是 | 24692 | recruit-only text；卡面：[x]Deathrattle: After the Tavern is Refreshed this game, give a random minion in it +4/+4. |
-| `BG35_152` | Void Pup Trainer | MINION | 5 | 是 | 24583 | recruit-only text；卡面：[x]Battlecry: Give minions in the Tavern from Tier 3 and below +3/+3 this game. |
+| `BG34_856` | Waveling | MINION | 3 | 是 | 24692 | recruit-only text；卡面：[x]Deathrattle: After the Tavern is Refreshed this game, give a random minion in it +6/+6. |
+| `BG35_152` | Void Pup Trainer | MINION | 5 | 是 | 24583 | recruit-only text；卡面：[x]Battlecry: Give minions in the Tavern from Tier 3 and below +5/+5 this game. |
 | `BG37_006` | Nonchalant Napper | MINION | 5 | 是 | 24094 | recruit-only text；卡面：Resilient Whenever this is attacked, get a random Tavern spell. |
 | `BG28_698` | Gem Confiscation | BATTLEGROUND_SPELL | 4 | 是 | 23470 | Tavern spell cast in the Recruit phase；卡面：[x]This plays 3 Blood Gems on a minion. It steals all Blood Gems from its neighbors. |
 | `BG28_303` | Disguised Graverobber | MINION | 3 | 是 | 23398 | recruit-only text；卡面：Battlecry: Destroy a friendly Undead to get a plain copy of it. |
@@ -831,7 +835,7 @@
 | `BG37_Giant_911` | Timewarped Amalgam of the Deep | MINION | 3 | 是 | 22052 | recruit-only text (Activate)；卡面：[x]Activate (1): Choose another friendly minion. Discover a minion of the same type. |
 | `BG34_Treasure_934` | Timewarped Armor Stash | BATTLEGROUND_SPELL | 5 | 是 | 21984 | Tavern spell cast in the Recruit phase；卡面：Casts When Bought Gain 10 Armor. |
 | `BG32_332` | Apprentice of Sefin | MINION | 4 | 是 | 21761 | recruit-only text；卡面：At the end of your turn, gain +2/+2 and a random Bonus Keyword. |
-| `BG24_003` | Nether Drake | MINION | 5 | 是 | 21631 | recruit-only text；卡面：[x]At the end of your turn, give your Dragons +2/+2 and improve this. |
+| `BG24_003` | Nether Drake | MINION | 5 | 是 | 21631 | recruit-only text；卡面：[x]At the end of your turn, give your Dragons +2/+1 and improve this. |
 | `EBG_Spell_032` | Channel the Devourer | BATTLEGROUND_SPELL | 5 | 是 | 21114 | Tavern spell cast in the Recruit phase；卡面：Sell a friendly minion. Give its stats to a random friendly minion. |
 | `BG37_023` | Bloodfin Scholar | MINION | 5 | 是 | 20724 | recruit-only text；卡面：[x]At the end of your turn, cast a copy of the left-most Tavern spell in your hand (targets this if possible). |
 | `BG37_022` | Gorloc Gardener | MINION | 5 | 是 | 20570 | recruit-only text；卡面：[x]After you play 3 minions, get a random Tier 3 Tavern spell. (3 left!) |
@@ -840,11 +844,11 @@
 | `BG32_235` | Surfing Sylvar | MINION | 3 | 是 | 20291 | recruit-only text；卡面：[x]At the end of your turn, give adjacent minions +2 Attack. Repeat for each friendly Golden minion. |
 | `BG33_893` | Primitive Painter | MINION | 6 | 是 | 20042 | recruit-only text；卡面：After you play a card from Tier 3 or below, give your Murlocs +4/+4. |
 | `BG37_321` | Cunning Chameleon | MINION | 4 | 是 | 19681 | recruit-only text (Activate)；卡面：Activate (2): Discover a Deathrattle minion. Copy its Deathrattle until next turn. |
-| `BG37_033` | Freedom Fighter | MINION | 5 | 是 | 19304 | recruit-only text；卡面：[x]Whenever you buy a card that costs (2) or less, give   your Pirates +4/+4. |
+| `BG37_033` | Freedom Fighter | MINION | 5 | 是 | 19304 | recruit-only text；卡面：[x]Whenever you buy a card that costs (2) or less, give   your Pirates +5/+5. |
 | `BG37_327` | Great Direwolf | MINION | 4 | 是 | 19085 | recruit-only text；卡面：Rally: Get a Goldrinn's Blessing. |
-| `BG36_762` | Devilish Distractor | MINION | 5 | 是 | 18576 | recruit-only text；卡面：Whenever you cast a spell on this, give minions in the Tavern +1/+1 this game. |
+| `BG36_762` | Devilish Distractor | MINION | 5 | 是 | 18576 | recruit-only text；卡面：Whenever you cast a spell on this, give minions in the Tavern +1/+2 this game. |
 | `BG36_730` | Trapped Clapper | MINION | 3 | 是 | 18545 | recruit-only text；卡面：Deathrattle: Add a Fodder to your next 3 Refreshes. |
-| `BG37_328` | Elder Moonbeast | MINION | 6 | 是 | 18541 | recruit-only text；卡面：Whenever you cast a spell on this, give your Beasts +2/+2 this game (wherever they are). |
+| `BG37_328` | Elder Moonbeast | MINION | 6 | 是 | 18541 | recruit-only text；卡面：Whenever you cast a spell on this, give your Beasts +3/+3 this game (wherever they are). |
 | `BG36_352` | Unbound Tempest | MINION | 6 | 是 | 18530 | recruit-only text；卡面：[x]After you play 3 Elementals, gain the stats of the highest- Health minion in the Tavern. (3 left!) |
 | `BG28_601` | Cloning Conch | BATTLEGROUND_SPELL | 4 | 是 | 18143 | Tavern spell cast in the Recruit phase；卡面：Get a random Murloc and a copy of it. |
 | `BG37_180` | Bot Launcher | MINION | 3 | 是 | 18124 | recruit-only text；卡面：[x]Divine Shield. Mission: Once 5 friendly minions lose Divine Shield, get two random       Magnetic Mechs. (5 left!) |
@@ -855,46 +859,45 @@
 | `BG33_888` | Hog Watcher | MINION | 5 | 是 | 17435 | recruit-only text；卡面：[x]Battlecry: Get a Blood Gem that also gives a   Quilboar Divine Shield. |
 | `BG34_Treasure_953` | Timewarped Revelation | BATTLEGROUND_SPELL | 5 | 是 | 17407 | Tavern spell cast in the Recruit phase；卡面：[x]Discover a 1-Cost and 2-Cost minion from the Minor Timewarp. |
 | `BG37_Giant_895` | Timewarped Sr. Scout | MINION | 3 | 是 | 17208 | recruit-only text；卡面：[x]When you sell this, Discover a Tier 2 minion with a Dark Gift.    (Improves each turn!) |
-| `BG34_Treasure_933` | Timewarped Evolution | BATTLEGROUND_SPELL | 5 | 是 | 17125 | Tavern spell cast in the Recruit phase；卡面：[x]Choose a minion. Discover a Tier 6 minion to transform it into. Set its stats to 30/30. |
+| `BG34_Treasure_933` | Timewarped Evolution | BATTLEGROUND_SPELL | 5 | 是 | 17125 | Tavern spell cast in the Recruit phase；卡面：[x]Choose a minion. Discover a Tier 6 minion to transform it into. Set its stats to 40/40. |
 | `BG36_204` | Headhunter Gryphon | MINION | 4 | 是 | 16878 | recruit-only text；卡面：Rally: Get a random Beast. |
-| `BG37_178` | Light Generator | MINION | 6 | 是 | 16813 | recruit-only text；卡面：After a friendly minion loses Divine Shield, your Tavern spells give an extra +1 Attack this game. |
+| `BG37_178` | Light Generator | MINION | 6 | 是 | 16813 | recruit-only text；卡面：After a friendly minion loses Divine Shield, your Tavern spells give an extra +2 Attack this game. |
 | `BG28_707` | Living Azerite | MINION | 5 | 是 | 16536 | recruit-only text；卡面：Whenever you cast a Tavern spell, give Elementals in the Tavern +3/+3 this game. |
-| `BG37_883` | Wave Watcher | MINION | 5 | 是 | 16389 | recruit-only text；卡面：[x]At the end of your turn, give your Elementals +3/+3. Repeat for each different Bonus Keyword in your warband. |
-| `BG37_037` | Tenacious Thorn-witch | MINION | 3 | 是 | 16273 | recruit-only text；卡面：[x]Mission: Once 8 spells are cast on this, your Blood Gems give an extra +2/+3 this game. (8 left!) |
-| `BG37_173` | Surging Sanctifier | MINION | 6 | 是 | 15984 | recruit-only text；卡面：After you cast a spell on this, cast Sanctify. |
-| `BG37_035` | Dauntless Adventurer | MINION | 5 | 是 | 15959 | recruit-only text；卡面：[x]Battlecry: This plays 2 Blood Gems on a friendly Quilboar. (Improved by each different Bonus Keyword in your warband!) |
+| `BG37_883` | Wave Watcher | MINION | 5 | 是 | 16389 | recruit-only text；卡面：[x]At the end of your turn, give your Elementals +4/+3. Repeat for each different Bonus Keyword in your warband. |
+| `BG37_037` | Tenacious Thorn-witch | MINION | 3 | 是 | 16273 | recruit-only text；卡面：[x]Mission: Once 8 spells are cast on this, your Blood Gems give an extra +2/+2 this game. (8 left!) |
+| `BG37_173` | Surging Sanctifier | MINION | 6 | 是 | 15984 | recruit-only text；卡面：Divine Shield After you cast a spell on this, cast Sanctify. |
+| `BG37_035` | Dauntless Adventurer | MINION | 4 | 是 | 15959 | recruit-only text；卡面：[x]Activate (1): This plays 2 Blood Gems on another minion. (Improved by each different Bonus Keyword in your warband!) |
 | `BG37_110` | Ossifier | MINION | 4 | 是 | 15945 | recruit-only text；卡面：[x]Whenever you cast a spell on this, summon a 1/1 Skeleton. (3 times per turn.) |
 | `BG34_Treasure_937` | Timewarped Corpse | BATTLEGROUND_SPELL | 5 | 是 | 15943 | recruit-only text；卡面：Discover a Deathrattle minion from Tier 5 or higher. Give it Reborn. |
 | `BG36_106` | Cutthroat K'Thir | MINION | 4 | 是 | 15869 | recruit-only text；卡面：Whenever you discard a card, give this and your Deity +4/+4. |
 | `BG31_819` | Temperature Shift | BATTLEGROUND_SPELL | 4 | 是 | 15795 | Tavern spell cast in the Recruit phase；卡面：Get a Fire Baller and a Snow Baller. |
-| `BG34_444` | Easterly Winds | BATTLEGROUND_SPELL | 4 | 是 | 15434 | Tavern spell cast in the Recruit phase；卡面：[x]After the Tavern is Refreshed this game, give a random minion in it +9/+9. |
+| `BG34_444` | Easterly Winds | BATTLEGROUND_SPELL | 4 | 是 | 15434 | Tavern spell cast in the Recruit phase；卡面：[x]After the Tavern is Refreshed this game, give a random minion in it +10/+10. |
 | `BGFYM_005` | Harbinger Aph'lass | MINION | 5 | 是 | 15425 | recruit-only text；卡面：Whenever you discard a card, give your Deity +1/+1 and improve this. |
 | `BG34_Treasure_900` | Timewarped Evolving Tavern | BATTLEGROUND_SPELL | 3 | 是 | 15187 | Tavern spell cast in the Recruit phase；卡面：Get an Evolving Tavern. Repeat at the start of each turn. |
 | `BG34_Treasure_300` | Timewarped Investment | BATTLEGROUND_SPELL | 3 | 是 | 15009 | Tavern spell cast in the Recruit phase；卡面：Casts When Bought. Gain 1 extra Chronum at your next Timewarp. |
 | `BG36_704` | Shamanic Tidecaller | MINION | 5 | 是 | 14937 | recruit-only text；卡面：Whenever you cast a spell on a Murloc, give Murlocs in your hand and board +3/+4. |
 | `BG36_097` | Mindbender Ghur'sha | MINION | 5 | 是 | 14411 | recruit-only text；卡面：Whenever you discard a card, give your other minions +4/+4. |
-| `BG37_Giant_805` | Timewarped Mycologist | MINION | 3 | 是 | 14246 | recruit-only text (Activate)；卡面：[x]Activate (1): Discover a Tavern spell and get a 1/1 Murloc to teach that spell. |
-| `BG37_324` | Loti, Devilsaur Form | MINION | 5 | 是 | 14005 | recruit-only text；卡面：[x]Mission: Once this deals 60 damage, get a random   Tier 7 minion. (60 left!) |
+| `BG37_Giant_805` | Timewarped Mycologist | MINION | 3 | 是 | 14246 | recruit-only text (Activate)；卡面：[x]Activate (2): Discover a Tavern spell and get a 1/1 Murloc to teach that spell. |
 | `BG34_858` | Air Revenant | MINION | 5 | 是 | 13757 | recruit-only text；卡面：After you spend 7 Gold, cast Easterly Winds. (7 left!) |
 | `BG28_169` | Azerite Empowerment | BATTLEGROUND_SPELL | 6 | 是 | 13083 | Tavern spell cast in the Recruit phase；卡面：Give your minions +2/+2 twice. |
 | `BG37_Giant_892` | Timewarped Wallow | MINION | 5 | 是 | 13052 | recruit-only text (Activate)；卡面：[x]Activate (3): Discover a minion of your most common type from Tier 4 or    above with a Dark Gift. |
 | `BG26_148` | Scrap Scraper | MINION | 5 | 是 | 12661 | recruit-only text；卡面：Deathrattle: Get a random Magnetic Mech. |
 | `BG34_990` | Wave of Gold | BATTLEGROUND_SPELL | 5 | 是 | 12132 | Tavern spell cast in the Recruit phase；卡面：Give your minions +3/+3. Give Golden ones another +3/+3. |
-| `BG37_323` | Ribbiting Magician | MINION | 5 | 是 | 11994 | recruit-only text；卡面：Avenge (4): Your Tavern spells give an extra +1/+2 this game. |
-| `BG37_Giant_891` | Timewarped Clan Trainer | MINION | 3 | 是 | 11945 | recruit-only text (Activate)；卡面：Activate (2): Double the stats of your two lowest-Attack minions. |
-| `BG37_318` | Eclectic Musician | MINION | 5 | 是 | 11740 | recruit-only text；卡面：At the end of your turn, give a friendly minion of each type +3/+3 and improve this. |
+| `BG37_323` | Ribbiting Magician | MINION | 5 | 是 | 11994 | recruit-only text；卡面：Avenge (3): Your Tavern spells give an extra +2/+1 this game. |
+| `BG37_Giant_891` | Timewarped Clan Trainer | MINION | 3 | 是 | 11945 | recruit-only text (Activate)；卡面：Activate (3): Double the stats of your two lowest-Attack minions. |
+| `BG37_318` | Eclectic Musician | MINION | 5 | 是 | 11740 | recruit-only text；卡面：At the end of your turn, give a friendly minion of each type +4/+3 and improve this. |
 | `BG37_Giant_880` | Timewarped Piggy Bank | BATTLEGROUND_SPELL | 3 | 是 | 11295 | Tavern spell cast in the Recruit phase；卡面：Gain 2 Gold. (Improves each turn!) |
 | `BG28_838` | Perfect Vision | BATTLEGROUND_SPELL | 6 | 是 | 11049 | Tavern spell cast in the Recruit phase；卡面：Set a minion's stats to 20/20. |
 | `BG37_Giant_307` | Timewarped Traverser | MINION | 3 | 是 | 10929 | recruit-only text；卡面：At the end of your turn, get a random Chromadrake and trigger its Battlecry. |
 | `BG37_Giant_306` | Timewarped Reverber Drake | MINION | 3 | 是 | 10629 | recruit-only text (Activate)；卡面：Activate (0): Cast Echoing Roar on this and another friendly minion. |
 | `BG26_137` | Bream Counter | MINION | 4 | 是 | 10496 | recruit-only text；卡面：While this is in your hand, after you play a Murloc, gain +6/+6. |
 | `BG34_Treasure_609` | Timewarped Lasso | BATTLEGROUND_SPELL | 3 | 是 | 10200 | Tavern spell cast in the Recruit phase；卡面：Get an Enchanted Lasso. Repeat at the start of each turn. |
-| `BG37_Giant_899` | Timewarped Morchie | MINION | 3 | 是 | 10046 | recruit-only text (Activate)；卡面：[x]Activate (4): Discover a 2-Cost minion from the Minor Timewarp. |
+| `BG37_Giant_899` | Timewarped Morchie | MINION | 3 | 是 | 10046 | recruit-only text (Activate)；卡面：[x]Activate (2): Discover a 2-Cost minion from the Minor Timewarp. |
 | `BG34_Treasure_917` | Timewarped New Recruit | BATTLEGROUND_SPELL | 3 | 是 | 9410 | Tavern spell cast in the Recruit phase；卡面：Give minions in the Tavern +2/+2 this game. The Tavern always has 7 cards this game. |
 | `BG34_Treasure_905` | Timewarped Rat in a Cage | BATTLEGROUND_SPELL | 5 | 是 | 9387 | Tavern spell cast in the Recruit phase；卡面：[x]Give a minion +2/+2, then double its stats. |
 | `BG37_HeroPowerSpell_004` | Power of Murozond | BATTLEGROUND_SPELL | 3 | 是 | 9115 | Tavern spell cast in the Recruit phase；卡面：[x]Casts When Bought Make 'Alternate Timeline' your second Hero Power. |
 | `BG37_Giant_400` | Timewarped Mount | MINION | 5 | 是 | 8961 | recruit-only text；卡面：Battlecry, Deathrattle, and Rally: Get a Dragonstorm. |
-| `BG37_Giant_401` | Timewarped Engineer | MINION | 5 | 是 | 8698 | recruit-only text (Activate)；卡面：Activate (3): Trigger all friendly end of turn effects. |
+| `BG37_Giant_401` | Timewarped Engineer | MINION | 5 | 是 | 8698 | recruit-only text (Activate)；卡面：Activate (3): Trigger all your minions' end of turn effects. |
 | `BG37_HeroPowerSpell_000` | Power of Snake Eyes | BATTLEGROUND_SPELL | 3 | 是 | 8677 | Tavern spell cast in the Recruit phase；卡面：[x]Casts When Bought Make 'Lucky Roll' your second Hero Power. |
 | `BG37_HeroPowerSpell_003` | Power of Buttons | BATTLEGROUND_SPELL | 3 | 是 | 8606 | Tavern spell cast in the Recruit phase；卡面：[x]Casts When Bought Make 'Growing Collection' your second Hero Power. |
 | `BG34_Treasure_607` | Timewarped Trainee | BATTLEGROUND_SPELL | 3 | 是 | 8364 | Tavern spell cast in the Recruit phase；卡面：[x]Get a random minion each from Tiers 1, 2, and 3. |
@@ -925,7 +928,7 @@
 | `BG34_Treasure_903` | Timewarped On the House | BATTLEGROUND_SPELL | 5 | 是 | 5635 | Tavern spell cast in the Recruit phase；卡面：Discover 3 minions from your Tier. |
 | `BG37_Giant_302` | Timewarped Cub | MINION | 3 | 是 | 5626 | recruit-only text；卡面：Deathrattle: Get a Goldrinn's Blessing. |
 | `BG25_034` | Captain Sanders | MINION | 7 | 是 | 5606 | recruit-only text；卡面：Battlecry: Make a friendly minion from Tier 6 or below Golden. |
-| `BG37_Giant_526` | Timewarped K'Thir | MINION | 5 | 是 | 5568 | recruit-only text (Activate)；卡面：[x]Activate (0): Discard all cards in your hand. Give your minions +5/+5 for each discarded. |
+| `BG37_Giant_526` | Timewarped K'Thir | MINION | 5 | 是 | 5568 | recruit-only text (Activate)；卡面：[x]Activate (0): Discard all cards in your hand. Give your minions +3/+3 for each discarded. |
 | `BG34_Giant_604` | Timewarped Tipper | MINION | 3 | 是 | 5559 | recruit-only text (Activate)；卡面：Activate (1): Increase your maximum Gold by 1. |
 | `BG34_Giant_082` | Timewarped Recycler | MINION | 3 | 是 | 5522 | recruit-only text；卡面：Avenge (4): Increase your maximum Gold by 1. |
 | `BG37_Giant_830` | Timewarped Thunder Knight | MINION | 5 | 是 | 5195 | recruit-only text；卡面：Battlecry and Deathrattle: Get a Command the Elements. |
@@ -952,7 +955,7 @@
 | `BG27_016` | Champion of Sargeras | MINION | 7 | 是 | 3229 | recruit-only text；卡面：[x]Battlecry and Deathrattle: Give minions in the Tavern +12/+12 this game. |
 | `BG37_Giant_836` | Timewarped Avalanche Caller | MINION | 3 | 是 | 3155 | recruit-only text；卡面：[x]Activate (0): Sell a friendly minion to gain its Bonus Keywords and stats. |
 | `BG37_Giant_902` | Timewarped Tour Group | MINION | 5 | 是 | 3128 | recruit-only text；卡面：[x]Whenever you play a card, give friendly minions of its   Tier or higher +2/+2. |
-| `BG37_Giant_502` | Timewarped Mosher | MINION | 5 | 是 | 3092 | recruit-only text；卡面：Resilient Activate (1): Give another Demon +15 Health and Resilient. |
+| `BG37_Giant_502` | Timewarped Mosher | MINION | 5 | 是 | 3092 | recruit-only text；卡面：Resilient Activate (1): Give another Demon +30 Health and Resilient. |
 | `BG34_Giant_360` | Timewarped Shadowdancer | MINION | 3 | 是 | 3031 | recruit-only text；卡面：[x]Taunt At the end of your turn, cast Staff of Enrichment. |
 | `BG34_PreMadeChamp_067` | Timewarped Plunderer | MINION | 5 | 是 | 2980 | recruit-only text；卡面：Deathrattle: Increase your maximum Gold by 2. |
 | `BG34_Giant_302` | Timewarped Copter | MINION | 3 | 是 | 2968 | recruit-only text；卡面：Divine Shield Avenge (3): Get a random Mech. |
@@ -963,7 +966,7 @@
 | `BG37_Giant_896` | Timewarped Reflector | MINION | 3 | 是 | 2706 | recruit-only text；卡面：[x]After you cast a Tavern spell on a friendly minion, this casts it on the minion to the left of it. |
 | `BG37_Giant_231` | Timewarped Concierge | MINION | 5 | 是 | 2657 | recruit-only text；卡面：Tavern spells that give stats cost (1) less. |
 | `BG37_Giant_533` | Timewarped Clunker | MINION | 5 | 是 | 2564 | recruit-only text (Activate)；卡面：Activate (2): Discover 3 Magnetic Mechs. |
-| `BG37_Giant_823` | Timewarped Sabercat | MINION | 5 | 是 | 2539 | recruit-only text；卡面：[x]Whenever a friendly Deathrattle minion dies, your Tavern spells give an extra +1 Attack this game. |
+| `BG37_Giant_823` | Timewarped Sabercat | MINION | 5 | 是 | 2539 | recruit-only text；卡面：[x]Whenever a friendly Deathrattle minion dies, your Tavern spells give an extra +2 Attack this game. |
 | `BG26_LOOT_534` | Gilded Gargoyle | MINION | 3 | 是 | 2516 | recruit-only text；卡面：Deathrattle: Add a Coin to your hand. |
 | `BG34_145` | Futurefin | MINION | 7 | 是 | 2405 | recruit-only text；卡面：[x]At the end of your turn, give this minion's stats to the left-most minion in your hand. |
 | `BG34_697` | Ghostly Ymirjar | MINION | 2 | 是 | 2384 | recruit-only text；卡面：Avenge (4): Gain a free Refresh. |
@@ -971,8 +974,8 @@
 | `BG_LOE_012` | Tomb Pillager | MINION | 4 | 是 | 2296 | recruit-only text；卡面：Deathrattle: Add a Coin to your hand. |
 | `BG34_Giant_593` | Timewarped Henchman | MINION | 3 | 是 | 2241 | recruit-only text；卡面：[x]After you kill a second minion each combat, get a plain copy of it. |
 | `BG34_Giant_589` | Timewarped Sailor | MINION | 3 | 是 | 2223 | recruit-only text；卡面：Divine Shield The Tavern offers an extra Pirate whenever it is Refreshed. |
-| `BG34_Giant_605` | Timewarped Traveler | MINION | 3 | 是 | 2185 | recruit-only text；卡面：Avenge (4): Get a random 1-Cost card from the Minor Timewarp. |
-| `BG34_Giant_313` | Timewarped Kil'jaeden | MINION | 5 | 是 | 2155 | recruit-only text；卡面：[x]The Tavern offers two extra Demons with +7/+7 whenever it is Refreshed.   (Upgrades each turn!) |
+| `BG34_Giant_605` | Timewarped Traveler | MINION | 3 | 是 | 2185 | recruit-only text；卡面：Avenge (3): Get a random 1-Cost card from the Minor Timewarp. |
+| `BG34_Giant_313` | Timewarped Kil'jaeden | MINION | 5 | 是 | 2155 | recruit-only text；卡面：[x]The Tavern offers two extra Demons with +11/+11 whenever it is Refreshed.   (Upgrades each turn!) |
 | `BG34_Giant_311` | Timewarped Shivarra | MINION | 5 | 是 | 2152 | bgsim: minions are consumed only in the Tavern (no combat effect consumes)；卡面：[x]Whenever a minion is consumed, this gains its stats. |
 | `BG37_Giant_525` | Timewarped Tumor | MINION | 3 | 是 | 2138 | recruit-only text；卡面：Whenever you discard a minion, gain its Bonus Keywords and stats. |
 | `BG37_Giant_815` | Timewarped Prophet of the Boar | MINION | 3 | 是 | 2135 | recruit-only text；卡面：[x]Taunt After you play a Quilboar, get a Blood Gem and play another on this. |
@@ -981,15 +984,15 @@
 | `BG37_Giant_886` | Timewarped Rite of Atrocity | BATTLEGROUND_SPELL | 5 | 是 | 2011 | Tavern spell cast in the Recruit phase；卡面：[x]Choose a minion to get a plain copy of. Then choose a Dark Gift to give it. |
 | `BG34_Giant_319` | Timewarped Painter | MINION | 5 | 是 | 2009 | recruit-only text；卡面：[x]At the end of your turn, give your minions +1/+1. After you play a card from Tier 3 or below, improve this. |
 | `BG34_Giant_205` | Timewarped Nalaa | MINION | 5 | 是 | 1989 | recruit-only text；卡面：[x]At end of turn, give a friendly minion of each type +3/+3. (Improved by each Tavern spell you've cast this turn!) |
-| `BG34_950` | Stone Age Slab | MINION | 7 | 是 | 1948 | recruit-only text (Activate)；卡面：[x]Activate (0): Give the next minion you buy this turn +20/+20 and double its stats. |
+| `BG34_950` | Stone Age Slab | MINION | 7 | 是 | 1948 | recruit-only text (Activate)；卡面：[x]Activate (0): Give the next minion you buy this turn +30/+30 and double its stats. |
 | `BG34_Giant_066` | Timewarped Lubber | MINION | 3 | 是 | 1892 | recruit-only text；卡面：[x]The Tavern always offers 1 extra Tavern spell. Your Tavern spells give an extra +2/+2. |
-| `BG37_Giant_170` | Timewarped Recyclebot | MINION | 3 | 是 | 1807 | recruit-only text；卡面：[x]When you sell this, get a Magnetic Satellite with this minion's Bonus Keywords and stats. |
-| `BG34_PreMadeChamp_078` | Timewarped Bandit | MINION | 5 | 是 | 1695 | recruit-only text；卡面：Activate (0): Discard a card for this to play 4 Blood Gems on all your minions. |
+| `BG37_Giant_170` | Timewarped Recyclebot | MINION | 3 | 是 | 1807 | recruit-only text；卡面：[x]When you sell this, get 2 Magnetic Satellites with this minion's Bonus Keywords and stats. |
+| `BG34_PreMadeChamp_078` | Timewarped Bandit | MINION | 5 | 是 | 1695 | recruit-only text；卡面：Activate (0): Discard a card for this to play 3 Blood Gems on all your minions. |
 | `BG34_Giant_586` | Timewarped Snow Elemental | MINION | 3 | 是 | 1670 | recruit-only text；卡面：[x]The Tavern offers an extra Frozen Elemental  whenever it is Refreshed. |
 | `BG37_Giant_402` | Timewarped Future Fighter | MINION | 5 | 是 | 1657 | recruit-only text；卡面：Battlecry minions in the Tavern cost (1) less. |
-| `BG34_PreMadeChamp_065` | Timewarped Raider | MINION | 5 | 是 | 1646 | recruit-only text；卡面：After you play a card from Tier 4 or above, give your Pirates +3/+2. |
+| `BG34_PreMadeChamp_065` | Timewarped Raider | MINION | 5 | 是 | 1646 | recruit-only text；卡面：After you play a card from Tier 4 or above, give your Pirates +5/+4. |
 | `BG37_Giant_532` | Timewarped Bronze Gatekeeper | MINION | 5 | 是 | 1535 | recruit-only text；卡面：Magnetic Resilient |
-| `BG34_Giant_300` | Timewarped Rewinder | MINION | 3 | 是 | 1510 | recruit-only text；卡面：[x]After your hero takes damage, rewind it and give your Demons +2 Health. |
+| `BG34_Giant_300` | Timewarped Rewinder | MINION | 3 | 是 | 1510 | recruit-only text；卡面：[x]After your hero takes damage, rewind it and give your Demons +1 Health. |
 | `BG34_Giant_318` | Timewarped Murk-Eye | MINION | 5 | 是 | 1500 | recruit-only text；卡面：At the end of your turn, trigger all friendly Battlecries. |
 | `BG26_175` | Elemental of Surprise | MINION | 6 | 是 | 1497 | recruit-only text；卡面：Divine Shield This minion can triple with any Elemental. |
 | `BG34_Giant_009` | Timewarped Alleycat | MINION | 3 | 是 | 1333 | recruit-only text；卡面：At the end of your turn, summon a Tabbycat with this minion's stats. |
@@ -1003,7 +1006,7 @@
 | `TB_BaconShop_HERO_57_Buddy` | Chromie | MINION | 4 | 是 | 1056 | recruit-only text；卡面：One Refresh each turn is helpful! (1 left!) |
 | `BG25_HERO_105_Buddy` | Talent Scout | MINION | 5 | 是 | 1043 | recruit-only text；卡面：[x]Battlecry: Make a Buddy Golden. |
 | `BG34_Giant_320` | Timewarped Mystic | MINION | 5 | 是 | 1002 | recruit-only text；卡面：[x]After you sell 3 Murlocs, your Tavern spells give an extra +2/+1 this game. (3 left!) |
-| `BG37_Giant_523` | Timewarped Duke | MINION | 3 | 是 | 965 | recruit-only text；卡面：Has +4/+4 for each card you've discarded this game (wherever this is). |
+| `BG37_Giant_523` | Timewarped Duke | MINION | 3 | 是 | 965 | recruit-only text；卡面：Has +3/+3 for each card you've discarded this game (wherever this is). |
 | `BG34_Giant_598` | Timewarped Mothership | MINION | 3 | 是 | 919 | recruit-only text；卡面：Avenge (4): Get a random Protoss minion. |
 | `BG31_HERO_003_Buddy` | Outland Sunbeam | MINION | 4 | 是 | 899 | recruit-only text；卡面：[x]Battlecry: Discover a Tavern spell that costs (3) or more from any Tier. |
 | `BG20_HERO_242_Buddy` | Baby Kodo | MINION | 4 | 是 | 871 | recruit-only text；卡面：Battlecry: Refresh the Tavern with a minion of each Tier. |
@@ -1013,7 +1016,7 @@
 | `BG34_Giant_206` | Timewarped Murky | MINION | 5 | 是 | 626 | recruit-only text；卡面：[x]At the end of your turn, gain +2/+2. (Improved by each Battlecry you've triggered this game!) |
 | `BG33_HERO_000_Buddy` | Stoneshell Guardian | MINION | 5 | 是 | 610 | recruit-only text；卡面：[x]The first Triple Reward you play each turn Discovers from Golden minions. (1 left!) |
 | `TB_BaconShop_HERO_70_Buddy` | Lil' K.T. | MINION | 3 | 是 | 530 | recruit-only text；卡面：[x]At the start of your turn, get a plain minion from your lowest-Health opponent's warband. |
-| `BG34_Giant_207` | Timewarped Murcules | MINION | 3 | 是 | 503 | recruit-only text；卡面：[x]Divine Shield Whenever this kills a minion, give the left-most minion in your hand +4/+4. |
+| `BG34_Giant_207` | Timewarped Murcules | MINION | 3 | 是 | 503 | recruit-only text；卡面：[x]Divine Shield Whenever this kills a minion, give the left-most minion in your hand +6/+6. |
 | `TB_BaconShop_HERO_10_Buddy` | Bilgewater Mogul | MINION | 4 | 是 | 499 | recruit-only text；卡面：At the end of your turn, increase your maximum Gold by 1. |
 | `BG34_Giant_801` | Timewarped Astrogill | MINION | 5 | 是 | 484 | recruit-only text；卡面：While this is in your hand, after a different friendly Murloc gains stats, gain +3/+2. |
 | `TB_BaconShop_HERO_74_Buddy` | Evergreen Botani | MINION | 4 | 是 | 430 | recruit-only text；卡面：At the end of your turn, get a random minion of your Tier. |
@@ -1033,7 +1036,7 @@
 | `BG20_HERO_101_Buddy` | Baby Elekk | MINION | 3 | 是 | 207 | recruit-only text；卡面：Whenever you play a minion with less Attack than this, give it +1/+1 and improve this. |
 | `TB_BaconShop_HERO_53_Buddy` | Valithria Dreamwalker | MINION | 1 | 是 | 203 | recruit-only text；卡面：Whenever a Dragon enters your warband or the Tavern, gain +1/+1. |
 | `BG26_HERO_101_Buddy` | Shining Sailor | MINION | 3 | 是 | 190 | recruit-only text；卡面：Divine Shield The Tavern offers an extra Pirate whenever it is Refreshed. |
-| `BG35_150t` | Demon Fodder | MINION | 1 | 是 | 178 | recruit-only text；卡面：While this is in the Tavern, it feeds itself to a random friendly demon and refills the slot. |
+| `BG35_150t` | Demon Fodder | MINION | 1 | 是 | 178 | recruit-only text；卡面：While this is in the Tavern, it feeds itself to a random friendly Demon and refills the slot. |
 | `TB_BaconShop_HERO_90_Buddy` | Burth | MINION | 4 | 是 | 168 | recruit-only text；卡面：After you Discover a minion, give it +2/+2 and improve this. |
 | `BG20_HERO_102_Buddy` | Dranosh Saurfang | MINION | 4 | 是 | 142 | recruit-only text；卡面：After you buy a minion, gain half its stats. |
 | `TB_BaconShop_HERO_38_Buddy` | Crazy Monkey | MINION | 1 | 是 | 140 | recruit-only text；卡面：[x]When you sell this, feed 1 Banana to your minions.   After you cast 2 spells,   improve this. (2 left!) |
@@ -1098,7 +1101,7 @@
 | `BG23_HERO_303p2` | Detective for Hire | HERO_POWER | - | 是 | 0 | recruit-only text；卡面：[x]Look at 2 minions. Guess which one your next opponent had last combat for a Tavern Coin. |
 | `BG23_HERO_306p` | Reclaimed Souls | HERO_POWER | - | 是 | 0 | Discover after combat (Recruit phase)；卡面：[x]Discover a plain copy of a minion that died last combat. (Unlocks on Turn 3.) |
 | `BG23_Spellcraft_e` | Spellcraft In-Hand Ench [DNT] | ENCHANTMENT | - | 是 | 0 | recruit-only text；卡面：Attachment is discarded at end of turn. [DNT] |
-| `BG24_003_G` | Nether Drake | MINION | 5 | 是 | 0 | recruit-only text；卡面：[x]At the end of your turn, give your Dragons +4/+4 and improve this. |
+| `BG24_003_G` | Nether Drake | MINION | 5 | 是 | 0 | recruit-only text；卡面：[x]At the end of your turn, give your Dragons +4/+2 and improve this. |
 | `BG24_003e` | Nether Again | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
 | `BG24_012e` | Bubbled Up | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
 | `BG24_017e` | Balled Up Minions | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
@@ -1210,10 +1213,10 @@
 | `BG32_330_Ge` | Flighty | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
 | `BG32_332_G` | Apprentice of Sefin | MINION | 4 | 是 | 0 | recruit-only text；卡面：At the end of your turn, gain +4/+4 and two random Bonus Keywords. |
 | `BG32_332e7` | SI Training | ENCHANTMENT | - | 是 | 0 | recruit-only text；卡面：+0/+0 and a Bonus Keyword. |
-| `BG32_336_G` | Gormling Gourmet | MINION | 4 | 是 | 0 | recruit-only text；卡面：[x]Taunt Battlecry and Deathrattle:   Get 2 Seafood Stews. |
+| `BG32_336_G` | Gormling Gourmet | MINION | 3 | 是 | 0 | recruit-only text；卡面：[x]Taunt Battlecry and Deathrattle:   Get 2 Seafood Stews. |
 | `BG32_337e` | Stewed | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
 | `BG32_822e` | Fire-forged | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
-| `BG32_873_G` | Ashen Corruptor | MINION | 4 | 是 | 0 | recruit-only text；卡面：[x]After your hero takes damage, rewind it and give minions in the Tavern +2/+4 this turn. |
+| `BG32_873_G` | Ashen Corruptor | MINION | 4 | 是 | 0 | recruit-only text；卡面：[x]After your hero takes damage, rewind it and give minions in the Tavern +2/+2 this turn. |
 | `BG32_873e` | Ashen | ENCHANTMENT | - | 是 | 0 | recruit-only text；卡面：Stats increased by Ashen Corruptor. |
 | `BG32_892_G` | Dream Inquisitor | MINION | 5 | 是 | 0 | recruit-only text；卡面：[x]Whenever you cast a Tavern spell, deal 1 damage to your hero and give your   Demons +1/+1, twice. |
 | `BG32_892e` | Inquisited | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
@@ -1225,7 +1228,7 @@
 | `BG33_812e` | Hostile | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
 | `BG33_813e` | Selfish | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
 | `BG33_817e` | Sanctified | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
-| `BG33_823_G` | Sky Admiral Rogers | MINION | 6 | 是 | 0 | recruit-only text；卡面：[x]After you spend 9 Gold, get two random Bounties. (9 Gold left!) |
+| `BG33_823_G` | Sky Admiral Rogers | MINION | 6 | 是 | 0 | recruit-only text；卡面：[x]After you spend 10 Gold, get two random Bounties. (10 Gold left!) |
 | `BG33_826e` | Wiz-dom | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
 | `BG33_893_G` | Primitive Painter | MINION | 6 | 是 | 0 | recruit-only text；卡面：After you play a card from Tier 3 or below, give your Murlocs +8/+8. |
 | `BG33_893e` | Primitive | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
@@ -1240,7 +1243,7 @@
 | `BG34_637e` | Chromatic | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
 | `BG34_854e` | Eastern Winds | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
 | `BG34_854pe` | Random minion Tavern Minion Buff Player Ench [DNT] | ENCHANTMENT | - | 是 | 0 | recruit-only text；卡面：A random minion in the Tavern gains stats. |
-| `BG34_856_G` | Waveling | MINION | 3 | 是 | 0 | recruit-only text；卡面：[x]Deathrattle: After the Tavern is Refreshed this game, give a random minion in it +4/+4 twice. |
+| `BG34_856_G` | Waveling | MINION | 3 | 是 | 0 | recruit-only text；卡面：[x]Deathrattle: After the Tavern is Refreshed this game, give a random minion in it +6/+6 twice. |
 | `BG34_888e` | Tomb Turned | ENCHANTMENT | - | 是 | 0 | recruit-only text；卡面：Will die if played this turn. |
 | `BG34_889e` | Bronze Flight | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0 Attack. |
 | `BG34_950e` | Slab-grown | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：Stats set to 0/0. |
@@ -1268,11 +1271,11 @@
 | `BG35_143_G` | Deepwater Chieftain | MINION | 4 | 是 | 0 | recruit-only text；卡面：Battlecry and Deathrattle: Get 2 Deepwater Clans. |
 | `BG35_149e` | In Deep Water | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
 | `BG35_150pe` | Fodder Player Enchant [DNT] | ENCHANTMENT | - | 是 | 0 | recruit-only text；卡面：Tracks Fodders in your next 3 Refreshes. |
-| `BG35_152_G` | Void Pup Trainer | MINION | 5 | 是 | 0 | recruit-only text；卡面：[x]Battlecry: Give minions in the Tavern from Tier 3 and below +6/+6 this game. |
+| `BG35_152_G` | Void Pup Trainer | MINION | 5 | 是 | 0 | recruit-only text；卡面：[x]Battlecry: Give minions in the Tavern from Tier 3 and below +10/+10 this game. |
 | `BG35_152e` | Tier 3 and Below Buffed | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：Increased stats. |
 | `BG35_152pe` | Tier 3 and Below Shop Buff Player Enchant (DNT) | ENCHANTMENT | - | 是 | 0 | recruit-only text；卡面：Minions in the Tavern from Tier 3 and below have increased stats. (DNT) |
 | `BG35_155_G` | Twisted Wrathguard | MINION | 6 | 是 | 0 | recruit-only text；卡面：After you sell a minion, add two Fodders to your next Refresh. |
-| `BG35_431_G` | Earthsong Shaman | MINION | 6 | 是 | 0 | recruit-only text；卡面：[x]Windfury. At the end of your turn, this plays 2 Blood Gems on your minions. Repeat for each     Bonus Keyword this has. |
+| `BG35_431_G` | Earthsong Shaman | MINION | 6 | 是 | 0 | recruit-only text；卡面：[x]Windfury. At the end of your turn, this plays 2 Blood Gems on your  other minions. Repeat for each     Bonus Keyword this has. |
 | `BG35_432_G` | Bristleback Bully | MINION | 2 | 是 | 0 | recruit-only text；卡面：[x]Taunt Deathrattle: Get 2 Blood Gems that also give a Quilboar Taunt. |
 | `BG35_433_G` | Redtusk Thornraiser | MINION | 4 | 是 | 0 | recruit-only text；卡面：At the end of your turn, get 2 Blood Gems that also give a Quilboar Reborn. |
 | `BG35_814e` | Survived | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：Divine Shield |
@@ -1342,7 +1345,7 @@
 | `BG37_022_G` | Gorloc Gardener | MINION | 5 | 是 | 0 | recruit-only text；卡面：[x]After you play 3 minions, get two random Tier 3 Tavern spells. (3 left!) |
 | `BG37_031_G` | Hostile Haggler | MINION | 2 | 是 | 0 | recruit-only text；卡面：At the start of your turn, reduce the cost of two random cards in the Tavern by (2). |
 | `BG37_031e` | Hostile Haggler enchant | ENCHANTMENT | - | 是 | 0 | recruit-only text；卡面：At the start of your turn, reduce the cost of two random cards in the Tavern by (0). |
-| `BG37_033_G` | Freedom Fighter | MINION | 5 | 是 | 0 | recruit-only text；卡面：[x]Whenever you buy a card that costs (2) or less, give your Pirates +4/+4 twice. |
+| `BG37_033_G` | Freedom Fighter | MINION | 5 | 是 | 0 | recruit-only text；卡面：[x]Whenever you buy a card that costs (2) or less, give your Pirates +5/+5 twice. |
 | `BG37_033e` | Born to be Free | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
 | `BG37_039e` | Saronite Power | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
 | `BG37_041_G` | Patrolling Gargoyle | MINION | 2 | 是 | 0 | recruit-only text；卡面：Battlecry: Get 2 Unholy Rituals. |
@@ -1351,28 +1354,28 @@
 | `BG37_051e` | Underrot Infestation | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
 | `BG37_052_G` | Shambling Shadowfiend | MINION | 5 | 是 | 0 | recruit-only text (Activate)；卡面：[x]Activate (0): Discard a card and its neighbors. Gain 2 Gold for each discarded. |
 | `BG37_176e` | Hardlight | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
-| `BG37_178_G` | Light Generator | MINION | 6 | 是 | 0 | recruit-only text；卡面：After a friendly minion loses Divine Shield, your Tavern spells give an extra +2 Attack this game. |
+| `BG37_178_G` | Light Generator | MINION | 6 | 是 | 0 | recruit-only text；卡面：After a friendly minion loses Divine Shield, your Tavern spells give an extra +4 Attack this game. |
 | `BG37_231e` | Crooked Banker ench | ENCHANTMENT | - | 是 | 0 | recruit-only text；卡面：reduced cost |
 | `BG37_238_G` | Cut-rate Crewman | MINION | 1 | 是 | 0 | recruit-only text；卡面：Taunt This costs (2). |
 | `BG37_304_G` | Timeless Mount | MINION | 4 | 是 | 0 | recruit-only text；卡面：Deathrattle and Rally: Get 2 Echoing Roars. |
 | `BG37_311e` | Dragonstorm | ENCHANTMENT | - | 是 | 0 | recruit-only text；卡面：At the end of your turn, gain +0/+0. |
 | `BG37_311e2` | Dragonstormed | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
-| `BG37_312_G` | Temple Keeper | MINION | 4 | 是 | 0 | recruit-only text (Activate)；卡面：[x]Activate (0): Give another minion 4 random Bonus Keywords until next turn. |
+| `BG37_312_G` | Temple Keeper | MINION | 5 | 是 | 0 | recruit-only text (Activate)；卡面：[x]Activate (0): Give another minion 4 random Bonus Keywords until next turn. |
 | `BG37_312e` | Windfury Until Next Turn | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：Windfury until next turn. |
 | `BG37_312e2` | Reborn Until Next Turn | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：Reborn until next turn. |
 | `BG37_312e3` | Taunt Until Next Turn | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：Taunt until next turn. |
 | `BG37_312e4` | Resilient Until Next Turn | ENCHANTMENT | - | 是 | 0 | recruit-only text；卡面：Resilient until next turn. |
 | `BG37_312e5` | Venomous Until Next Turn | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：Venomous until next turn. |
 | `BG37_312e6` | Divine Shield Until Next Turn | ENCHANTMENT | - | 是 | 0 | recruit-only text；卡面：Divine Shiield until next turn. |
-| `BG37_314_G` | Ambitious Cannoneer | MINION | 2 | 是 | 0 | recruit-only text；卡面：[x]Mission: End your turn with this at 7 Attack or higher to increase your maximum Gold by 2. |
+| `BG37_314_G` | Ambitious Cannoneer | MINION | 2 | 是 | 0 | recruit-only text；卡面：[x]Mission: End your turn with this at 6 Attack or higher to increase your maximum Gold by 2. |
 | `BG37_318e` | Wide Variety | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
 | `BG37_325_G` | Young Mukla | MINION | 2 | 是 | 0 | recruit-only text；卡面：Battlecry: Get 4 Tavern Dish Bananas. |
-| `BG37_328_G` | Elder Moonbeast | MINION | 6 | 是 | 0 | recruit-only text；卡面：Whenever you cast a spell on this, give your Beasts +4/+4 this game (wherever they are). |
+| `BG37_328_G` | Elder Moonbeast | MINION | 6 | 是 | 0 | recruit-only text；卡面：Whenever you cast a spell on this, give your Beasts +6/+6 this game (wherever they are). |
 | `BG37_330_Gt` | Monkey | MINION | 1 | 是 | 0 | no rules text |
 | `BG37_400_G` | Patron Gatherer | MINION | 1 | 是 | 0 | recruit-only text；卡面：[x]Mission: Fill your warband to give your minions +4/+2 permanently. |
 | `BG37_400e` | Got In Here | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
 | `BG37_512e2` | N'raqi Ritual | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：Reborn until next turn. |
-| `BG37_521_G` | Sickly Ooze | MINION | 3 | 是 | 0 | recruit-only text；卡面：Rally: Get 2 Growing Oozes. |
+| `BG37_521_G` | Sickly Ooze | MINION | 4 | 是 | 0 | recruit-only text；卡面：Rally: Get 2 Growing Oozes. |
 | `BG37_862_G` | Squirky | MINION | 3 | 是 | 0 | recruit-only text (Activate)；卡面：Activate (0): Choose a Tavern spell in your hand that gives stats. It gives an extra +6/+6. |
 | `BG37_864e` | Ambitious | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
 | `BG37_870_G` | Graveyard Skulker | MINION | 3 | 是 | 0 | recruit-only text (Activate)；卡面：Activate (0): Destroy another friendly Undead to gain 4 Gold. |
@@ -1387,14 +1390,14 @@
 | `BG37_893e` | Invoked Air | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：Windfury until next turn. |
 | `BG37_Giant_302_G` | Timewarped Cub | MINION | 3 | 是 | 0 | recruit-only text；卡面：Deathrattle: Get 2 Goldrinn's Blessings. |
 | `BG37_Giant_307_G` | Timewarped Traverser | MINION | 3 | 是 | 0 | recruit-only text；卡面：[x]At the end of your turn, get 2 random Chromadrakes and trigger their Battlecries. |
-| `BG37_Giant_523_G` | Timewarped Duke | MINION | 3 | 是 | 0 | recruit-only text；卡面：Has +8/+8 for each card you've discarded this game (wherever this is). |
+| `BG37_Giant_523_G` | Timewarped Duke | MINION | 3 | 是 | 0 | recruit-only text；卡面：Has +6/+6 for each card you've discarded this game (wherever this is). |
 | `BG37_Giant_523e` | The King of All | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：Increased stats. |
 | `BG37_Giant_525e` | Bonus Growth | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
 | `BG37_Giant_526e` | K'Thir'ed | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
-| `BG37_Giant_805_G` | Timewarped Mycologist | MINION | 3 | 是 | 0 | recruit-only text (Activate)；卡面：[x]Activate (1): Discover a Tavern spell and get a 1/1 Murloc to teach that spell, twice. |
+| `BG37_Giant_805_G` | Timewarped Mycologist | MINION | 3 | 是 | 0 | recruit-only text (Activate)；卡面：[x]Activate (2): Discover a Tavern spell and get a 1/1 Murloc to teach that spell, twice. |
 | `BG37_Giant_806_G` | Timewarped Contortionist | MINION | 3 | 是 | 0 | recruit-only text；卡面：Rally: Your Tavern spells give an extra +2/+2 this game. |
 | `BG37_Giant_820e` | Sepulchral | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
-| `BG37_Giant_891_G` | Timewarped Clan Trainer | MINION | 3 | 是 | 0 | recruit-only text (Activate)；卡面：Activate (2): Triple the stats of your two lowest-Attack minions. |
+| `BG37_Giant_891_G` | Timewarped Clan Trainer | MINION | 3 | 是 | 0 | recruit-only text (Activate)；卡面：Activate (3): Triple the stats of your two lowest-Attack minions. |
 | `BG37_Giant_891e` | Well-trained | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
 | `BG37_Giant_901_G` | Timewarped Ball of Minions | MINION | 5 | 是 | 0 | recruit-only text (Activate)；卡面：[x]Activate (3): Give a different friendly minion double this minion's stats. |
 | `BG37_Giant_911_G` | Timewarped Amalgam of the Deep | MINION | 3 | 是 | 0 | recruit-only text (Activate)；卡面：[x]Activate (1): Choose another friendly minion. Discover 2 minions of the same type. |
@@ -1417,7 +1420,7 @@
 | `BGDUO_119pe` | Orc-estra Conductor Player Ench [DNT] | ENCHANTMENT | - | 是 | 0 | recruit-only text；卡面：Counts the number of Orc-estra Conductor your team played. [DNT] |
 | `BGDUO_120` | Well Wisher | MINION | 5 | 是 | 0 | recruit-only text；卡面：Spellcraft: Pass a different non-Golden minion. |
 | `BGDUO_121e` | Message Delivered | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：Increased stats. |
-| `BGDUO_700` | Voidpriest Cloner | MINION | 3 | 是 | 0 | recruit-only card text；卡面：[x]After you discard a card, Pass a plain copy of it. (Once per turn.) |
+| `BGDUO_700` | Voidpriest Cloner | MINION | 3 | 是 | 0 | recruit-only card text；卡面：[x]After you discard a non- Timewarped card, Pass a plain copy of it. (Once per turn.) |
 | `BGDUO_HERO_100p` | [x] | HERO_POWER | - | 是 | 0 | recruit-only text；卡面：[x]Start of Game: Copy your teammate's Hero Power. |
 | `BGDUO_HERO_223_Buddy` | Halfus the Wise | MINION | 4 | 是 | 0 | recruit-only text；卡面：[x]At the start of your turn, Discover a Tavern spell of your Tier. (50% chance to Pass it!) |
 | `BGFYM_000e` | Eye See You | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
@@ -1530,11 +1533,11 @@
 | `BG37_Giant_811` | Timewarped Endurer | MINION | 5 |  | 1989 | recruit-only text；卡面：[x]After you play a Blood Gem on a minion, give it Resilient until next turn. (3 times per turn.) |
 | `BG31_171t` | Satellite | MINION | 1 |  | 1952 | recruit-only text；卡面：Magnetic |
 | `BG34_Giant_209` | Timewarped Sensei | MINION | 3 |  | 1906 | recruit-only text；卡面：At the end of your turn, cast Repair Job on adjacent Mechs. |
-| `BG34_PreMadeChamp_011` | Timewarped Overfiend | MINION | 5 |  | 1732 | recruit-only text；卡面：[x]After you buy a card, give your Demons +4/+4. |
+| `BG34_PreMadeChamp_011` | Timewarped Overfiend | MINION | 5 |  | 1732 | recruit-only text；卡面：[x]After you buy a card, give your Demons +5/+5. |
 | `BG33_111` | Carapace Raiser | MINION | 5 |  | 1680 | recruit-only text；卡面：[x]Deathrattle: Get a Haunted Carapace. |
 | `BG24_HERO_100_Buddy` | Shady Aristocrat | MINION | 4 |  | 1678 | recruit-only text；卡面：[x]When you sell this, Discover a Quest. Complete it to get an 8-Gold Coin Pouch. |
-| `BG34_PreMadeChamp_013` | Timewarped Imp-filtrator | MINION | 5 |  | 1570 | recruit-only text；卡面：[x]After you spend 7 Gold, give minions in the Tavern +3/+3 this game. (7 Gold left!) |
-| `BG34_Giant_032` | Timewarped Nomi | MINION | 5 |  | 1553 | recruit-only text；卡面：After you play an Elemental, give minions in the Tavern +5/+5 this game. |
+| `BG34_PreMadeChamp_013` | Timewarped Imp-filtrator | MINION | 5 |  | 1570 | recruit-only text；卡面：[x]After you spend 7 Gold, give minions in the Tavern +4/+4 this game. (7 Gold left!) |
+| `BG34_Giant_032` | Timewarped Nomi | MINION | 5 |  | 1553 | recruit-only text；卡面：After you play an Elemental, give minions in the Tavern +6/+6 this game. |
 | `BG34_PreMadeChamp_076` | Timewarped Bloodbinder | MINION | 5 |  | 1364 | recruit-only text；卡面：Activate (0): Get 5 Blood Gems. They also count as Tavern spells. |
 | `BG34_Giant_007` | Timewarped Annoy-o-Tron | MINION | 3 |  | 1302 | taunt divine shield reborn；卡面：Taunt Divine Shield Reborn |
 | `BG34_Giant_676` | Timewarped Trumpeter | MINION | 5 |  | 1271 | recruit-only text；卡面：[x]After you sell 5 Elementals, get a random Elemental. (5 left!) |
@@ -1542,17 +1545,17 @@
 | `BG26_ICC_065` | Bone Baron | MINION | 6 |  | 1043 | recruit-only text；卡面：Deathrattle: Add two 1/1 Skeletons to your hand. |
 | `TB_BaconShop_HERO_02_Buddy` | Apostle of Galakrond | MINION | 2 |  | 1030 | recruit-only text；卡面：[x]Battlecry: Replace cards in the Tavern with ones from a Tier higher. |
 | `BG32_HERO_002_Buddy` | Zippers | MINION | 4 |  | 936 | recruit-only text；卡面：Deathrattle: Get a helpful card. |
-| `BG34_PreMadeChamp_083` | Timewarped Anub'arak | MINION | 5 |  | 916 | recruit-only text；卡面：After you play an Undead, your Undead have an extra +3 Attack this game. |
+| `BG34_PreMadeChamp_083` | Timewarped Anub'arak | MINION | 5 |  | 916 | recruit-only text；卡面：After you play an Undead, your Undead have an extra +5 Attack this game. |
 | `BG30_802` | Knockoff Wisdomball | BATTLEGROUND_SPELL | 6 |  | 842 | Tavern spell cast in the Recruit phase；卡面：Your next 2 Refreshes are helpful! (2 left!) |
 | `BG37_170` | Timewarped Muscle-o-Tron | MINION | 3 |  | 842 | recruit-only text；卡面：[x]Mission: Magnetize 3 Mechs to this to double this minion's stats. (3 left!) |
 | `TB_BaconShop_HERO_28_Buddy` | Clockwork Assistant | MINION | 5 |  | 808 | recruit-only text；卡面：Battlecry: Discover a minion from a Tier higher than yours. |
 | `TB_BaconShop_HERO_94_Buddy` | Ticket Collector | MINION | 4 |  | 799 | recruit-only text；卡面：When you sell this, Discover a Darkmoon Prize from the next Tier. |
 | `BG23_HERO_305_Buddy` | Waxadred, the Drippy | MINION | 4 |  | 793 | recruit-only text；卡面：[x]Battlecry: Refresh the Tavern with the highest- Tier minion from each opponent's warband. |
-| `BG34_PreMadeChamp_049` | Timewarped Squallfin | MINION | 5 |  | 783 | recruit-only text；卡面：[x]After you play a Murloc, give minions in your hand and board +2/+2. |
+| `BG34_PreMadeChamp_049` | Timewarped Squallfin | MINION | 5 |  | 783 | recruit-only text；卡面：[x]After you play a Murloc, give minions in your hand and board +3/+2. |
 | `BG34_Giant_006` | Timewarped Molten Rock | MINION | 5 |  | 768 | recruit-only text；卡面：After you play an Elemental, gain +1/+1 and improve this. |
 | `BG30_HERO_304_Buddy` | Fantastic Bellhop | MINION | 5 |  | 753 | recruit-only text；卡面：[x]At the end of your turn, get a helpful card. |
 | `BG21_HERO_010_Buddy` | Warden Thelwater | MINION | 3 |  | 687 | recruit-only text；卡面：At the start of your turn, get your next opponent's Buddy. |
-| `BG34_Giant_120` | Timewarped Interpreter | MINION | 5 |  | 644 | recruit-only text；卡面：[x]Whenever you play or Magnetize a Mech, give your Mechs +3/+3. |
+| `BG34_Giant_120` | Timewarped Interpreter | MINION | 5 |  | 644 | recruit-only text；卡面：[x]Whenever you play or Magnetize a Mech, give your Mechs +6/+6. |
 | `TB_BaconShop_HERO_59_Buddy` | Sklibb, Demon Hunter | MINION | 3 |  | 601 | recruit-only text；卡面：The Tavern offers an extra minion of a higher Tier whenever it is Refreshed. |
 | `TB_BaconShop_HERO_23_Buddy` | Muckslinger | MINION | 4 |  | 576 | recruit-only text；卡面：Battlecry: Get a random Battlecry minion. |
 | `TB_BaconShop_HERO_93_Buddy` | Baby N'Zoth | MINION | 4 |  | 575 | recruit-only text；卡面：[x]Battlecry: Make a friendly Deathrattle minion Golden. |
@@ -1646,7 +1649,6 @@
 | `BG36_367` | Auto Reveille | MINION | 6 |  | 54 | recruit-only text；卡面：[x]After you buy 3 cards, Magnetize a random Volumizer to this and get a copy of it. (3 left!) |
 | `BG34_682` | Razorfen Flapper | MINION | 4 |  | 51 | recruit-only text；卡面：Battlecry and Deathrattle: Get a Blood Gem Barrage. |
 | `TB_BaconShop_HERO_21_Buddy` | Street Magician | MINION | 2 |  | 51 | recruit-only text；卡面：'Prestidigitation' chooses from Better Secrets. |
-| `BG35_881` | Leyline Surfacer | MINION | 4 |  | 50 | recruit-only text；卡面：Battlecry and Deathrattle: Get an Arcane Absorption. |
 | `BG36_115` | Nightmare Corroder | MINION | 4 |  | 50 | recruit-only text；卡面：At the end of your turn, get a Sludge Corrosion. |
 | `BG37_Giant_893` | Timewarped Murozond | MINION | 5 |  | 49 | recruit-only text；卡面：[x]Activate (0): Discover a 2-Cost card from the Major Timewarp. |
 | `BG33_830` | Azsharan Cutlassier | MINION | 3 |  | 48 | recruit-only text；卡面：[x]Battlecry: Your Tavern spells give an extra +1 Attack this game. |
@@ -1790,7 +1792,7 @@
 | `BG31_148_G` | Hackerfin | MINION | 5 |  | 0 | recruit-only text；卡面：[x]Battlecry: Give your other minions +6/+4. Repeat for each different Bonus Keyword in your warband. |
 | `BG31_171_Gt` | Satellite | MINION | 1 |  | 0 | recruit-only text；卡面：Magnetic |
 | `BG31_176_G` | Dr. Boom's Monster | MINION | 6 |  | 0 | recruit-only text；卡面：[x]Magnetic Has +4/+4 for each time you've Magnetized this    game (wherever this is). |
-| `BG31_300_G` | Reverber Drake | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Battlecry: Cast Echoing Roar on a friendly Dragon twice. |
+| `BG31_300_G` | Reverber Drake | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Battlecry: Cast Echoing Roar on a friendly minion twice. |
 | `BG31_301_G` | Efficient Engineer | MINION | 5 |  | 0 | recruit-only text (Activate)；卡面：Activate (1): Trigger another friendly minion's end of turn effects twice. |
 | `BG31_320_G` | Crater Miner | MINION | 2 |  | 0 | recruit-only text；卡面：[x]Choose One - Get 4 Blood Gems; or Get 2 Gem Days. |
 | `BG31_323_G` | Turbo Hogrider | MINION | 6 |  | 0 | recruit-only text；卡面：[x]After you play a Choose One card, this plays 4 Blood  Gems on all your Quilboar. |
@@ -1856,13 +1858,13 @@
 | `BG34_697_G` | Ghostly Ymirjar | MINION | 2 |  | 0 | recruit-only text；卡面：Avenge (4): Gain 2 free Refreshes. |
 | `BG34_858_G` | Air Revenant | MINION | 5 |  | 0 | recruit-only text；卡面：After you spend 7 Gold, cast two Easterly Winds. (7 left!) |
 | `BG34_865_G` | En-Djinn Blazer | MINION | 4 |  | 0 | recruit-only text；卡面：[x]Battlecry: After the Tavern is Refreshed this game, give a random minion in it +10/+10 twice. |
-| `BG34_950_G` | Stone Age Slab | MINION | 7 |  | 0 | recruit-only text (Activate)；卡面：[x]Activate (0): Give the next minion you buy this turn +20/+20 and triple its stats. |
+| `BG34_950_G` | Stone Age Slab | MINION | 7 |  | 0 | recruit-only text (Activate)；卡面：[x]Activate (0): Give the next minion you buy this turn +30/+30 and triple its stats. |
 | `BG34_990e` | Gold Wave | ENCHANTMENT | - |  | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
 | `BG34_Giant_001_G` | Timewarped Busker | MINION | 3 |  | 0 | recruit-only text；卡面：Battlecry and Deathrattle: Gain 2 Gold next turn. |
 | `BG34_Giant_006_G` | Timewarped Molten Rock | MINION | 5 |  | 0 | recruit-only text；卡面：After you play an Elemental, gain +2/+2 and improve this. |
 | `BG34_Giant_007_G` | Timewarped Annoy-o-Tron | MINION | 3 |  | 0 | taunt divine shield reborn；卡面：Taunt Divine Shield Reborn |
 | `BG34_Giant_009_G` | Timewarped Alleycat | MINION | 3 |  | 0 | recruit-only text；卡面：At the end of your turn, summon 2 Tabbycats with this minion's stats. |
-| `BG34_Giant_032_G` | Timewarped Nomi | MINION | 5 |  | 0 | recruit-only text；卡面：After you play an Elemental, give minions in the Tavern +10/+10 this game. |
+| `BG34_Giant_032_G` | Timewarped Nomi | MINION | 5 |  | 0 | recruit-only text；卡面：After you play an Elemental, give minions in the Tavern +12/+12 this game. |
 | `BG34_Giant_035_G` | Timewarped Glowscale | MINION | 5 |  | 0 | recruit-only text；卡面：Taunt Spellcraft: Give a minion Divine Shield. |
 | `BG34_Giant_038_G` | Timewarped Elise | MINION | 3 |  | 0 | recruit-only text；卡面：After you Refresh 5 times, make the two highest-Tier minions in the Tavern Golden. (5 left!) |
 | `BG34_Giant_039_G` | Timewarped Winner | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Stealth At the start of your turn, if this minion survived last combat, get 2 Triple Rewards. |
@@ -1870,19 +1872,19 @@
 | `BG34_Giant_067_G` | Timewarped Sellemental | MINION | 3 |  | 0 | recruit-only text；卡面：[x]At the end of your turn, get 2 Sellementals. |
 | `BG34_Giant_072_G` | Timewarped Skipper | MINION | 3 |  | 0 | recruit-only text；卡面：[x]After you sell a Tier 2 minion, get two random Tier 1 minions. |
 | `BG34_Giant_082_G` | Timewarped Recycler | MINION | 3 |  | 0 | recruit-only text；卡面：Avenge (4): Increase your maximum Gold by 2. |
-| `BG34_Giant_120_G` | Timewarped Interpreter | MINION | 5 |  | 0 | recruit-only text；卡面：[x]Whenever you play or Magnetize a Mech, give your Mechs +6/+6. |
+| `BG34_Giant_120_G` | Timewarped Interpreter | MINION | 5 |  | 0 | recruit-only text；卡面：[x]Whenever you play or Magnetize a Mech, give your Mechs +12/+12. |
 | `BG34_Giant_201_G` | Timewarped Boar | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Whenever every third friendly Timewarped Boar dies, get 2 random Golden Beasts. (0 left!) |
 | `BG34_Giant_204_G` | Timewarped Pillager | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Taunt, Reborn Deathrattle: Get 2 Tavern Coins. |
 | `BG34_Giant_205_G` | Timewarped Nalaa | MINION | 5 |  | 0 | recruit-only text；卡面：[x]At end of turn, give a friendly minion of each type +6/+6. (Improved by each Tavern spell you've cast this turn!) |
 | `BG34_Giant_206_G` | Timewarped Murky | MINION | 5 |  | 0 | recruit-only text；卡面：[x]At the end of your turn, gain +4/+4. (Improved by each Battlecry you've triggered this game!) |
-| `BG34_Giant_207_G` | Timewarped Murcules | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Divine Shield Whenever this kills a minion, give the left-most minion in your hand +8/+8. |
+| `BG34_Giant_207_G` | Timewarped Murcules | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Divine Shield Whenever this kills a minion, give the left-most minion in your hand +12/+12. |
 | `BG34_Giant_208_G` | Timewarped Pagle | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Once per combat, when this attacks and kills a minion, get 2 Triple Rewards. |
 | `BG34_Giant_209_G` | Timewarped Sensei | MINION | 3 |  | 0 | recruit-only text；卡面：At the end of your turn, cast Repair Job on adjacent Mechs twice. |
-| `BG34_Giant_300_G` | Timewarped Rewinder | MINION | 3 |  | 0 | recruit-only text；卡面：[x]After your hero takes damage, rewind it and give your Demons +4 Health. |
+| `BG34_Giant_300_G` | Timewarped Rewinder | MINION | 3 |  | 0 | recruit-only text；卡面：[x]After your hero takes damage, rewind it and give your Demons +2 Health. |
 | `BG34_Giant_302_G` | Timewarped Copter | MINION | 3 |  | 0 | recruit-only text；卡面：Divine Shield Avenge (3): Get 2 random Mechs. |
 | `BG34_Giant_305_G` | Timewarped Geomancer | MINION | 3 |  | 0 | recruit-only text；卡面：Avenge (5): Get 2 Blood Gems. Your Blood Gems give an extra +2/+2 this game. |
 | `BG34_Giant_311_G` | Timewarped Shivarra | MINION | 5 |  | 0 | bgsim: minions are consumed only in the Tavern (no combat effect consumes)；卡面：[x]Whenever a minion is consumed, this gains double its stats. |
-| `BG34_Giant_313_G` | Timewarped Kil'jaeden | MINION | 5 |  | 0 | recruit-only text；卡面：[x]The Tavern offers two extra Demons with +14/+14 whenever it is Refreshed.   (Upgrades each turn!) |
+| `BG34_Giant_313_G` | Timewarped Kil'jaeden | MINION | 5 |  | 0 | recruit-only text；卡面：[x]The Tavern offers two extra Demons with +22/+22 whenever it is Refreshed.   (Upgrades each turn!) |
 | `BG34_Giant_318_G` | Timewarped Murk-Eye | MINION | 5 |  | 0 | recruit-only text；卡面：At the end of your turn, trigger all friendly Battlecries twice. |
 | `BG34_Giant_319_G` | Timewarped Painter | MINION | 5 |  | 0 | recruit-only text；卡面：[x]At the end of your turn, give your minions +2/+2. After you play a card from Tier 3 or below, improve this. |
 | `BG34_Giant_320_G` | Timewarped Mystic | MINION | 5 |  | 0 | recruit-only text；卡面：[x]After you sell 3 Murlocs, your Tavern spells give an extra +4/+2 this game. (3 left!) |
@@ -1902,30 +1904,29 @@
 | `BG34_Giant_598_G` | Timewarped Mothership | MINION | 3 |  | 0 | recruit-only text；卡面：Avenge (4): Get 2 random Protoss minions. |
 | `BG34_Giant_602_G` | Timewarped Lei | MINION | 3 |  | 0 | recruit-only text；卡面：[x]At the start of your turn, get 2 copies of the Buddy of your Hero Power. |
 | `BG34_Giant_604_G` | Timewarped Tipper | MINION | 3 |  | 0 | recruit-only text (Activate)；卡面：Activate (1): Increase your maximum Gold by 2. |
-| `BG34_Giant_605_G` | Timewarped Traveler | MINION | 3 |  | 0 | recruit-only text；卡面：Avenge (4): Get two random 1-Cost cards from the Minor Timewarp. |
+| `BG34_Giant_605_G` | Timewarped Traveler | MINION | 3 |  | 0 | recruit-only text；卡面：Avenge (3): Get two random 1-Cost cards from the Minor Timewarp. |
 | `BG34_Giant_671_G` | Timewarped Zerus | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Once per turn, choose from 2 Golden Minor Timewarped minions to transform into.       Keep this minion's stats. |
 | `BG34_Giant_676_G` | Timewarped Trumpeter | MINION | 5 |  | 0 | recruit-only text；卡面：[x]After you sell 5 Elementals, get two random Elementals. (5 left!) |
 | `BG34_Giant_677_G` | Timewarped Wargear | MINION | 5 |  | 0 | recruit-only text；卡面：Magnetic After you Magnetize this, triple the target's stats. |
 | `BG34_Giant_686_G` | Timewarped Swirler | MINION | 5 |  | 0 | recruit-only text；卡面：Your Elementals give an extra +6/+6 this game. |
 | `BG34_Giant_777_G` | Timewarped Behemoth | MINION | 5 |  | 0 | recruit-only text；卡面：[x]Taunt After you buy an Elemental, gain double its stats. |
 | `BG34_Giant_801_G` | Timewarped Astrogill | MINION | 5 |  | 0 | recruit-only text；卡面：While this is in your hand, after a different friendly Murloc gains stats, gain +6/+4. |
-| `BG34_PreMadeChamp_011_G` | Timewarped Overfiend | MINION | 5 |  | 0 | recruit-only text；卡面：[x]After you buy a card, give your Demons +8/+8. |
-| `BG34_PreMadeChamp_013_G` | Timewarped Imp-filtrator | MINION | 5 |  | 0 | recruit-only text；卡面：[x]After you spend 7 Gold, give minions in the Tavern +6/+6 this game. (7 Gold left!) |
+| `BG34_PreMadeChamp_011_G` | Timewarped Overfiend | MINION | 5 |  | 0 | recruit-only text；卡面：[x]After you buy a card, give your Demons +10/+10. |
+| `BG34_PreMadeChamp_013_G` | Timewarped Imp-filtrator | MINION | 5 |  | 0 | recruit-only text；卡面：[x]After you spend 7 Gold, give minions in the Tavern +8/+8 this game. (7 Gold left!) |
 | `BG34_PreMadeChamp_022_G` | Timewarped Prismscale | MINION | 5 |  | 0 | recruit-only text；卡面：At the end of your turn, cast Azerite Empowerment four times. |
 | `BG34_PreMadeChamp_031_G` | Timewarped Stormcloud | MINION | 5 |  | 0 | recruit-only text；卡面：[x]Deathrattle and Avenge (3): Get 2 Tavern Tempests. |
 | `BG34_PreMadeChamp_032_G` | Timewarped Substrate | MINION | 5 |  | 0 | recruit-only text；卡面：[x]Divine Shield At the end of your turn, get 2 Temperature Shifts. |
-| `BG34_PreMadeChamp_049_G` | Timewarped Squallfin | MINION | 5 |  | 0 | recruit-only text；卡面：[x]After you play a Murloc, give minions in your hand and board +4/+4. |
-| `BG34_PreMadeChamp_065_G` | Timewarped Raider | MINION | 5 |  | 0 | recruit-only text；卡面：[x]After you play a card from Tier 4 or above, give your Pirates +3/+2 twice. |
+| `BG34_PreMadeChamp_049_G` | Timewarped Squallfin | MINION | 5 |  | 0 | recruit-only text；卡面：[x]After you play a Murloc, give minions in your hand and board +6/+4. |
+| `BG34_PreMadeChamp_065_G` | Timewarped Raider | MINION | 5 |  | 0 | recruit-only text；卡面：[x]After you play a card from Tier 4 or above, give your Pirates +5/+4 twice. |
 | `BG34_PreMadeChamp_067_G` | Timewarped Plunderer | MINION | 5 |  | 0 | recruit-only text；卡面：Deathrattle: Increase your maximum Gold by 4. |
 | `BG34_PreMadeChamp_076_G` | Timewarped Bloodbinder | MINION | 5 |  | 0 | recruit-only text；卡面：Activate (0): Get 10 Blood Gems. They also count as Tavern spells. |
-| `BG34_PreMadeChamp_078_G` | Timewarped Bandit | MINION | 5 |  | 0 | recruit-only text；卡面：Activate (0): Discard a card for this to play 8 Blood Gems on all your minions. |
-| `BG34_PreMadeChamp_083_G` | Timewarped Anub'arak | MINION | 5 |  | 0 | recruit-only text；卡面：After you play an Undead, your Undead have an extra +6 Attack this game. |
+| `BG34_PreMadeChamp_078_G` | Timewarped Bandit | MINION | 5 |  | 0 | recruit-only text；卡面：Activate (0): Discard a card for this to play 6 Blood Gems on all your minions. |
+| `BG34_PreMadeChamp_083_G` | Timewarped Anub'arak | MINION | 5 |  | 0 | recruit-only text；卡面：After you play an Undead, your Undead have an extra +10 Attack this game. |
 | `BG34_PreMadeChamp_200_G` | Timewarped Centurion | MINION | 5 |  | 0 | recruit-only text；卡面：[x]After you cast a Tavern spell, get 2 extra copies of it. (3 times per turn.) |
 | `BG34_Treasure_917e` | Timewarped New Recruit Player Ench [DNT] | ENCHANTMENT | - |  | 0 | recruit-only text；卡面：The Tavern always has 7 cards this game. |
 | `BG35_123_G` | Cataclysmic Harbinger | MINION | 5 |  | 0 | recruit-only text；卡面：[x]At the end of your turn, get 2 copies of the last Tavern spell you cast. |
 | `BG35_150_G` | Laboratory Assistant | MINION | 2 |  | 0 | recruit-only text；卡面：Battlecry: Add two Fodders to your next 3 Refreshes. |
-| `BG35_150t_G` | Demon Fodder | MINION | 1 |  | 0 | recruit-only text；卡面：While this is in the Tavern, it feeds itself to a random friendly demon for double stats and refills the slot. |
-| `BG35_881_G` | Leyline Surfacer | MINION | 4 |  | 0 | recruit-only text；卡面：Battlecry and Deathrattle: Get 2 Arcane Absorptions. |
+| `BG35_150t_G` | Demon Fodder | MINION | 1 |  | 0 | recruit-only text；卡面：While this is in the Tavern, it feeds itself to a random friendly Demon for double stats and refills the slot. |
 | `BG35_882_G` | Firelands Fugitive | MINION | 5 |  | 0 | recruit-only text；卡面：Battlecry: Get 2 Conflagrations. |
 | `BG35_910e` | Conflagrated | ENCHANTMENT | - |  | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
 | `BG35_911e` | Arcane Greed | ENCHANTMENT | - |  | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
@@ -1983,8 +1984,8 @@
 | `BG36_703_G` | Twilight Tidehunter | MINION | 4 |  | 0 | recruit-only text；卡面：Whenever you cast a spell on this, give the left-most minion in your hand +18/+18. |
 | `BG36_730_G` | Trapped Clapper | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Deathrattle: Add two Fodders to your next 3 Refreshes. |
 | `BG36_733_G` | Eredar Escapist | MINION | 6 |  | 0 | recruit-only text；卡面：[x]After your hero takes 5 damage, get two copies of Corrupted Cupcakes. (5 left!) |
-| `BG36_762_G` | Devilish Distractor | MINION | 5 |  | 0 | recruit-only text；卡面：Whenever you cast a spell on this, give minions in the Tavern +2/+2 this game. |
-| `BG36_763_G` | Treasure Parrot | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Mission: Once this deals 35 damage, get two Golden Touches. (35 left!) |
+| `BG36_762_G` | Devilish Distractor | MINION | 5 |  | 0 | recruit-only text；卡面：Whenever you cast a spell on this, give minions in the Tavern +2/+4 this game. |
+| `BG36_763_G` | Treasure Parrot | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Mission: Once this deals 30 damage, get two Golden Touches. (30 left!) |
 | `BG36_764_G` | Gearfin | MINION | 4 |  | 0 | recruit-only text；卡面：At the end of your turn, get four 1-Cost Tavern spells. |
 | `BG36_851_G` | Spark Snapper | MINION | 5 |  | 0 | recruit-only text；卡面：[x]Whenever you play a Mech, Magnetize a 4/4 Satellite to it and improve this. |
 | `BG36_853_G` | Glambot | MINION | 4 |  | 0 | recruit-only text；卡面：[x]Whenever you cast a spell on a Mech, Magnetize a 5/5 Satellite to it twice. |
@@ -1994,30 +1995,28 @@
 | `BG37_013_G` | Thunder Knight | MINION | 5 |  | 0 | recruit-only text；卡面：When you sell this, get 2 copies of Command the Elements. |
 | `BG37_015_G` | Tsunami Surfer | MINION | 3 |  | 0 | recruit-only text；卡面：[x]At the end of your turn, get 2 random Elemental Invocations. |
 | `BG37_023_G` | Bloodfin Scholar | MINION | 5 |  | 0 | recruit-only text；卡面：[x]At the end of your turn, cast a copy of the left-most Tavern spell in your hand twice    (targets this if possible). |
-| `BG37_035_G` | Dauntless Adventurer | MINION | 5 |  | 0 | recruit-only text；卡面：[x]Battlecry: This plays 4 Blood Gems on a friendly Quilboar. (Improved by each different Bonus Keyword in your warband!) |
-| `BG37_037_G` | Tenacious Thorn-witch | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Mission: Once 8 spells are cast on this, your Blood Gems give an extra +4/+6 this game. (8 left!) |
+| `BG37_035_G` | Dauntless Adventurer | MINION | 4 |  | 0 | recruit-only text；卡面：[x]Activate (1): This plays 4 Blood Gems on another minion. (Improved by each different Bonus Keyword in your warband!) |
+| `BG37_037_G` | Tenacious Thorn-witch | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Mission: Once 8 spells are cast on this, your Blood Gems give an extra +4/+4 this game. (8 left!) |
 | `BG37_038_G` | Brutal Bristlethorn | MINION | 4 |  | 0 | recruit-only text；卡面：[x]After you spend 5 Gold, gain two random Bonus Keywords until next turn. (5 left!) |
 | `BG37_110_G` | Ossifier | MINION | 4 |  | 0 | recruit-only text；卡面：[x]Whenever you cast a spell on this, summon two 1/1 Skeletons. (3 times per turn.) |
 | `BG37_170_G` | Timewarped Muscle-o-Tron | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Mission: Magnetize 3 Mechs to this to triple this minion's stats. (3 left!) |
-| `BG37_173_G` | Surging Sanctifier | MINION | 6 |  | 0 | recruit-only text；卡面：After you cast a spell on this, cast Sanctify twice. |
+| `BG37_173_G` | Surging Sanctifier | MINION | 6 |  | 0 | recruit-only text；卡面：[x]Divine Shield After you cast a spell on this, cast Sanctify twice. |
 | `BG37_180_G` | Bot Launcher | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Divine Shield. Mission: Once 5 friendly minions lose Divine Shield, get four random       Magnetic Mechs. (5 left!) |
 | `BG37_231_G` | Crooked Banker | MINION | 4 |  | 0 | recruit-only text (Activate)；卡面：Activate (1): Reduce the cost of cards in the Tavern by (2). |
 | `BG37_232_G` | Ruthless Pursuer | MINION | 3 |  | 0 | recruit-only text；卡面：[x]When you sell this, Refresh the Tavern with four extra Bounties that cost (1). |
-| `BG37_318_G` | Eclectic Musician | MINION | 5 |  | 0 | recruit-only text；卡面：At the end of your turn, give a friendly minion of each type +6/+6 and improve this. |
+| `BG37_318_G` | Eclectic Musician | MINION | 5 |  | 0 | recruit-only text；卡面：At the end of your turn, give a friendly minion of each type +8/+6 and improve this. |
 | `BG37_321_G` | Cunning Chameleon | MINION | 4 |  | 0 | recruit-only text (Activate)；卡面：Activate (2): Discover 2 Deathrattle minions. Copy their Deathrattles until next turn. |
 | `BG37_322_G` | Great Wolf Cub | MINION | 3 |  | 0 | recruit-only text；卡面：Battlecry: Get 2 Goldrinn's Blessings. |
-| `BG37_323_G` | Ribbiting Magician | MINION | 5 |  | 0 | recruit-only text；卡面：Avenge (4): Your Tavern spells give an extra +2/+4 this game. |
-| `BG37_324_G` | Loti, Devilsaur Form | MINION | 5 |  | 0 | recruit-only text；卡面：[x]Mission: Once this deals 60 damage, get two random   Tier 7 minions. (60 left!) |
+| `BG37_323_G` | Ribbiting Magician | MINION | 5 |  | 0 | recruit-only text；卡面：Avenge (3): Your Tavern spells give an extra +4/+2 this game. |
 | `BG37_326_G` | Flying Monkey | MINION | 3 |  | 0 | recruit-only text；卡面：Deathrattle: Get 4 Tavern Dish Bananas. |
 | `BG37_327_G` | Great Direwolf | MINION | 4 |  | 0 | recruit-only text；卡面：Rally: Get 2 Goldrinn's Blessings. |
 | `BG37_512_G` | Faceless Necromancer | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Reborn. Activate (0): Discard a card to give your 2 left-most Aberrations   Reborn until next turn. |
 | `BG37_514_G` | Ominous Ooze | MINION | 5 |  | 0 | recruit-only text；卡面：Battlecry and Deathrattle: Get 2 Growing Oozes. |
 | `BG37_516_G` | Timewarped Cutlassier | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Mission: Add 15 cards to your hand for your Tavern spells to give an extra +10/+10 this game. (15 left!) |
-| `BG37_863_G` | Greymist Infiltrator | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Mission: Once this takes 20 damage, get two Big Brann Plays. (20 left!) |
 | `BG37_864_G` | Ambitious Recruit | MINION | 4 |  | 0 | recruit-only text；卡面：[x]Battlecry: Give a minion in your hand +12/+12. (Improved by Tavern spells   you've cast this turn!) |
-| `BG37_883_G` | Wave Watcher | MINION | 5 |  | 0 | recruit-only text；卡面：[x]At the end of your turn, give your Elementals +3/+3 twice. Repeat for each different Bonus Keyword in your warband. |
+| `BG37_883_G` | Wave Watcher | MINION | 5 |  | 0 | recruit-only text；卡面：[x]At the end of your turn, give your Elementals +4/+3 twice. Repeat for each different Bonus Keyword in your warband. |
 | `BG37_886_G` | Crafty Cookfire | MINION | 4 |  | 0 | recruit-only text；卡面：[x]Mission: Once friendly minions gain Bonus Keywords 8 times, get two Elementals of Surprise. (8 left!) |
-| `BG37_Giant_170_G` | Timewarped Recyclebot | MINION | 3 |  | 0 | recruit-only text；卡面：[x]When you sell this, get 2 Magnetic Satellites with this minion's Bonus Keywords and stats. |
+| `BG37_Giant_170_G` | Timewarped Recyclebot | MINION | 3 |  | 0 | recruit-only text；卡面：[x]When you sell this, get 2 Golden Magnetic Satellites with this minion's Bonus Keywords and stats. |
 | `BG37_Giant_171_G` | Timewarped Sanctifier | MINION | 5 |  | 0 | repeat for each friendly minion with divine shield.；卡面：At the end of your turn, cast Sanctify twice. Repeat for each friendly minion with Divine Shield. |
 | `BG37_Giant_230_G` | Timewarped Breakout | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Battlecry, Deathrattle, and Rally: Get a Lockbox. If you already have one, it opens    2 turns sooner instead. |
 | `BG37_Giant_231_G` | Timewarped Concierge | MINION | 5 |  | 0 | recruit-only text；卡面：Tavern spells that give stats cost (2) less. |
@@ -2028,16 +2027,17 @@
 | `BG37_Giant_305_G` | Timewarped Picky Eater | MINION | 3 |  | 0 | recruit-only text (Activate)；卡面：[x]Activate (0): Choose a minion in the Tavern. Consume it to gain its Bonus Keywords and double its stats. |
 | `BG37_Giant_306_G` | Timewarped Reverber Drake | MINION | 3 |  | 0 | recruit-only text (Activate)；卡面：[x]Activate (0): Cast Echoing Roar on this and another friendly minion twice. |
 | `BG37_Giant_400_G` | Timewarped Mount | MINION | 5 |  | 0 | recruit-only text；卡面：[x]Battlecry, Deathrattle, and Rally: Get 2 Dragonstorms. |
-| `BG37_Giant_401_G` | Timewarped Engineer | MINION | 5 |  | 0 | recruit-only text (Activate)；卡面：Activate (3): Trigger all friendly end of turn effects twice. |
+| `BG37_Giant_401_G` | Timewarped Engineer | MINION | 5 |  | 0 | recruit-only text (Activate)；卡面：Activate (3): Trigger all your minions' end of turn effects twice. |
 | `BG37_Giant_402_G` | Timewarped Future Fighter | MINION | 5 |  | 0 | recruit-only text；卡面：Battlecry minions in the Tavern cost (2) less. |
 | `BG37_Giant_500_G` | Timewarped Huhuran | MINION | 5 |  | 0 | recruit-only text；卡面：[x]Whenever you play a Deathrattle or Rally minion, trigger its Deathrattles and Rallies twice. |
-| `BG37_Giant_502_G` | Timewarped Mosher | MINION | 5 |  | 0 | recruit-only text；卡面：Resilient Activate (1): Give another Demon +30 Health and Resilient. |
+| `BG37_Giant_502_G` | Timewarped Mosher | MINION | 5 |  | 0 | recruit-only text；卡面：Resilient Activate (1): Give another Demon +60 Health and Resilient. |
 | `BG37_Giant_503_G` | Timewarped Terrorguard | MINION | 5 |  | 0 | recruit-only text；卡面：After you cast a Tavern spell, add 4 Fodders to your next Refresh. |
 | `BG37_Giant_520_G` | Timewarped Necromancer | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Reborn Activate (0): Discard a card to give your 2 left-most Aberrations Reborn. |
+| `BG37_Giant_521_G` | Timewarped Soldier | MINION | 3 |  | 0 | bgsim: 37.2.2 text "whenever this gains stats outside combat", recruit-only；同上；卡面：[x]Whenever this gains stats outside combat, also give double the stats to your Deity. |
 | `BG37_Giant_522_G` | Timewarped Willbreaker | MINION | 3 |  | 0 | recruit-only text (Activate)；卡面：[x]Activate (1): Get 6 random Tavern spells. After you cast two, discard the others. |
 | `BG37_Giant_524_G` | Timewarped Rot | MINION | 3 |  | 0 | recruit-only text；卡面：After you cast a spell on this, get 2 Growing Oozes. (2 times per turn.) |
 | `BG37_Giant_525_G` | Timewarped Tumor | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Whenever you discard a minion, gain its Bonus Keywords and double its stats. |
-| `BG37_Giant_526_G` | Timewarped K'Thir | MINION | 5 |  | 0 | recruit-only text (Activate)；卡面：[x]Activate (0): Discard all cards in your hand. Give your minions +10/+10 for each discarded. |
+| `BG37_Giant_526_G` | Timewarped K'Thir | MINION | 5 |  | 0 | recruit-only text (Activate)；卡面：[x]Activate (0): Discard all cards in your hand. Give your minions +6/+6 for each discarded. |
 | `BG37_Giant_529_G` | Timewarped Voidpriest | MINION | 5 |  | 0 | recruit-only text；卡面：After you discard a card, get a copy of it. (6 times per turn.) |
 | `BG37_Giant_532_G` | Timewarped Bronze Gatekeeper | MINION | 5 |  | 0 | recruit-only text；卡面：Magnetic Resilient |
 | `BG37_Giant_533_G` | Timewarped Clunker | MINION | 5 |  | 0 | recruit-only text (Activate)；卡面：Activate (2): Discover 6 Magnetic Mechs. |
@@ -2048,7 +2048,7 @@
 | `BG37_Giant_812_G` | Timewarped Gem Smuggler | MINION | 5 |  | 0 | recruit-only text；卡面：[x]Battlecry and Activate (0): This plays 4 Blood Gems on all your other minions. |
 | `BG37_Giant_815_G` | Timewarped Prophet of the Boar | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Taunt After you play a Quilboar, get 2 Blood Gems and play 2 more on this. |
 | `BG37_Giant_816_G` | Timewarped Scrapsmith | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Battlecry and Deathrattle: Get 2 Blood Gems that give a Quilboar Taunt, Divine Shield, or Reborn. |
-| `BG37_Giant_823_G` | Timewarped Sabercat | MINION | 5 |  | 0 | recruit-only text；卡面：[x]Whenever a friendly Deathrattle minion dies, your Tavern spells give an extra +2 Attack this game. |
+| `BG37_Giant_823_G` | Timewarped Sabercat | MINION | 5 |  | 0 | recruit-only text；卡面：[x]Whenever a friendly Deathrattle minion dies, your Tavern spells give an extra +4 Attack this game. |
 | `BG37_Giant_826_G` | Timewarped Mirror Mage | MINION | 5 |  | 0 | recruit-only text (Activate)；卡面：[x]Activate (0): Get 2 plain copies of a random friendly minion (except    Timewarped minions). |
 | `BG37_Giant_830_G` | Timewarped Thunder Knight | MINION | 5 |  | 0 | recruit-only text；卡面：Battlecry and Deathrattle: Get 2 copies of Command the Elements. |
 | `BG37_Giant_831_G` | Timewarped Nether Construct | MINION | 5 |  | 0 | recruit-only text (Activate)；卡面：Activate (1): Triple the stats of minions in the Tavern. |
@@ -2059,7 +2059,7 @@
 | `BG37_Giant_895_G` | Timewarped Sr. Scout | MINION | 3 |  | 0 | recruit-only text；卡面：[x]When you sell this, Discover two Tier 2 minions with Dark Gifts.    (Improves each turn!) |
 | `BG37_Giant_896_G` | Timewarped Reflector | MINION | 3 |  | 0 | recruit-only text；卡面：[x]After you cast a Tavern spell on a friendly minion, this casts it on the minion to the left of it twice. |
 | `BG37_Giant_897_G` | Timewarped Tickatus | MINION | 5 |  | 0 | recruit-only text (Activate)；卡面：[x]Activate (3): Discover two Tier 3 Darkmoon Prizes. |
-| `BG37_Giant_899_G` | Timewarped Morchie | MINION | 3 |  | 0 | recruit-only text (Activate)；卡面：[x]Activate (4): Discover two 2-Cost minions from the Minor Timewarp. |
+| `BG37_Giant_899_G` | Timewarped Morchie | MINION | 3 |  | 0 | recruit-only text (Activate)；卡面：[x]Activate (2): Discover two 2-Cost minions from the Minor Timewarp. |
 | `BG37_Giant_902_G` | Timewarped Tour Group | MINION | 5 |  | 0 | recruit-only text；卡面：[x]Whenever you play a card, give friendly minions of its   Tier or higher +4/+4. |
 | `BG37_Giant_910_G` | Timewarped Holmes | MINION | 3 |  | 0 | recruit-only text (Activate)；卡面：[x]Activate (0): Guess which minion is in your next opponent's warband to get 2 copies of it. |
 | `BGDUO31_202_G` | Loyal Mobster | MINION | 6 |  | 0 | recruit-only text；卡面：[x]At the end of your turn, this plays 2 Blood Gems on all your teammate's minions. |
@@ -2080,7 +2080,7 @@
 | `BGDUO_119_G` | Orc-estra Conductor | MINION | 3 |  | 0 | recruit-only text；卡面：[x]Battlecry: Give a minion +4/+4 (Improved by each Orc-estra your team   has played this game). |
 | `BGDUO_120_G` | Well Wisher | MINION | 5 |  | 0 | recruit-only text；卡面：Spellcraft: Pass a different non-Golden minion. |
 | `BGDUO_121_G` | Man'ari Messenger | MINION | 5 |  | 0 | recruit-only text；卡面：Battlecry: Minions in your team's Taverns have +6/+4 this game. |
-| `BGDUO_700_G` | Voidpriest Cloner | MINION | 3 |  | 0 | recruit-only card text；卡面：[x]After you discard a card, Pass a plain copy of it. (Twice per turn.) |
+| `BGDUO_700_G` | Voidpriest Cloner | MINION | 3 |  | 0 | recruit-only card text；卡面：[x]After you discard a non- Timewarped card, Pass a plain copy of it. (Twice per turn.) |
 | `BGFYM_002t_G` | Aberrant Tentacle | MINION | 1 |  | 0 | no rules text |
 | `BGFYM_005_G` | Harbinger Aph'lass | MINION | 5 |  | 0 | recruit-only text；卡面：Whenever you discard a card, give your Deity +2/+2 and improve this. |
 | `BGS_115t_G` | Water Droplet | MINION | 1 |  | 0 | no rules text |

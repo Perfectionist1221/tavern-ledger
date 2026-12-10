@@ -1379,7 +1379,7 @@
    "tier": 4,
    "races": [],
    "mechanics": [],
-   "text": "[x]Give your minions with Divine Shield +4 Attack.",
+   "text": "[x]Give your minions with Divine Shield +4/+2.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -1423,7 +1423,7 @@
    "tier": 4,
    "races": [],
    "mechanics": [],
-   "text": "[x]After the Tavern is Refreshed this game, give a random minion in it +9/+9.",
+   "text": "[x]After the Tavern is Refreshed this game, give a random minion in it +10/+10.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -1850,7 +1850,7 @@
    "tier": 5,
    "races": [],
    "mechanics": [],
-   "text": "[x]Choose a minion. Discover a Tier 6 minion to transform it into. Set its stats to 30/30.",
+   "text": "[x]Choose a minion. Discover a Tier 6 minion to transform it into. Set its stats to 40/40.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -2168,7 +2168,7 @@
    "tier": 4,
    "races": [],
    "mechanics": [],
-   "text": "Your Beasts have +1/+1 this game (wherever they are).",
+   "text": "Your Beasts have +2/+2 this game (wherever they are).",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -2258,7 +2258,7 @@
    "tier": 3,
    "races": [],
    "mechanics": [],
-   "text": "Give an Undead \"Deathrattle: Summon two 1/1 Skeletons.\"",
+   "text": "Give an Undead \"Deathrattle: Summon one 1/1 Skeleton.\"",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -3172,7 +3172,7 @@
    "mechanics": [
     "AURA"
    ],
-   "text": "Your Beasts have increased Attack for the rest of this combat.",
+   "text": "Your minions have increased Attack for the rest of this combat.",
    "reasons": [
     "seen in saved logs"
    ],
@@ -6181,7 +6181,7 @@
    "tier": null,
    "races": [],
    "mechanics": [],
-   "text": "Deathrattle: Summon two 1/1 Skeletons.",
+   "text": "Deathrattle: Summon one 1/1 Skeleton.",
    "reasons": [
     "seen in saved logs",
     "enchantment of the pooled spell BG37_900"
@@ -10767,7 +10767,7 @@
    "mechanics": [
     "END_OF_TURN_TRIGGER"
    ],
-   "text": "[x]At the end of your turn, give your Dragons +2/+2 and improve this.",
+   "text": "[x]At the end of your turn, give your Dragons +2/+1 and improve this.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -10787,7 +10787,7 @@
    "mechanics": [
     "END_OF_TURN_TRIGGER"
    ],
-   "text": "[x]At the end of your turn, give your Dragons +4/+4 and improve this.",
+   "text": "[x]At the end of your turn, give your Dragons +4/+2 and improve this.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch",
@@ -11366,7 +11366,7 @@
     "DIVINE_SHIELD",
     "WINDFURY"
    ],
-   "text": "Divine Shield, Windfury Rally: Remove all Bonus Keywords from the target.",
+   "text": "Divine Shield, Windfury Rally: Remove Taunt, Reborn, and Resilient from the target.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -11386,7 +11386,7 @@
     "DIVINE_SHIELD",
     "WINDFURY"
    ],
-   "text": "Divine Shield, Windfury Rally: Remove all Bonus Keywords from the target.",
+   "text": "Divine Shield, Windfury Rally: Remove Taunt, Reborn, and Resilient from the target.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch"
@@ -12607,7 +12607,7 @@
     "START_OF_COMBAT",
     "TRIGGER_VISUAL"
    ],
-   "text": "Start of Combat: For the rest of this combat, your Beasts have +1 Attack.",
+   "text": "Start of Combat: For the rest of this combat, your minions have +1 Attack.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -12628,7 +12628,7 @@
     "START_OF_COMBAT",
     "TRIGGER_VISUAL"
    ],
-   "text": "Start of Combat: For the rest of this combat, your Beasts have +2 Attack.",
+   "text": "Start of Combat: For the rest of this combat, your minions have +2 Attack.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch"
@@ -14466,7 +14466,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Whenever you summon an Undead, gain +2/+2 permanently. (+6/+6 if it doesn't fit!)",
+   "text": "[x]Whenever you summon an Undead, gain +3/+3 permanently. (+9/+9 if it doesn't fit!)",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -14486,7 +14486,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Whenever you summon an Undead, gain +4/+4 permanently. (+12/+12 if it doesn't fit!)",
+   "text": "[x]Whenever you summon an Undead, gain +6/+6 permanently. (+18/+18 if it doesn't fit!)",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch",
@@ -14542,7 +14542,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "Whenever you would summon an excess minion, give your minions +2/+2 permanently.",
+   "text": "Whenever you would summon an excess minion, give your minions +3/+2 permanently.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -14562,7 +14562,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "Whenever you would summon an excess minion, give your minions +4/+4 permanently.",
+   "text": "Whenever you would summon an excess minion, give your minions +6/+4 permanently.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch",
@@ -14842,7 +14842,7 @@
    "mechanics": [
     "BATTLECRY"
    ],
-   "text": "[x]Battlecry: Cast Echoing Roar on a friendly Dragon.",
+   "text": "[x]Battlecry: Cast Echoing Roar on a friendly minion.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -14862,7 +14862,7 @@
    "mechanics": [
     "BATTLECRY"
    ],
-   "text": "[x]Battlecry: Cast Echoing Roar on a friendly Dragon twice.",
+   "text": "[x]Battlecry: Cast Echoing Roar on a friendly minion twice.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch"
@@ -16402,7 +16402,7 @@
    "id": "BG32_172",
    "name": "Auto Assembler",
    "type": "MINION",
-   "tier": 4,
+   "tier": 3,
    "races": [
     "MECHANICAL"
    ],
@@ -16423,7 +16423,7 @@
    "id": "BG32_172_G",
    "name": "Auto Assembler",
    "type": "MINION",
-   "tier": 4,
+   "tier": 3,
    "races": [
     "MECHANICAL"
    ],
@@ -16708,7 +16708,7 @@
    "id": "BG32_336",
    "name": "Gormling Gourmet",
    "type": "MINION",
-   "tier": 4,
+   "tier": 3,
    "races": [
     "MURLOC"
    ],
@@ -16730,7 +16730,7 @@
    "id": "BG32_336_G",
    "name": "Gormling Gourmet",
    "type": "MINION",
-   "tier": 4,
+   "tier": 3,
    "races": [
     "MURLOC"
    ],
@@ -16992,7 +16992,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]After your hero takes damage, rewind it and give minions in the Tavern +1/+2 this turn.",
+   "text": "[x]After your hero takes damage, rewind it and give minions in the Tavern +1/+1 this turn.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -17012,7 +17012,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]After your hero takes damage, rewind it and give minions in the Tavern +2/+4 this turn.",
+   "text": "[x]After your hero takes damage, rewind it and give minions in the Tavern +2/+2 this turn.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch",
@@ -17604,7 +17604,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]After you spend 9 Gold, get a random Bounty. (9 Gold left!)",
+   "text": "[x]After you spend 10 Gold, get a random Bounty. (10 Gold left!)",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -17624,7 +17624,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]After you spend 9 Gold, get two random Bounties. (9 Gold left!)",
+   "text": "[x]After you spend 10 Gold, get two random Bounties. (10 Gold left!)",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch",
@@ -18497,7 +18497,7 @@
    "mechanics": [
     "BACON_RALLY"
    ],
-   "text": "[x]Rally: Give a friendly minion of each type +10/+10 permanently and improve this.",
+   "text": "[x]Rally: Give a friendly minion of each type +8/+8 permanently and improve this.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -18517,7 +18517,7 @@
    "mechanics": [
     "BACON_RALLY"
    ],
-   "text": "[x]Rally: Give a friendly minion of each type +10/+10 permanently    and improve this, twice.",
+   "text": "[x]Rally: Give a friendly minion of each type +8/+8 permanently    and improve this, twice.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch",
@@ -19029,7 +19029,7 @@
    "mechanics": [
     "DEATHRATTLE"
    ],
-   "text": "[x]Deathrattle: Your Undead have +2 Attack this game, wherever they are. (+4 if triggered outside combat!)",
+   "text": "[x]Deathrattle: Your Undead have +3 Attack this game, wherever they are. (+6 if triggered outside combat!)",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -19049,7 +19049,7 @@
    "mechanics": [
     "DEATHRATTLE"
    ],
-   "text": "[x]Deathrattle: Your Undead have +4 Attack this game, wherever they are. (+8 if triggered outside combat!)",
+   "text": "[x]Deathrattle: Your Undead have +6 Attack this game, wherever they are. (+12 if triggered outside combat!)",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch"
@@ -19184,7 +19184,7 @@
    "mechanics": [
     "DEATHRATTLE"
    ],
-   "text": "[x]Deathrattle: After the Tavern is Refreshed this game, give a random minion in it +4/+4.",
+   "text": "[x]Deathrattle: After the Tavern is Refreshed this game, give a random minion in it +6/+6.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -19204,7 +19204,7 @@
    "mechanics": [
     "DEATHRATTLE"
    ],
-   "text": "[x]Deathrattle: After the Tavern is Refreshed this game, give a random minion in it +4/+4 twice.",
+   "text": "[x]Deathrattle: After the Tavern is Refreshed this game, give a random minion in it +6/+6 twice.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch",
@@ -19336,7 +19336,7 @@
     "ELEMENTAL"
    ],
    "mechanics": [],
-   "text": "[x]Activate (0): Give the next minion you buy this turn +20/+20 and double its stats.",
+   "text": "[x]Activate (0): Give the next minion you buy this turn +30/+30 and double its stats.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -19354,7 +19354,7 @@
     "ELEMENTAL"
    ],
    "mechanics": [],
-   "text": "[x]Activate (0): Give the next minion you buy this turn +20/+20 and triple its stats.",
+   "text": "[x]Activate (0): Give the next minion you buy this turn +30/+30 and triple its stats.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch"
@@ -19526,7 +19526,7 @@
     "DEATHRATTLE",
     "TAUNT"
    ],
-   "text": "[x]Taunt. Deathrattle: Give a random minion in your hand +7/+7 and summon it for this combat only.",
+   "text": "[x]Taunt. Deathrattle: Give a random minion in your hand +10/+10 and summon it for this combat only.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -19546,7 +19546,7 @@
     "DEATHRATTLE",
     "TAUNT"
    ],
-   "text": "[x]Taunt. Deathrattle: Give a random minion in your hand +14/+14 and summon it for this combat only.",
+   "text": "[x]Taunt. Deathrattle: Give a random minion in your hand +20/+20 and summon it for this combat only.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -19564,7 +19564,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "After you play an Elemental, give minions in the Tavern +5/+5 this game.",
+   "text": "After you play an Elemental, give minions in the Tavern +6/+6 this game.",
    "reasons": [
     "played this patch (Firestone card stats)"
    ],
@@ -19582,7 +19582,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "After you play an Elemental, give minions in the Tavern +10/+10 this game.",
+   "text": "After you play an Elemental, give minions in the Tavern +12/+12 this game.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -20196,10 +20196,9 @@
     "ELEMENTAL"
    ],
    "mechanics": [
-    "BACON_RALLY",
-    "DIVINE_SHIELD"
+    "BACON_RALLY"
    ],
-   "text": "[x]Divine Shield Rally: Double this minion's stats. (2 times per combat.)",
+   "text": "Rally: Double this minion's stats. (2 times per combat.)",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -20216,10 +20215,9 @@
     "ELEMENTAL"
    ],
    "mechanics": [
-    "BACON_RALLY",
-    "DIVINE_SHIELD"
+    "BACON_RALLY"
    ],
-   "text": "[x]Divine Shield Rally: Triple this minion's stats. (2 times per combat.)",
+   "text": "Rally: Triple this minion's stats. (2 times per combat.)",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -20237,7 +20235,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Whenever you play or Magnetize a Mech, give your Mechs +3/+3.",
+   "text": "[x]Whenever you play or Magnetize a Mech, give your Mechs +6/+6.",
    "reasons": [
     "played this patch (Firestone card stats)"
    ],
@@ -20255,7 +20253,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Whenever you play or Magnetize a Mech, give your Mechs +6/+6.",
+   "text": "[x]Whenever you play or Magnetize a Mech, give your Mechs +12/+12.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -20310,7 +20308,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "After you trigger a Deathrattle, gain +4/+3 permanently.",
+   "text": "After you trigger a Deathrattle, gain +5/+4 permanently.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -20329,7 +20327,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "After you trigger a Deathrattle, gain +8/+6 permanently.",
+   "text": "After you trigger a Deathrattle, gain +10/+8 permanently.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -20463,7 +20461,7 @@
     "DIVINE_SHIELD",
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Divine Shield Whenever this kills a minion, give the left-most minion in your hand +4/+4.",
+   "text": "[x]Divine Shield Whenever this kills a minion, give the left-most minion in your hand +6/+6.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -20483,7 +20481,7 @@
     "DIVINE_SHIELD",
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Divine Shield Whenever this kills a minion, give the left-most minion in your hand +8/+8.",
+   "text": "[x]Divine Shield Whenever this kills a minion, give the left-most minion in your hand +12/+12.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -20574,7 +20572,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]After your hero takes damage, rewind it and give your Demons +2 Health.",
+   "text": "[x]After your hero takes damage, rewind it and give your Demons +1 Health.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -20593,7 +20591,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]After your hero takes damage, rewind it and give your Demons +4 Health.",
+   "text": "[x]After your hero takes damage, rewind it and give your Demons +2 Health.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -20687,7 +20685,7 @@
    "mechanics": [
     "DEATHRATTLE"
    ],
-   "text": "[x]Deathrattle: Your Blood Gems give an extra +2 Health this game.",
+   "text": "[x]Deathrattle: Your Blood Gems give an extra +3 Health this game.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -20706,7 +20704,7 @@
    "mechanics": [
     "DEATHRATTLE"
    ],
-   "text": "[x]Deathrattle: Your Blood Gems give an extra +4 Health this game.",
+   "text": "[x]Deathrattle: Your Blood Gems give an extra +6 Health this game.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -20761,7 +20759,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]The Tavern offers two extra Demons with +7/+7 whenever it is Refreshed.   (Upgrades each turn!)",
+   "text": "[x]The Tavern offers two extra Demons with +11/+11 whenever it is Refreshed.   (Upgrades each turn!)",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -20780,7 +20778,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]The Tavern offers two extra Demons with +14/+14 whenever it is Refreshed.   (Upgrades each turn!)",
+   "text": "[x]The Tavern offers two extra Demons with +22/+22 whenever it is Refreshed.   (Upgrades each turn!)",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -20834,7 +20832,7 @@
     "MURLOC"
    ],
    "mechanics": [
-    "TRIGGER_VISUAL"
+    "END_OF_TURN_TRIGGER"
    ],
    "text": "At the end of your turn, trigger all friendly Battlecries.",
    "reasons": [
@@ -20853,7 +20851,7 @@
     "MURLOC"
    ],
    "mechanics": [
-    "TRIGGER_VISUAL"
+    "END_OF_TURN_TRIGGER"
    ],
    "text": "At the end of your turn, trigger all friendly Battlecries twice.",
    "reasons": [
@@ -21027,7 +21025,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "Whenever a card is added to your hand, give your Pirates +1/+1.",
+   "text": "Whenever a card is added to your hand, give your Pirates +2/+3.",
    "reasons": [
     "played this patch (Firestone card stats)"
    ],
@@ -21045,7 +21043,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "Whenever a card is added to your hand, give your Pirates +1/+1 twice.",
+   "text": "Whenever a card is added to your hand, give your Pirates +2/+3 twice.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -21395,7 +21393,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "Whenever a friendly Beast dies, gain +2/+3 permanently.",
+   "text": "Whenever a friendly Beast dies, gain +3/+4 permanently.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -21414,7 +21412,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "Whenever a friendly Beast dies, gain +4/+6 permanently.",
+   "text": "Whenever a friendly Beast dies, gain +6/+8 permanently.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -22040,7 +22038,7 @@
    "mechanics": [
     "AVENGE"
    ],
-   "text": "Avenge (4): Get a random 1-Cost card from the Minor Timewarp.",
+   "text": "Avenge (3): Get a random 1-Cost card from the Minor Timewarp.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -22057,7 +22055,7 @@
    "mechanics": [
     "AVENGE"
    ],
-   "text": "Avenge (4): Get two random 1-Cost cards from the Minor Timewarp.",
+   "text": "Avenge (3): Get two random 1-Cost cards from the Minor Timewarp.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -22115,7 +22113,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]After you trigger a Deathrattle, give your minions +3/+2 permanently.",
+   "text": "[x]After you trigger a Deathrattle, give your minions +4/+3 permanently.",
    "reasons": [
     "played this patch (Firestone card stats)"
    ],
@@ -22134,7 +22132,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]After you trigger a Deathrattle, give your minions +6/+4 permanently.",
+   "text": "[x]After you trigger a Deathrattle, give your minions +8/+6 permanently.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -22552,7 +22550,7 @@
     "STEALTH",
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Stealth After you summon a Beast, give it +4/+3. Improves after you cast a spell.",
+   "text": "[x]Stealth After you summon a Beast, give it +4/+4. Improves after you cast a spell.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -22572,7 +22570,7 @@
     "STEALTH",
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Stealth After you summon a Beast, give it +8/+6. Improves after you cast a spell.",
+   "text": "[x]Stealth After you summon a Beast, give it +8/+8. Improves after you cast a spell.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -22590,7 +22588,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]After you buy a card, give your Demons +4/+4.",
+   "text": "[x]After you buy a card, give your Demons +5/+5.",
    "reasons": [
     "played this patch (Firestone card stats)"
    ],
@@ -22608,7 +22606,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]After you buy a card, give your Demons +8/+8.",
+   "text": "[x]After you buy a card, give your Demons +10/+10.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -22626,7 +22624,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]After you spend 7 Gold, give minions in the Tavern +3/+3 this game. (7 Gold left!)",
+   "text": "[x]After you spend 7 Gold, give minions in the Tavern +4/+4 this game. (7 Gold left!)",
    "reasons": [
     "played this patch (Firestone card stats)"
    ],
@@ -22644,7 +22642,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]After you spend 7 Gold, give minions in the Tavern +6/+6 this game. (7 Gold left!)",
+   "text": "[x]After you spend 7 Gold, give minions in the Tavern +8/+8 this game. (7 Gold left!)",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -22812,7 +22810,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]After you play a Murloc, give minions in your hand and board +2/+2.",
+   "text": "[x]After you play a Murloc, give minions in your hand and board +3/+2.",
    "reasons": [
     "played this patch (Firestone card stats)"
    ],
@@ -22830,7 +22828,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]After you play a Murloc, give minions in your hand and board +4/+4.",
+   "text": "[x]After you play a Murloc, give minions in your hand and board +6/+4.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -22848,7 +22846,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "After you play a card from Tier 4 or above, give your Pirates +3/+2.",
+   "text": "After you play a card from Tier 4 or above, give your Pirates +5/+4.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -22867,7 +22865,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]After you play a card from Tier 4 or above, give your Pirates +3/+2 twice.",
+   "text": "[x]After you play a card from Tier 4 or above, give your Pirates +5/+4 twice.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -22952,7 +22950,7 @@
     "QUILBOAR"
    ],
    "mechanics": [],
-   "text": "Activate (0): Discard a card for this to play 4 Blood Gems on all your minions.",
+   "text": "Activate (0): Discard a card for this to play 3 Blood Gems on all your minions.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -22969,7 +22967,7 @@
     "QUILBOAR"
    ],
    "mechanics": [],
-   "text": "Activate (0): Discard a card for this to play 8 Blood Gems on all your minions.",
+   "text": "Activate (0): Discard a card for this to play 6 Blood Gems on all your minions.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -22987,7 +22985,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "After you play an Undead, your Undead have an extra +3 Attack this game.",
+   "text": "After you play an Undead, your Undead have an extra +5 Attack this game.",
    "reasons": [
     "played this patch (Firestone card stats)"
    ],
@@ -23005,7 +23003,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "After you play an Undead, your Undead have an extra +6 Attack this game.",
+   "text": "After you play an Undead, your Undead have an extra +10 Attack this game.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -23171,7 +23169,7 @@
     "DEMON"
    ],
    "mechanics": [],
-   "text": "While this is in the Tavern, it feeds itself to a random friendly demon and refills the slot.",
+   "text": "While this is in the Tavern, it feeds itself to a random friendly Demon and refills the slot.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -23188,7 +23186,7 @@
     "DEMON"
    ],
    "mechanics": [],
-   "text": "While this is in the Tavern, it feeds itself to a random friendly demon for double stats and refills the slot.",
+   "text": "While this is in the Tavern, it feeds itself to a random friendly Demon for double stats and refills the slot.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -23206,7 +23204,7 @@
    "mechanics": [
     "BATTLECRY"
    ],
-   "text": "[x]Battlecry: Give minions in the Tavern from Tier 3 and below +3/+3 this game.",
+   "text": "[x]Battlecry: Give minions in the Tavern from Tier 3 and below +5/+5 this game.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -23226,7 +23224,7 @@
    "mechanics": [
     "BATTLECRY"
    ],
-   "text": "[x]Battlecry: Give minions in the Tavern from Tier 3 and below +6/+6 this game.",
+   "text": "[x]Battlecry: Give minions in the Tavern from Tier 3 and below +10/+10 this game.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch",
@@ -23366,7 +23364,7 @@
     "END_OF_TURN_TRIGGER",
     "WINDFURY"
    ],
-   "text": "[x]Windfury. At the end of your turn, this plays a Blood Gem on your minions. Repeat for each     Bonus Keyword this has.",
+   "text": "[x]Windfury. At the end of your turn, this plays a Blood Gem on your  other minions. Repeat for each     Bonus Keyword this has.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -23387,7 +23385,7 @@
     "END_OF_TURN_TRIGGER",
     "WINDFURY"
    ],
-   "text": "[x]Windfury. At the end of your turn, this plays 2 Blood Gems on your minions. Repeat for each     Bonus Keyword this has.",
+   "text": "[x]Windfury. At the end of your turn, this plays 2 Blood Gems on your  other minions. Repeat for each     Bonus Keyword this has.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch",
@@ -23489,7 +23487,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "Whenever you summon a Beast, give it +2 Attack and improve this permanently.",
+   "text": "Whenever you summon a Beast, give it +3 Attack and improve this permanently.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -23509,7 +23507,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "Whenever you summon a Beast, give it +4 Attack and improve this permanently.",
+   "text": "Whenever you summon a Beast, give it +6 Attack and improve this permanently.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch"
@@ -23612,6 +23610,7 @@
    ],
    "text": "Battlecry and Deathrattle: Get an Arcane Absorption.",
    "reasons": [
+    "tavern pool minion",
     "played this patch (Firestone card stats)"
    ],
    "played": 50,
@@ -23631,6 +23630,7 @@
    ],
    "text": "Battlecry and Deathrattle: Get 2 Arcane Absorptions.",
    "reasons": [
+    "golden of a tavern pool minion",
     "golden of a card played this patch"
    ],
    "played": 0,
@@ -24085,7 +24085,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "Whenever a card is added to your hand, give your Deity +4/+5.",
+   "text": "Whenever a card is added to your hand, give your Deity +5/+5.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -24105,7 +24105,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "Whenever a card is added to your hand, give your Deity +8/+10.",
+   "text": "Whenever a card is added to your hand, give your Deity +10/+10.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch"
@@ -24423,6 +24423,7 @@
    "mechanics": [],
    "text": "When you sell this, give your minions +2/+2. Improve your future Ballers.",
    "reasons": [
+    "tavern pool minion",
     "played this patch (Firestone card stats)"
    ],
    "played": 41,
@@ -24439,6 +24440,7 @@
    "mechanics": [],
    "text": "When you sell this, give your minions +4/+4. Improve your future Ballers.",
    "reasons": [
+    "golden of a tavern pool minion",
     "golden of a card played this patch"
    ],
    "played": 0,
@@ -26811,7 +26813,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "Whenever you cast a spell on this, give minions in the Tavern +1/+1 this game.",
+   "text": "Whenever you cast a spell on this, give minions in the Tavern +1/+2 this game.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -26831,7 +26833,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "Whenever you cast a spell on this, give minions in the Tavern +2/+2 this game.",
+   "text": "Whenever you cast a spell on this, give minions in the Tavern +2/+4 this game.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch"
@@ -26852,7 +26854,7 @@
     "BACON_MISSION",
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Mission: Once this deals 35 damage, get a Golden Touch. (35 left!)",
+   "text": "[x]Mission: Once this deals 30 damage, get a Golden Touch. (30 left!)",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -26874,7 +26876,7 @@
     "BACON_MISSION",
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Mission: Once this deals 35 damage, get two Golden Touches. (35 left!)",
+   "text": "[x]Mission: Once this deals 30 damage, get two Golden Touches. (30 left!)",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch"
@@ -27481,7 +27483,7 @@
    "mechanics": [
     "DEATHRATTLE"
    ],
-   "text": "[x]Deathrattle: Give your Elementals +2/+2. (Improved by each Elemental   you played this game!)",
+   "text": "[x]Deathrattle: Give your Elementals +3/+2. (Improved by each Elemental   you played this game!)",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -27501,7 +27503,7 @@
    "mechanics": [
     "DEATHRATTLE"
    ],
-   "text": "[x]Deathrattle: Give your Elementals +2/+2 twice. (Improved by each Elemental   you played this game!)",
+   "text": "[x]Deathrattle: Give your Elementals +3/+2 twice. (Improved by each Elemental   you played this game!)",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch",
@@ -27595,7 +27597,7 @@
    "id": "BG37_018",
    "name": "Prototype Builder",
    "type": "MINION",
-   "tier": 3,
+   "tier": 4,
    "races": [
     "MECHANICAL"
    ],
@@ -27615,7 +27617,7 @@
    "id": "BG37_018_G",
    "name": "Prototype Builder",
    "type": "MINION",
-   "tier": 3,
+   "tier": 4,
    "races": [
     "MECHANICAL"
    ],
@@ -27801,7 +27803,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Whenever you buy a card that costs (2) or less, give   your Pirates +4/+4.",
+   "text": "[x]Whenever you buy a card that costs (2) or less, give   your Pirates +5/+5.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -27821,7 +27823,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Whenever you buy a card that costs (2) or less, give your Pirates +4/+4 twice.",
+   "text": "[x]Whenever you buy a card that costs (2) or less, give your Pirates +5/+5 twice.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch",
@@ -27841,7 +27843,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Whenever a friendly minion gains a Bonus Keyword, this plays 2 Blood Gems on all your minions.",
+   "text": "[x]Whenever a friendly minion gains a Bonus Keyword, this plays 2 Blood Gems on your other minions.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -27861,7 +27863,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Whenever a friendly minion gains a Bonus Keyword, this plays 4 Blood Gems on all your minions.",
+   "text": "[x]Whenever a friendly minion gains a Bonus Keyword, this plays 4 Blood Gems on your other minions.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch"
@@ -27873,14 +27875,12 @@
    "id": "BG37_035",
    "name": "Dauntless Adventurer",
    "type": "MINION",
-   "tier": 5,
+   "tier": 4,
    "races": [
     "QUILBOAR"
    ],
-   "mechanics": [
-    "BATTLECRY"
-   ],
-   "text": "[x]Battlecry: This plays 2 Blood Gems on a friendly Quilboar. (Improved by each different Bonus Keyword in your warband!)",
+   "mechanics": [],
+   "text": "[x]Activate (1): This plays 2 Blood Gems on another minion. (Improved by each different Bonus Keyword in your warband!)",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -27893,14 +27893,12 @@
    "id": "BG37_035_G",
    "name": "Dauntless Adventurer",
    "type": "MINION",
-   "tier": 5,
+   "tier": 4,
    "races": [
     "QUILBOAR"
    ],
-   "mechanics": [
-    "BATTLECRY"
-   ],
-   "text": "[x]Battlecry: This plays 4 Blood Gems on a friendly Quilboar. (Improved by each different Bonus Keyword in your warband!)",
+   "mechanics": [],
+   "text": "[x]Activate (1): This plays 4 Blood Gems on another minion. (Improved by each different Bonus Keyword in your warband!)",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch"
@@ -27920,7 +27918,7 @@
     "BACON_MISSION",
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Mission: Once 8 spells are cast on this, your Blood Gems give an extra +2/+3 this game. (8 left!)",
+   "text": "[x]Mission: Once 8 spells are cast on this, your Blood Gems give an extra +2/+2 this game. (8 left!)",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -27941,7 +27939,7 @@
     "BACON_MISSION",
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Mission: Once 8 spells are cast on this, your Blood Gems give an extra +4/+6 this game. (8 left!)",
+   "text": "[x]Mission: Once 8 spells are cast on this, your Blood Gems give an extra +4/+4 this game. (8 left!)",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch"
@@ -27999,7 +27997,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Whenever you would summon an excess minion, give your highest-Health minion +10/+10.",
+   "text": "[x]Whenever you would summon an excess minion, give your highest-Health minion +12/+12.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -28019,7 +28017,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Whenever you would summon an excess minion, give your highest-Health minion +20/+20.",
+   "text": "[x]Whenever you would summon an excess minion, give your highest-Health minion +24/+24.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch",
@@ -28080,7 +28078,7 @@
     "BACON_MISSION",
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Mission: Once 18 friendly minions die, your Undead have +10 Attack this game, wherever they are. (18 left!)",
+   "text": "[x]Mission: Once 15 friendly minions die, your Undead have +10 Attack this game, wherever they are. (15 left!)",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -28101,7 +28099,7 @@
     "BACON_MISSION",
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Mission: Once 18 friendly minions die, your Undead have +20 Attack this game, wherever they are. (18 left!)",
+   "text": "[x]Mission: Once 15 friendly minions die, your Undead have +20 Attack this game, wherever they are. (15 left!)",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch"
@@ -28389,9 +28387,10 @@
     "MECHANICAL"
    ],
    "mechanics": [
+    "DIVINE_SHIELD",
     "TRIGGER_VISUAL"
    ],
-   "text": "After you cast a spell on this, cast Sanctify.",
+   "text": "Divine Shield After you cast a spell on this, cast Sanctify.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -28409,9 +28408,10 @@
     "MECHANICAL"
    ],
    "mechanics": [
+    "DIVINE_SHIELD",
     "TRIGGER_VISUAL"
    ],
-   "text": "After you cast a spell on this, cast Sanctify twice.",
+   "text": "[x]Divine Shield After you cast a spell on this, cast Sanctify twice.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch"
@@ -28468,7 +28468,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "After a friendly minion loses Divine Shield, your Tavern spells give an extra +1 Attack this game.",
+   "text": "After a friendly minion loses Divine Shield, your Tavern spells give an extra +2 Attack this game.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -28488,7 +28488,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "After a friendly minion loses Divine Shield, your Tavern spells give an extra +2 Attack this game.",
+   "text": "After a friendly minion loses Divine Shield, your Tavern spells give an extra +4 Attack this game.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch",
@@ -28778,7 +28778,7 @@
    "id": "BG37_312",
    "name": "Temple Keeper",
    "type": "MINION",
-   "tier": 4,
+   "tier": 5,
    "races": [],
    "mechanics": [],
    "text": "[x]Activate (0): Give another minion 2 random Bonus Keywords until next turn.",
@@ -28794,7 +28794,7 @@
    "id": "BG37_312_G",
    "name": "Temple Keeper",
    "type": "MINION",
-   "tier": 4,
+   "tier": 5,
    "races": [],
    "mechanics": [],
    "text": "[x]Activate (0): Give another minion 4 random Bonus Keywords until next turn.",
@@ -28818,7 +28818,7 @@
     "BACON_MISSION",
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Mission: End your turn with this at 7 Attack or higher to increase your maximum Gold by 1.",
+   "text": "[x]Mission: End your turn with this at 6 Attack or higher to increase your maximum Gold by 1.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -28839,7 +28839,7 @@
     "BACON_MISSION",
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Mission: End your turn with this at 7 Attack or higher to increase your maximum Gold by 2.",
+   "text": "[x]Mission: End your turn with this at 6 Attack or higher to increase your maximum Gold by 2.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch",
@@ -28857,7 +28857,7 @@
    "mechanics": [
     "END_OF_TURN_TRIGGER"
    ],
-   "text": "At the end of your turn, give a friendly minion of each type +3/+3 and improve this.",
+   "text": "At the end of your turn, give a friendly minion of each type +4/+3 and improve this.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -28875,7 +28875,7 @@
    "mechanics": [
     "END_OF_TURN_TRIGGER"
    ],
-   "text": "At the end of your turn, give a friendly minion of each type +6/+6 and improve this.",
+   "text": "At the end of your turn, give a friendly minion of each type +8/+6 and improve this.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch"
@@ -28968,7 +28968,7 @@
    "mechanics": [
     "AVENGE"
    ],
-   "text": "Avenge (4): Your Tavern spells give an extra +1/+2 this game.",
+   "text": "Avenge (3): Your Tavern spells give an extra +2/+1 this game.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -28988,7 +28988,7 @@
    "mechanics": [
     "AVENGE"
    ],
-   "text": "Avenge (4): Your Tavern spells give an extra +2/+4 this game.",
+   "text": "Avenge (3): Your Tavern spells give an extra +4/+2 this game.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch"
@@ -29008,7 +29008,7 @@
     "BACON_MISSION",
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Mission: Once this deals 60 damage, get a random   Tier 7 minion. (60 left!)",
+   "text": "[x]Mission: Once this deals 40 damage, get a random   Tier 7 minion. (40 left!)",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -29029,7 +29029,7 @@
     "BACON_MISSION",
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Mission: Once this deals 60 damage, get two random   Tier 7 minions. (60 left!)",
+   "text": "[x]Mission: Once this deals 40 damage, get two random   Tier 7 minions. (40 left!)",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch"
@@ -29166,7 +29166,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "Whenever you cast a spell on this, give your Beasts +2/+2 this game (wherever they are).",
+   "text": "Whenever you cast a spell on this, give your Beasts +3/+3 this game (wherever they are).",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -29186,7 +29186,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "Whenever you cast a spell on this, give your Beasts +4/+4 this game (wherever they are).",
+   "text": "Whenever you cast a spell on this, give your Beasts +6/+6 this game (wherever they are).",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch",
@@ -29507,7 +29507,7 @@
    "id": "BG37_521",
    "name": "Sickly Ooze",
    "type": "MINION",
-   "tier": 3,
+   "tier": 4,
    "races": [
     "ABERRATION"
    ],
@@ -29527,7 +29527,7 @@
    "id": "BG37_521_G",
    "name": "Sickly Ooze",
    "type": "MINION",
-   "tier": 3,
+   "tier": 4,
    "races": [
     "ABERRATION"
    ],
@@ -29583,7 +29583,7 @@
    "id": "BG37_863",
    "name": "Greymist Infiltrator",
    "type": "MINION",
-   "tier": 3,
+   "tier": 4,
    "races": [
     "MURLOC"
    ],
@@ -29591,7 +29591,7 @@
     "BACON_MISSION",
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Mission: Once this takes 20 damage, get a Big Brann Play. (20 left!)",
+   "text": "[x]Mission: Once this deals 15 damage, get a Big Brann Play. (15 left!)",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -29604,7 +29604,7 @@
    "id": "BG37_863_G",
    "name": "Greymist Infiltrator",
    "type": "MINION",
-   "tier": 3,
+   "tier": 4,
    "races": [
     "MURLOC"
    ],
@@ -29612,7 +29612,7 @@
     "BACON_MISSION",
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Mission: Once this takes 20 damage, get two Big Brann Plays. (20 left!)",
+   "text": "[x]Mission: Once this deals 15 damage, get two Big Brann Plays. (15 left!)",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch"
@@ -29742,7 +29742,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Whenever a friendly Deathrattle minion dies, your Undead have +2 Attack this        game (wherever they are).",
+   "text": "[x]Whenever a friendly Deathrattle minion dies, your Undead have +3 Attack this        game (wherever they are).",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -29762,7 +29762,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Whenever a friendly Deathrattle minion dies, your Undead have +4 Attack this        game (wherever they are).",
+   "text": "[x]Whenever a friendly Deathrattle minion dies, your Undead have +6 Attack this        game (wherever they are).",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch"
@@ -29781,7 +29781,7 @@
    "mechanics": [
     "END_OF_TURN_TRIGGER"
    ],
-   "text": "[x]At the end of your turn, give your Elementals +3/+3. Repeat for each different Bonus Keyword in your warband.",
+   "text": "[x]At the end of your turn, give your Elementals +4/+3. Repeat for each different Bonus Keyword in your warband.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -29801,7 +29801,7 @@
    "mechanics": [
     "END_OF_TURN_TRIGGER"
    ],
-   "text": "[x]At the end of your turn, give your Elementals +3/+3 twice. Repeat for each different Bonus Keyword in your warband.",
+   "text": "[x]At the end of your turn, give your Elementals +4/+3 twice. Repeat for each different Bonus Keyword in your warband.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch"
@@ -29939,7 +29939,7 @@
     "MECHANICAL"
    ],
    "mechanics": [],
-   "text": "[x]When you sell this, get a Magnetic Satellite with this minion's Bonus Keywords and stats.",
+   "text": "[x]When you sell this, get 2 Magnetic Satellites with this minion's Bonus Keywords and stats.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -29956,7 +29956,7 @@
     "MECHANICAL"
    ],
    "mechanics": [],
-   "text": "[x]When you sell this, get 2 Magnetic Satellites with this minion's Bonus Keywords and stats.",
+   "text": "[x]When you sell this, get 2 Golden Magnetic Satellites with this minion's Bonus Keywords and stats.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -30305,9 +30305,9 @@
     "BEAST"
    ],
    "mechanics": [
-    "TRIGGER_VISUAL"
+    "AVENGE"
    ],
-   "text": "[x]Whenever another friendly Beast attacks, cast Goldrinn's Blessing.",
+   "text": "[x]Avenge (3): Cast Goldrinn's Blessing.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -30324,9 +30324,9 @@
     "BEAST"
    ],
    "mechanics": [
-    "TRIGGER_VISUAL"
+    "AVENGE"
    ],
-   "text": "[x]Whenever another friendly Beast attacks, cast Goldrinn's Blessing twice.",
+   "text": "[x]Avenge (3): Cast Goldrinn's Blessing twice.",
    "reasons": [
     "golden of a card played this patch",
     "seen in saved logs"
@@ -30526,7 +30526,7 @@
     "DRAGON"
    ],
    "mechanics": [],
-   "text": "Activate (3): Trigger all friendly end of turn effects.",
+   "text": "Activate (3): Trigger all your minions' end of turn effects.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -30543,7 +30543,7 @@
     "DRAGON"
    ],
    "mechanics": [],
-   "text": "Activate (3): Trigger all friendly end of turn effects twice.",
+   "text": "Activate (3): Trigger all your minions' end of turn effects twice.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -30637,7 +30637,7 @@
    "mechanics": [
     "KEYWORD_RESILIENT"
    ],
-   "text": "Resilient Activate (1): Give another Demon +15 Health and Resilient.",
+   "text": "Resilient Activate (1): Give another Demon +30 Health and Resilient.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -30656,7 +30656,7 @@
    "mechanics": [
     "KEYWORD_RESILIENT"
    ],
-   "text": "Resilient Activate (1): Give another Demon +30 Health and Resilient.",
+   "text": "Resilient Activate (1): Give another Demon +60 Health and Resilient.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -30746,7 +30746,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "Whenever this gains stats, also give the stats to your Deity.",
+   "text": "[x]Whenever this gains stats outside combat, also give the stats to your Deity.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -30765,7 +30765,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "Whenever this gains stats, also give double the stats to your Deity.",
+   "text": "[x]Whenever this gains stats outside combat, also give double the stats to your Deity.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -30816,7 +30816,7 @@
    "mechanics": [
     "AURA"
    ],
-   "text": "Has +4/+4 for each card you've discarded this game (wherever this is).",
+   "text": "Has +3/+3 for each card you've discarded this game (wherever this is).",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -30835,7 +30835,7 @@
    "mechanics": [
     "AURA"
    ],
-   "text": "Has +8/+8 for each card you've discarded this game (wherever this is).",
+   "text": "Has +6/+6 for each card you've discarded this game (wherever this is).",
    "reasons": [
     "golden of a card played this patch",
     "seen in saved logs"
@@ -30926,7 +30926,7 @@
     "ABERRATION"
    ],
    "mechanics": [],
-   "text": "[x]Activate (0): Discard all cards in your hand. Give your minions +5/+5 for each discarded.",
+   "text": "[x]Activate (0): Discard all cards in your hand. Give your minions +3/+3 for each discarded.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -30943,7 +30943,7 @@
     "ABERRATION"
    ],
    "mechanics": [],
-   "text": "[x]Activate (0): Discard all cards in your hand. Give your minions +10/+10 for each discarded.",
+   "text": "[x]Activate (0): Discard all cards in your hand. Give your minions +6/+6 for each discarded.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -30961,7 +30961,7 @@
    "mechanics": [
     "DEATHRATTLE"
    ],
-   "text": "[x]Deathrattle: Give your Deity +4/+4. (Improved by each card you've discarded this game!)",
+   "text": "[x]Deathrattle: Give your Deity +3/+3. (Improved by each card you've discarded this game!)",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -30980,7 +30980,7 @@
    "mechanics": [
     "DEATHRATTLE"
    ],
-   "text": "[x]Deathrattle: Give your Deity +8/+8. (Improved by each card you've discarded this game!)",
+   "text": "[x]Deathrattle: Give your Deity +6/+6. (Improved by each card you've discarded this game!)",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -31035,7 +31035,7 @@
    "mechanics": [
     "DEATHRATTLE"
    ],
-   "text": "Deathrattle: Give this minion's maximum stats to your Deity.",
+   "text": "Deathrattle: Give this minion's maximum Attack to your Deity.",
    "reasons": [
     "played this patch (Firestone card stats)"
    ],
@@ -31053,7 +31053,7 @@
    "mechanics": [
     "DEATHRATTLE"
    ],
-   "text": "Deathrattle: Give double this minion's maximum stats to your Deity.",
+   "text": "Deathrattle: Give double this minion's maximum Attack to your Deity.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -31254,7 +31254,7 @@
     "MURLOC"
    ],
    "mechanics": [],
-   "text": "[x]Activate (1): Discover a Tavern spell and get a 1/1 Murloc to teach that spell.",
+   "text": "[x]Activate (2): Discover a Tavern spell and get a 1/1 Murloc to teach that spell.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -31271,7 +31271,7 @@
     "MURLOC"
    ],
    "mechanics": [],
-   "text": "[x]Activate (1): Discover a Tavern spell and get a 1/1 Murloc to teach that spell, twice.",
+   "text": "[x]Activate (2): Discover a Tavern spell and get a 1/1 Murloc to teach that spell, twice.",
    "reasons": [
     "golden of a card played this patch",
     "seen in saved logs"
@@ -31592,7 +31592,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Whenever a friendly Deathrattle minion dies, your Tavern spells give an extra +1 Attack this game.",
+   "text": "[x]Whenever a friendly Deathrattle minion dies, your Tavern spells give an extra +2 Attack this game.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -31611,7 +31611,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]Whenever a friendly Deathrattle minion dies, your Tavern spells give an extra +2 Attack this game.",
+   "text": "[x]Whenever a friendly Deathrattle minion dies, your Tavern spells give an extra +4 Attack this game.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -31827,7 +31827,7 @@
    "tier": 3,
    "races": [],
    "mechanics": [],
-   "text": "Activate (2): Double the stats of your two lowest-Attack minions.",
+   "text": "Activate (3): Double the stats of your two lowest-Attack minions.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -31842,7 +31842,7 @@
    "tier": 3,
    "races": [],
    "mechanics": [],
-   "text": "Activate (2): Triple the stats of your two lowest-Attack minions.",
+   "text": "Activate (3): Triple the stats of your two lowest-Attack minions.",
    "reasons": [
     "golden of a card played this patch",
     "seen in saved logs"
@@ -32057,7 +32057,7 @@
    "tier": 3,
    "races": [],
    "mechanics": [],
-   "text": "[x]Activate (4): Discover a 2-Cost minion from the Minor Timewarp.",
+   "text": "[x]Activate (2): Discover a 2-Cost minion from the Minor Timewarp.",
    "reasons": [
     "played this patch (Firestone card stats)",
     "seen in saved logs"
@@ -32072,7 +32072,7 @@
    "tier": 3,
    "races": [],
    "mechanics": [],
-   "text": "[x]Activate (4): Discover two 2-Cost minions from the Minor Timewarp.",
+   "text": "[x]Activate (2): Discover two 2-Cost minions from the Minor Timewarp.",
    "reasons": [
     "golden of a card played this patch"
    ],
@@ -33252,7 +33252,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]After you discard a card, Pass a plain copy of it. (Once per turn.)",
+   "text": "[x]After you discard a non- Timewarped card, Pass a plain copy of it. (Once per turn.)",
    "reasons": [
     "tavern pool minion",
     "seen in saved logs"
@@ -33271,7 +33271,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]After you discard a card, Pass a plain copy of it. (Twice per turn.)",
+   "text": "[x]After you discard a non- Timewarped card, Pass a plain copy of it. (Twice per turn.)",
    "reasons": [
     "golden of a tavern pool minion"
    ],
@@ -33590,7 +33590,7 @@
    "mechanics": [
     "DEATHRATTLE"
    ],
-   "text": "[x]Deathrattle: Your Beasts have +5/+5 this game (wherever they are).",
+   "text": "[x]Deathrattle: Your Beasts have +6/+6 this game (wherever they are).",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -33666,7 +33666,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]After you trigger a Battlecry, give your Dragons +2/+2.",
+   "text": "[x]After you trigger a Battlecry, give your Dragons +3/+3.",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -33700,7 +33700,7 @@
    "id": "BGS_078",
    "name": "Monstrous Macaw",
    "type": "MINION",
-   "tier": 3,
+   "tier": 4,
    "races": [
     "BEAST"
    ],
@@ -34243,7 +34243,7 @@
    "mechanics": [
     "AURA"
    ],
-   "text": "[x]Has +3/+2 for each other Ancestral Automaton you've summoned this game (wherever this is).",
+   "text": "[x]Has +4/+2 for each other Ancestral Automaton you've summoned this game (wherever this is).",
    "reasons": [
     "tavern pool minion",
     "played this patch (Firestone card stats)",
@@ -34263,7 +34263,7 @@
    "mechanics": [
     "AURA"
    ],
-   "text": "[x]Has +6/+4 for each other Ancestral Automaton you've summoned this game (wherever this is).",
+   "text": "[x]Has +8/+4 for each other Ancestral Automaton you've summoned this game (wherever this is).",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch",
@@ -36614,7 +36614,7 @@
    "mechanics": [
     "DEATHRATTLE"
    ],
-   "text": "[x]Deathrattle: Your Beasts have +10/+10 this game (wherever they are).",
+   "text": "[x]Deathrattle: Your Beasts have +12/+12 this game (wherever they are).",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch"
@@ -36728,7 +36728,7 @@
    "mechanics": [
     "TRIGGER_VISUAL"
    ],
-   "text": "[x]After you trigger a Battlecry, give your Dragons +4/+4.",
+   "text": "[x]After you trigger a Battlecry, give your Dragons +6/+6.",
    "reasons": [
     "golden of a tavern pool minion",
     "golden of a card played this patch"
@@ -36760,7 +36760,7 @@
    "id": "TB_BaconUps_135",
    "name": "Monstrous Macaw",
    "type": "MINION",
-   "tier": 3,
+   "tier": 4,
    "races": [
     "BEAST"
    ],

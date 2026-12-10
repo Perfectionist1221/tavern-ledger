@@ -92,9 +92,10 @@ pub fn apply_season_15_card_rules(card_id: &str, minion: &mut Minion) {
         "BGS_018" | "TB_BaconUps_085" => {
             minion.deathrattle = Some(Deathrattle {
                 count: 0,
+                // 37.2.2: +6/+6 (golden +12/+12); 37.2 had +5/+5 (+10/+10).
                 friendly_effect: Some(FriendlyDeathrattle::BuffBeastsThisCombat {
-                    attack: 5 * u16::from(copies.get()),
-                    health: 5 * u16::from(copies.get()),
+                    attack: 6 * u16::from(copies.get()),
+                    health: 6 * u16::from(copies.get()),
                 }),
                 ..Deathrattle::default()
             });
@@ -143,7 +144,8 @@ pub fn apply_season_15_card_rules(card_id: &str, minion: &mut Minion) {
             });
         }
         "BG35_602" | "BG35_602_G" => {
-            let step = 2 * u16::from(copies.get());
+            // 37.2.2: +3 Attack (golden +6); 37.2 had +2 (+4).
+            let step = 3 * u16::from(copies.get());
             let bonus = match minion.on_summon {
                 Some(OnSummonEffect::LurkingLeviathan {
                     bonus,
@@ -154,10 +156,10 @@ pub fn apply_season_15_card_rules(card_id: &str, minion: &mut Minion) {
             minion.on_summon = Some(OnSummonEffect::LurkingLeviathan { bonus, step });
         }
         "BG30_129" | "BG30_129_G" => {
-            let bonus = 2 * u16::from(copies.get());
+            // 37.2.2: +3/+2 (golden +6/+4); 37.2 had +2/+2 (+4/+4).
             minion.on_excess_summon = Some(OnExcessSummonEffect::BuffWarband {
-                attack: bonus,
-                health: bonus,
+                attack: 3 * u16::from(copies.get()),
+                health: 2 * u16::from(copies.get()),
             });
         }
         "BG30_124" | "BG30_124_G" => {
@@ -218,7 +220,8 @@ pub fn apply_season_15_card_rules(card_id: &str, minion: &mut Minion) {
         "BG37_042" | "BG37_042_G" if minion.combat_mission.is_none() => {
             minion.combat_mission = Some(CombatMission {
                 event: CombatMissionEvent::FriendlyDeath,
-                remaining: 18,
+                // 37.2.2: 15 friendly deaths (was 18).
+                remaining: 15,
                 reward: CombatMissionReward::ImproveUndeadAttack {
                     attack: 10 * u16::from(copies.get()),
                 },
@@ -226,15 +229,17 @@ pub fn apply_season_15_card_rules(card_id: &str, minion: &mut Minion) {
         }
         "BG37_863" | "BG37_863_G" if minion.combat_mission.is_none() => {
             minion.combat_mission = Some(CombatMission {
-                event: CombatMissionEvent::DamageTaken,
-                remaining: 20,
+                // 37.2.2: "once this deals 15 damage" (was "takes 20 damage").
+                event: CombatMissionEvent::DamageDealt,
+                remaining: 15,
                 reward: CombatMissionReward::GainHandCards { count: copies },
             });
         }
         "BG37_324" | "BG37_324_G" if minion.combat_mission.is_none() => {
             minion.combat_mission = Some(CombatMission {
                 event: CombatMissionEvent::DamageDealt,
-                remaining: 60,
+                // 37.2.2: 40 damage (was 60).
+                remaining: 40,
                 reward: CombatMissionReward::GainHandCards { count: copies },
             });
         }
@@ -255,11 +260,15 @@ pub fn apply_season_15_card_rules(card_id: &str, minion: &mut Minion) {
         "BG37_014" | "BG37_014_G" => {
             minion.deathrattle = Some(Deathrattle {
                 count: 0,
-                // bgsim patch: +2/+2 more per Elemental played (20261206-201425_game13 round 12:
-                // 43 played, the Deathrattle gave +88/+88; PATCHES.md).
+                // bgsim patch: the printed buff again per Elemental played (37.2, +2/+2:
+                // 20261206-201425_game13 round 12, 43 played, the Deathrattle gave +88/+88;
+                // PATCHES.md). 37.2.2 prints +3/+2; that each Elemental still adds the printed
+                // buff is an assumption (coverage/questions.md).
                 friendly_effect: Some(FriendlyDeathrattle::BuffElementalsByPlayed {
-                    base: 2 * u16::from(copies.get()),
-                    per_elemental: 2 * u16::from(copies.get()),
+                    base: 3 * u16::from(copies.get()),
+                    per_elemental: 3 * u16::from(copies.get()),
+                    base_health: 2 * u16::from(copies.get()),
+                    per_elemental_health: 2 * u16::from(copies.get()),
                 }),
                 ..Deathrattle::default()
             });
@@ -284,9 +293,11 @@ pub fn apply_season_15_card_rules(card_id: &str, minion: &mut Minion) {
         "BG37_Giant_528" | "BG37_Giant_528_G" => {
             minion.deathrattle = Some(Deathrattle {
                 count: 0,
+                // 37.2.2: +3/+3 (golden +6/+6), was +4/+4 (+8/+8). That each discard still adds
+                // the printed buff is an assumption (coverage/questions.md).
                 friendly_effect: Some(FriendlyDeathrattle::BuffDeityByDiscards {
-                    base: 4 * u16::from(copies.get()),
-                    per_discard: 4 * u16::from(copies.get()),
+                    base: 3 * u16::from(copies.get()),
+                    per_discard: 3 * u16::from(copies.get()),
                 }),
                 ..Deathrattle::default()
             });
@@ -299,8 +310,9 @@ pub fn apply_season_15_card_rules(card_id: &str, minion: &mut Minion) {
         }
         "BG37_876" | "BG37_876_G" => {
             minion.on_friendly_death =
+                // 37.2.2: +3 Attack (golden +6); was +2 (+4).
                 Some(OnFriendlyDeathEffect::ImproveUndeadAttackOnDeathrattle {
-                    attack: 2 * u16::from(copies.get()),
+                    attack: 3 * u16::from(copies.get()),
                 });
         }
         "BG37_181" | "BG37_181_G" => {
@@ -333,7 +345,8 @@ pub fn apply_season_15_card_rules(card_id: &str, minion: &mut Minion) {
         "BG37_Giant_531" | "BG37_Giant_531_G" => {
             minion.deathrattle = Some(Deathrattle {
                 count: 0,
-                friendly_effect: Some(FriendlyDeathrattle::GiveMaxStatsToDeity {
+                // 37.2.2: "this minion's maximum Attack" (was "maximum stats").
+                friendly_effect: Some(FriendlyDeathrattle::GiveMaxAttackToDeity {
                     multiplier: copies,
                 }),
                 ..Deathrattle::default()
@@ -359,10 +372,8 @@ pub fn apply_season_15_card_rules(card_id: &str, minion: &mut Minion) {
                 ..Deathrattle::default()
             });
         }
-        "BG37_Giant_521" | "BG37_Giant_521_G" => {
-            minion.on_ally_stat_gain =
-                Some(OnAllyStatGainEffect::SelfStatsToDeity { multiplier: copies });
-        }
+        // 37.2.2: Timewarped Soldier (BG37_Giant_521) gives its stat gains to the Deity only
+        // "outside combat"; it no longer has a combat rule (it had SelfStatsToDeity).
         "BG37_Giant_534" | "BG37_Giant_534_G" => {
             minion.start_of_combat_rule =
                 Some(StartOfCombatRule::GainDeityStats { multiplier: copies });
@@ -373,12 +384,17 @@ pub fn apply_season_15_card_rules(card_id: &str, minion: &mut Minion) {
             }
             minion.on_attacked = Some(OnAttackedEffect::ShieldOther { count: copies });
         }
+        // 37.2.2: "Avenge (3): Cast Goldrinn's Blessing" (golden: twice); it was "whenever another
+        // friendly Beast attacks".
         "BG37_Giant_303" | "BG37_Giant_303_G" => {
-            minion.on_friendly_attack =
-                Some(OnFriendlyAttackEffect::CastGoldrinnBlessing { count: copies });
+            minion.avenge = Some(Avenge {
+                deaths: NonZeroU8::new(3).unwrap(),
+                effect: AvengeEffect::CastGoldrinnBlessing { count: copies },
+            });
         }
         "BG37_039" | "BG37_039_G" => {
-            let bonus = 10 * u16::from(copies.get());
+            // 37.2.2: +12/+12 (golden +24/+24); was +10/+10 (+20/+20).
+            let bonus = 12 * u16::from(copies.get());
             minion.on_excess_summon = Some(OnExcessSummonEffect::BuffHighestHealthAlly {
                 attack: bonus,
                 health: bonus,
@@ -386,7 +402,8 @@ pub fn apply_season_15_card_rules(card_id: &str, minion: &mut Minion) {
         }
         "BG37_034" | "BG37_034_G" => {
             minion.on_bonus_keyword_gained =
-                Some(OnBonusKeywordGainedEffect::PlayWarbandBloodGems {
+                // 37.2.2: "on your other minions" (was "on all your minions").
+                Some(OnBonusKeywordGainedEffect::PlayOtherMinionsBloodGems {
                     count: NonZeroU8::new(2 * copies.get()).unwrap(),
                 });
         }
@@ -505,8 +522,6 @@ pub fn has_season_15_combat_rule(card_id: &str) -> bool {
             | "BG37_Giant_531_G"
             | "BG37_051"
             | "BG37_051_G"
-            | "BG37_Giant_521"
-            | "BG37_Giant_521_G"
             | "BG37_Giant_534"
             | "BG37_Giant_534_G"
             // bgsim patch: Timewarped Phalanx's Deathrattle is set in apply_season_15_card_rules.
@@ -959,6 +974,8 @@ pub enum OnBonusKeywordGainedEffect {
     BuffWarband { attack: u16, health: u16 },
     BuffSelf { attack: u16, health: u16 },
     PlayWarbandBloodGems { count: NonZeroU8 },
+    /// Voidtouched Geopriestess since 37.2.2: Blood Gems on every friendly minion but itself.
+    PlayOtherMinionsBloodGems { count: NonZeroU8 },
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq)]
@@ -1208,7 +1225,9 @@ pub enum StartOfCombatRule {
     BuffSelfIfFourTribes {
         multiplier: NonZeroU8,
     },
-    BeastCombatAttackAura {
+    /// Humming Bird: "for the rest of this combat, your minions have +N Attack" (37.2.2; before
+    /// that only Beasts, `BeastCombatAttackAura`).
+    MinionCombatAttackAura {
         attack: u16,
     },
     BuffRandomTribeAndShield {
@@ -1705,6 +1724,10 @@ pub enum AvengeEffect {
         attack: u16,
         health: u16,
     },
+    /// Timewarped Cage Gnawer since 37.2.2: cast Goldrinn's Blessing `count` times.
+    CastGoldrinnBlessing {
+        count: NonZeroU8,
+    },
     /// Lichling Hoarder: add `count` plain copy of a starting warband minion to hand.
     GainStartingCopy {
         count: NonZeroU8,
@@ -1843,7 +1866,8 @@ pub enum FriendlyDeathrattle {
         base: u16,
         per_discard: u16,
     },
-    GiveMaxStatsToDeity {
+    /// Timewarped Spawn of N'Zoth since 37.2.2: its Attack only (it was both stats).
+    GiveMaxAttackToDeity {
         multiplier: NonZeroU8,
     },
     SummonTentaclesWithOwnAttack {
@@ -1854,9 +1878,13 @@ pub enum FriendlyDeathrattle {
         attack: u16,
         health: u16,
     },
+    /// Land Upheaver. `base`/`per_elemental` are the Attack; the Health has its own pair since
+    /// 37.2.2 (+3/+2).
     BuffElementalsByPlayed {
         base: u16,
         per_elemental: u16,
+        base_health: u16,
+        per_elemental_health: u16,
     },
     SummonBeastByTavernSpells {
         base: u16,
@@ -2488,6 +2516,10 @@ pub struct Warband {
     pub eternal_knight_bonus: (i32, i32),
     #[serde(default)]
     pub beast_aura: (i32, i32),
+    /// Attack every minion summoned in this combat gets (Humming Bird's aura, already applied to
+    /// the board of a first-attack snapshot).
+    #[serde(default)]
+    pub minion_aura_attack: i32,
     #[serde(default)]
     pub whelp_bonus: (i32, i32),
     #[serde(default)]
@@ -2521,6 +2553,10 @@ pub struct DuoWarband {
     /// already in the fight when the scenario begins; 0 for a board that has not fought.
     #[serde(default)]
     pub next_attacker: u8,
+    /// bgsim patch: the minions in hand whose card is known (for effects that summon from the hand
+    /// or act from it at Start of Combat).
+    #[serde(default)]
+    pub hand: Vec<Minion>,
 }
 
 #[derive(Clone, Debug, Deserialize)]

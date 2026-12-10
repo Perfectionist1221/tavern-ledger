@@ -1277,10 +1277,11 @@ fn side_persistent_beast_aura(side: Option<&SideSnapshot>) -> (i32, i32) {
     (atk, hp)
 }
 
-fn side_beast_aura_first_attack(side: Option<&SideSnapshot>) -> (i32, i32) {
-    let (base_atk, base_hp) = side_persistent_beast_aura(side);
+/// Humming Bird's aura on a board captured at the first attack: the Attack minions summoned later
+/// in this combat get (37.2.2: all minions, before that only Beasts).
+fn side_minion_aura_first_attack(side: Option<&SideSnapshot>) -> i32 {
     let Some(side) = side else {
-        return (base_atk, base_hp);
+        return 0;
     };
     let mut atk: i32 = side
         .player
@@ -1316,7 +1317,7 @@ fn side_beast_aura_first_attack(side: Option<&SideSnapshot>) -> (i32, i32) {
             .max()
             .unwrap_or(0);
     }
-    (base_atk.saturating_add(atk), base_hp)
+    atk
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -1424,10 +1425,11 @@ fn build_warband(
                     i32::try_from(h).unwrap_or(i32::MAX),
                 )
             }),
-        beast_aura: if start_mode == StartMode::FirstAttackSnapshot {
-            side_beast_aura_first_attack(side_snap)
+        beast_aura: side_persistent_beast_aura(side_snap),
+        minion_aura_attack: if start_mode == StartMode::FirstAttackSnapshot {
+            side_minion_aura_first_attack(side_snap)
         } else {
-            side_persistent_beast_aura(side_snap)
+            0
         },
         whelp_bonus: side_snap
             .and_then(|s| s.burgeoning_whelp_bonus())
@@ -2466,7 +2468,8 @@ fn reconstruct_start_carryover(
                 Some("BG30_MagicItem_303") => {
                     let prior = warband.automaton_count.saturating_add(automaton_extra);
                     automaton_extra = automaton_extra.saturating_add(1);
-                    let atk = i32::try_from(prior.saturating_mul(3)).unwrap_or(i32::MAX);
+                    // 37.2.2: +4/+2 for each other Automaton (was +3/+2).
+                    let atk = i32::try_from(prior.saturating_mul(4)).unwrap_or(i32::MAX);
                     let hp = i32::try_from(prior.saturating_mul(2)).unwrap_or(i32::MAX);
                     warband
                         .space_queue
@@ -2677,8 +2680,8 @@ fn combat_effects_active(effects: &CombatEffects) -> bool {
 }
 
 fn has_non_duo_warband_features(warband: &Warband) -> bool {
+    // bgsim patch: the hand is carried over (see `DuoWarband::hand`)
     warband.deity.is_some()
-        || !warband.hand.is_empty()
         || !warband.soul_fermenter_minions.is_empty()
         || !warband.pre_dead_aberrations.is_empty()
         || !warband.saved_units.is_empty()
@@ -2697,6 +2700,7 @@ fn has_non_duo_warband_features(warband: &Warband) -> bool {
         || warband.volumizer_bonus != (0, 0)
         || warband.eternal_knight_bonus != (0, 0)
         || warband.beast_aura != (0, 0)
+        || warband.minion_aura_attack != 0
         || warband.whelp_bonus != (0, 0)
         || combat_effects_active(&warband.effects)
 }
@@ -2714,7 +2718,7 @@ fn to_duo_warband(
             card_id: None,
             name: "Duos wave carryover".into(),
             carrier: None,
-            detail: "DuoScenario does not yet carry over hero powers, trinkets, hand, deity, or scaling counters beyond Blood Gems and Undead Attack".into(),
+            detail: "DuoScenario does not yet carry over hero powers, trinkets, deity, or scaling counters beyond Blood Gems and Undead Attack".into(),
             count: 1,
         });
     }
@@ -2723,6 +2727,10 @@ fn to_duo_warband(
             minion.start_of_combat = None;
             minion.start_of_combat_rule = None;
         }
+        // bgsim patch: ... and so have the Start of Combat effects of the cards in hand
+        for minion in &mut warband.hand {
+            minion.in_hand_soc = None;
+        }
     }
     DuoWarband {
         tavern_tier: warband.tavern_tier,
@@ -2730,6 +2738,7 @@ fn to_duo_warband(
         blood_gem: warband.blood_gem,
         undead_attack_bonus: warband.undead_attack_bonus,
         next_attacker: 0,
+        hand: warband.hand,
     }
 }
 
@@ -2801,18 +2810,49 @@ fn decode_duos_wave_side(
 
 /// bgsim patch: one side of the table (see `Tracker::capture_table`) as a Duos warband: the minions
 /// as they are now. `clear_soc`: their Start of Combat effects have already run (a board that stays
-/// on while a partner of the other side comes on).
+/// on while a partner of the other side comes on). The known cards in hand come along. Also returned:
+/// what makes the odds of this side a rough guide only, as card ids (or a name): effects the single
+/// fight reports as unsupported from the snapshot (a card that needs the hidden hand, a counter the
+/// log does not give). A deity, which a Duos scenario leaves out, is not among them: half of the
+/// lines of the archived games would carry it, and they were no more often wrong than the rest.
 pub fn duo_warband_from_table(
     combat: &Combat,
     side: CombatSide,
     cards: &[Card],
     clear_soc: bool,
-) -> Result<DuoWarband> {
+) -> Result<(DuoWarband, Vec<String>)> {
     let mut warnings = Vec::new();
     let (mut absent, mut unmodeled) = (0, 0);
-    let warband =
+    let mut warband =
         decode_duos_wave_side(combat, side, cards, &mut warnings, &mut absent, &mut unmodeled)?;
-    Ok(to_duo_warband(warband, clear_soc, side, &mut Vec::new()))
+    let mut unsure: Vec<String> = Vec::new();
+    if let Some(snapshot) = combat.snapshot.as_deref() {
+        let (state, fighter) = match side {
+            CombatSide::Friendly => (&snapshot.friendly, combat.setup.friendly),
+            CombatSide::Opposing => (&snapshot.opposing, combat.setup.opposing),
+        };
+        let fighter = resolve_fighter(fighter, true);
+        let (hand, _) = hand_minions(state, cards, fighter, warband.effects.season_15);
+        warband.hand = hand;
+        // on a copy: only what it reports is wanted here
+        let mut reported = Vec::new();
+        apply_side_snapshot_common(
+            state,
+            cards,
+            side,
+            fighter,
+            &mut warband.clone(),
+            StartMode::FirstAttackSnapshot,
+            &mut reported,
+        );
+        for effect in reported {
+            let label = effect.card_id.unwrap_or(effect.name);
+            if !unsure.contains(&label) {
+                unsure.push(label);
+            }
+        }
+    }
+    Ok((to_duo_warband(warband, clear_soc, side, &mut Vec::new()), unsure))
 }
 
 pub fn estimate_duos(
@@ -2940,6 +2980,7 @@ pub fn estimate_duos(
             blood_gem: fighter.blood_gem.unwrap_or_default(),
             undead_attack_bonus: fighter.undead_attack_bonus.unwrap_or_default(),
             next_attacker: 0,
+            hand: Vec::new(),
         }
     } else {
         unsupported_effects.push(UnsupportedEffect {
@@ -2957,6 +2998,7 @@ pub fn estimate_duos(
             blood_gem: Default::default(),
             undead_attack_bonus: 0,
             next_attacker: 0,
+            hand: Vec::new(),
         }
     };
 
@@ -3009,6 +3051,7 @@ pub fn estimate_duos(
             blood_gem: Default::default(),
             undead_attack_bonus: 0,
             next_attacker: 0,
+            hand: Vec::new(),
         }
     };
 

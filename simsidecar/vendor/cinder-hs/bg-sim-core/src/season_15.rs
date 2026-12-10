@@ -1,6 +1,9 @@
 //! Base values and rotation changes published in Blizzard's 37.2 preview.
 //!
 //! https://hearthstone.blizzard.com/en-us/news/24316976/
+//!
+//! bgsim patch: the values changed again by the 37.2.2 balance patch (2026-12-10) are the
+//! patched ones (PATCHES.md); Leyline Surfacer and Air Baller came back to the pool.
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct CardChanges {
@@ -40,7 +43,7 @@ pub fn card_changes(card_id: &str, golden: bool) -> CardChanges {
         "BG28_814" => (None, None, None, Some(2)), // Echoing Roar
         "BG30_129" => (Some(6), None, None, None), // Catacomb Crasher
         "BG31_149" => (None, None, Some(2), None), // Bubble Gunner
-        "BG32_235" => (Some(3), Some(2), Some(4), None), // Surfing Sylvar
+        "BG32_235" => (Some(3), Some(3), Some(5), None), // Surfing Sylvar (37.2.2: 3/5)
         "BG32_237" => (Some(3), Some(4), Some(5), None), // Intrepid Botanist
         "BG32_821" => (Some(6), Some(8), Some(7), None), // Felfire Conjurer
         "BG32_860" => (Some(2), Some(3), Some(3), None), // Shoalfin Mystic
@@ -50,13 +53,13 @@ pub fn card_changes(card_id: &str, golden: bool) -> CardChanges {
         "BG33_817" => (Some(4), None, None, None),    // Sanctify
         "BG33_826" => (Some(6), Some(6), Some(6), None), // Wizened Captain
         "BG33_893" => (None, None, Some(7), None),    // Primitive Painter
-        "BG34_Giant_362" => (None, Some(12), Some(12), Some(1)), // Timewarped Goldrinn
-        "BG35_602" => (None, None, Some(8), None),    // Lurking Leviathan
+        "BG34_Giant_362" => (None, Some(12), Some(12), Some(2)), // Timewarped Goldrinn (37.2.2: cost 2)
+        "BG35_602" => (None, None, Some(9), None),    // Lurking Leviathan (37.2.2: 9 Health)
         "BG36_344" => (None, Some(8), Some(8), None), // Hooktusk, Master Marauder
-        "BG36_762" => (None, Some(5), Some(8), None), // Devilish Distractor
+        "BG36_762" => (None, Some(4), Some(8), None), // Devilish Distractor (37.2.2: 4 Attack)
         "BG36_854" => (Some(4), Some(4), None, None), // Rescue Bot
-        "BGS_018" => (Some(6), Some(5), Some(5), None), // Goldrinn
-        "BGS_078" => (Some(3), Some(4), Some(3), None), // Monstrous Macaw
+        "BGS_018" => (Some(6), Some(6), Some(6), None), // Goldrinn (37.2.2: 6/6)
+        "BGS_078" => (Some(4), Some(4), Some(3), None), // Monstrous Macaw (37.2.2: Tier 4)
         "BG_BOT_911" => (Some(2), None, None, None),  // Annoy-o-Module
         _ => return CardChanges::default(),
     };
@@ -76,7 +79,7 @@ pub fn returns_to_pool(card_id: &str) -> bool {
     RETURNING.binary_search(&card_id).is_ok()
 }
 
-const REMOVED: [&str; 117] = [
+const REMOVED: [&str; 115] = [
     "BG21_004",   // Insatiable Ur'zul
     "BG23_357",   // Mind Muck
     "BG25_008",   // Eternal Knight
@@ -126,7 +129,6 @@ const REMOVED: [&str; 117] = [
     "BG34_689",   // Blood Gem Barrage
     "BG35_123",   // Cataclysmic Harbinger
     "BG35_342",   // Falling Sky Golem
-    "BG35_881",   // Leyline Surfacer
     "BG35_882",   // Firelands Fugitive
     "BG36_101",   // Unwilling Slacker
     "BG36_102",   // De-volition-ist
@@ -137,7 +139,6 @@ const REMOVED: [&str; 117] = [
     "BG36_114",   // Parasitic Fleshling
     "BG36_115",   // Nightmare Corroder
     "BG36_180",   // Living Prison
-    "BG36_181",   // Air Baller
     "BG36_200",   // Flittering Bat
     "BG36_201",   // Lurking Lionfish
     "BG36_202",   // Tasty Lobster
@@ -196,7 +197,7 @@ const REMOVED: [&str; 117] = [
     "BGS_116",    // Refreshing Anomaly
 ];
 
-const RETURNING: [&str; 43] = [
+const RETURNING: [&str; 45] = [
     "BG19_010",      // Sewer Rat
     "BG22_402",      // Mantid Queen
     "BG23_016",      // Reef Explorer
@@ -233,6 +234,8 @@ const RETURNING: [&str; 43] = [
     "BG35_431",      // Earthsong Shaman
     "BG35_432",      // Bristleback Bully
     "BG35_433",      // Redtusk Thornraiser
+    "BG35_881",      // Leyline Surfacer (37.2.2)
+    "BG36_181",      // Air Baller (37.2.2)
     "BGS_012",       // Kangor's Apprentice
     "BGS_071",       // Deflect-o-Bot
     "BGS_078",       // Monstrous Macaw

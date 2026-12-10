@@ -68,7 +68,6 @@ fn keyword_only_cards_carry_their_keywords() {
         ("TB_BaconUps_251", vec![Venomous]),
         // Keywords of cards tested below.
         ("BG34_Giant_102_G", vec![Windfury]),
-        ("BG34_Giant_110_G", vec![DivineShield]),
         ("BG34_Giant_331_G", vec![Taunt]),
         ("BG36_113_G", vec![Taunt, Reborn]),
         ("BG36_360_Gt4", vec![DivineShield]),
@@ -98,14 +97,14 @@ fn dark_paradox_golden_shield_takes_four_hits() {
 
 #[test]
 fn undead_attack_for_the_game_plaguerunner_and_caretaker() {
-    // Plaguerunner golden (BG34_690_G): Undead +4 Attack this game, wherever they are: the Undead
+    // Plaguerunner golden (BG34_690_G): Undead +6 Attack this game (37.2.2; +4 before), wherever they are: the Undead
     // on the board and a Chicken summoned later (Foul Egg: a 3/3 Undead Beast).
     let s = fight(side(vec![m("BG34_690_G").stats(1, 1).kw("TAUNT"), m("BG26_RLK_833").stats(1, 1), v("UNDEAD", 0, 500), v("NONE", 0, 500)]), wall(5));
     let all = steps(&s, 0);
     let step = after_our_death(&all, 0).unwrap();
-    assert_eq!(our_stats(&step, &[2, 3]), [(4, 500), (0, 500)], "BG34_690_G");
+    assert_eq!(our_stats(&step, &[2, 3]), [(6, 500), (0, 500)], "BG34_690_G");
     let step = after_our_death(&all, 1).unwrap_or_else(|| panic!("the egg never died:\n{}", story(&all)));
-    assert_eq!(summoned(&step.friendly), [(7, 3)], "BG34_690_G: the Chicken");
+    assert_eq!(summoned(&step.friendly), [(9, 3)], "BG34_690_G: the Chicken");
     // Timewarped Caretaker golden (BG34_Giant_618_G): ten 1/1 Skeletons; 6 fit next to the marker,
     // the 4 that don't fit give the Undead +4 Attack (the Skeletons on the board too).
     let step = first_death(vec![m("BG34_Giant_618_G").stats(1, 1).kw("TAUNT"), v("UNDEAD", 0, 500)], 5);
@@ -115,13 +114,13 @@ fn undead_attack_for_the_game_plaguerunner_and_caretaker() {
 
 #[test]
 fn goldrinn_golden_buffs_beasts_wherever_they_are() {
-    // TB_BaconUps_085: "Your Beasts have +10/+10 this game (wherever they are)": the Beast on the
+    // TB_BaconUps_085: "Your Beasts have +12/+12 this game (wherever they are)" (37.2.2; +10/+10 before): the Beast on the
     // board, not the others, and the Chicken (Undead Beast, 3/3) summoned later.
     let s = fight(side(vec![m("TB_BaconUps_085").stats(1, 1).kw("TAUNT"), m("BG26_RLK_833").stats(1, 1), v("BEAST", 0, 500), v("NONE", 0, 500)]), wall(5));
     let all = steps(&s, 0);
-    assert_eq!(our_stats(&after_our_death(&all, 0).unwrap(), &[2, 3]), [(10, 510), (0, 500)]);
+    assert_eq!(our_stats(&after_our_death(&all, 0).unwrap(), &[2, 3]), [(12, 512), (0, 500)]);
     let step = after_our_death(&all, 1).unwrap_or_else(|| panic!("the egg never died:\n{}", story(&all)));
-    assert_eq!(summoned(&step.friendly), [(13, 13)], "TB_BaconUps_085: the Chicken");
+    assert_eq!(summoned(&step.friendly), [(15, 15)], "TB_BaconUps_085: the Chicken");
 }
 
 #[test]
@@ -346,11 +345,11 @@ fn sanlayn_scribe_golden_grows_when_a_scribe_dies() {
 
 #[test]
 fn crypt_crawler_golden_mission() {
-    // BG37_042_G: once 18 friendly minions die, your Undead have +20 Attack this game.
+    // BG37_042_G: once 15 friendly minions die (37.2.2; 18 before), your Undead have +20 Attack this game.
     let s = fight(side(vec![v("NONE", 0, 1).kw("TAUNT"), m("BG37_042_G").stats(0, 500), v("UNDEAD", 0, 50), v("NONE", 0, 50)]), wall(5));
     let mission = s.friendly.minions[1].combat_mission;
-    assert_eq!(mission, Some(CombatMission { event: CombatMissionEvent::FriendlyDeath, remaining: 18, reward: CombatMissionReward::ImproveUndeadAttack { attack: 20 } }), "BG37_042_G");
-    // With one death left the reward comes with the first death (18 deaths do not fit in a test
+    assert_eq!(mission, Some(CombatMission { event: CombatMissionEvent::FriendlyDeath, remaining: 15, reward: CombatMissionReward::ImproveUndeadAttack { attack: 20 } }), "BG37_042_G");
+    // With one death left the reward comes with the first death (15 deaths do not fit in a test
     // fight): the Undead +20, the other minion nothing.
     let mut s = s;
     s.friendly.minions[1].combat_mission.as_mut().unwrap().remaining = 1;
@@ -362,20 +361,22 @@ fn crypt_crawler_golden_mission() {
 #[test]
 fn deity_buffs_from_golden_cards() {
     // The Deity (10/10, one Aberration death left) awakens when an Aberration dies.
-    // The Shadow of Doubt golden (BG36_109_G): each card added to the hand gives it +8/+10 (Rescue
+    // The Shadow of Doubt golden (BG36_109_G): each card added to the hand gives it +10/+10 (37.2.2; +8/+10 before) (Rescue
     // Bot dies first and gets one card).
     let s = with_deity(vec![m("BG36_854").stats(1, 1), v("ABERRATION", 1, 1).kw("TAUNT"), m("BG36_109_G").stats(10, 500)], 5, yshaarj(1));
-    assert_eq!(awakened_deity(&s), (18, 20), "BG36_109_G");
+    assert_eq!(awakened_deity(&s), (20, 20), "BG36_109_G");
     // Drifting Sacrifice golden (BG36_113_G): an Aberration; Deathrattle: Deity +4/+2.
     let s = with_deity(vec![m("BG36_113_G").stats(1, 1), v("NONE", 0, 500)], 5, yshaarj(1));
     assert_eq!(awakened_deity(&s), (14, 12), "BG36_113_G");
-    // Timewarped Soldier golden (BG37_Giant_521_G): whenever it gains stats, the Deity gets double
-    // (Lost Spirit: +1 Attack).
+    // Timewarped Soldier golden (BG37_Giant_521_G), 37.2.2: "Whenever this gains stats outside
+    // combat, also give double the stats to your Deity": in combat the Deity gets nothing (before,
+    // Lost Spirit's +1 Attack gave it +2).
     let s = with_deity(vec![m("BG26_GIL_513").stats(1, 1), v("ABERRATION", 1, 1).kw("TAUNT"), m("BG37_Giant_521_G").stats(0, 500)], 5, yshaarj(1));
-    assert_eq!(awakened_deity(&s), (12, 10), "BG37_Giant_521_G");
-    // Timewarped Converter golden (BG37_Giant_528_G, an Aberration): Deathrattle: Deity +8/+8.
+    assert_eq!(awakened_deity(&s), (10, 10), "BG37_Giant_521_G");
+    // Timewarped Converter golden (BG37_Giant_528_G, an Aberration): Deathrattle: Deity +6/+6
+    // (37.2.2; +8/+8 before).
     let s = with_deity(vec![m("BG37_Giant_528_G").stats(1, 1).kw("TAUNT"), v("NONE", 0, 500)], 10, yshaarj(1));
-    assert_eq!(awakened_deity(&s), (18, 18), "BG37_Giant_528_G");
+    assert_eq!(awakened_deity(&s), (16, 16), "BG37_Giant_528_G");
     // C'Thrax Wrecker golden (BGDUO_701_G, an Aberration): Rally and Deathrattle: Deity +8/+8 each.
     let s = with_deity(vec![m("BGDUO_701_G").stats(1, 1), v("NONE", 0, 500)], 5, yshaarj(1));
     assert_eq!(awakened_deity(&s), (26, 26), "BGDUO_701_G");

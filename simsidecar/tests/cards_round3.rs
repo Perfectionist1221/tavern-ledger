@@ -282,7 +282,10 @@ fn land_upheaver_counts_the_elementals_on_the_player_entity() {
     assert_eq!(s.friendly.elementals_played, 43);
     let steps = all_steps(&s, 0);
     let after = after_death(&steps, 0);
-    assert_eq!(after.friendly[0].attack, 88, "{}", after.label);
+    // 37.2.2: the buff is +3/+2 and improves by +3/+2 per Elemental played (it was +2/+2 and
+    // +2/+2, which gave the +88/+88 of that saved game): Attack 3 + 3 x 43, Health 2 + 2 x 43.
+    // The step per Elemental is read off the new card text, not confirmed (coverage/questions.md).
+    assert_eq!((after.friendly[0].attack, after.friendly[0].health), (132, 500 + 88), "{}", after.label);
     // Without the counter (and without NUM_1) the fight is flagged.
     let fight = logged_fight(&[("BG37_014", 1, 1, json!({}))], &[("BG_TEST_PLAIN", 1, 1000, json!({}))], json!({}), json!({}));
     let settings = bg_sim_core::Settings { iterations: 10, seed: 1, time_budget: None, precision: None };

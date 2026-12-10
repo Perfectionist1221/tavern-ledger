@@ -230,12 +230,13 @@ fn teammate_only_deathrattles_and_avenges_give_us_nothing() {
 
 #[test]
 fn lichling_hoarder_gets_a_copy_after_three_deaths() {
-    // Avenge (3): get a plain copy of a starting minion: one card (Timewarped Peggy: +1/+1).
+    // Avenge (3): get a plain copy of a starting minion: one card (Timewarped Peggy: +2/+3 to
+    // your Pirates since 37.2.2, +1/+1 before).
     let mut board: Vec<M> = (0..3).map(|_| v("NONE", 0, 1).kw("TAUNT")).collect();
     board.extend([m("BG36_848").stats(0, 500), m("BG34_Giant_327").stats(0, 500), v("PIRATE", 0, 500)]);
     let all = steps(&fight(side(board), wall(1)), 0);
     assert_eq!(our_stats(&death_resolution(&all, 2).1, &[5]), [(0, 500)]);
-    assert_eq!(our_stats(&death_resolution(&all, 3).1, &[5]), [(1, 501)]);
+    assert_eq!(our_stats(&death_resolution(&all, 3).1, &[5]), [(2, 503)]);
 }
 
 #[test]
@@ -316,15 +317,16 @@ fn golden_rally_minions() {
     // gives the Refiner 3/3.
     let s = fight(side(vec![m("BG33_885_G").stats(1, 50), m("BG20_104").stats(1, 50)]).gems(1, 1), wall(0));
     assert_eq!(gain_at_first_attack(&s, 1, 0), (3, 3));
-    // Golden Bigwig Bandit: Rally: 2 Bounties (Timewarped Peggy: +1/+1 per card).
+    // Golden Bigwig Bandit: Rally: 2 Bounties (Timewarped Peggy: +2/+3 per card since 37.2.2).
     let s = fight(side(vec![m("BG33_822_G").stats(1, 50), m("BG34_Giant_327").stats(0, 500), v("PIRATE", 0, 500)]), wall(0));
-    assert_eq!(gain_at_first_attack(&s, 0, 2), (2, 2));
+    assert_eq!(gain_at_first_attack(&s, 0, 2), (4, 6));
 }
 
 #[test]
 fn golden_last_one_standing_buffs_twice_and_improves_in_between() {
-    // One Beast besides it: in some trials the Beast is picked both times, +10/+10 then +20/+20
-    // (reading: "improve" adds +10/+10, the printed value). It never gets anything else.
+    // One Beast besides it: in some trials the Beast is picked both times, +8/+8 then +16/+16
+    // (reading: "improve" adds +8/+8, the printed value; 37.2.2, it was +10/+10). It never gets
+    // anything else.
     let s = fight(side(vec![m("BG34_320_G").stats(1, 500), v("BEAST", 0, 50)]), wall(0));
     let mut seen = Vec::new();
     for t in 0..40 {
@@ -332,23 +334,23 @@ fn golden_last_one_standing_buffs_twice_and_improves_in_between() {
         let (before, at) = our_attacks(&all, 0).into_iter().next().unwrap();
         let (b, a) = (ours(&before, 1).unwrap(), ours(&at, 1).unwrap());
         let g = (a.attack - b.attack, a.health - b.health);
-        assert!([(0, 0), (10, 10), (20, 20), (30, 30)].contains(&g), "trial {t}: {g:?}");
+        assert!([(0, 0), (8, 8), (16, 16), (24, 24)].contains(&g), "trial {t}: {g:?}");
         seen.push(g);
     }
-    assert!(seen.contains(&(30, 30)), "{seen:?}");
+    assert!(seen.contains(&(24, 24)), "{seen:?}");
 }
 
 #[test]
 fn seafloor_recruiter_and_golden_balinda() {
     // Seafloor Recruiter: Rally: cast Chef's Choice on the minion to its right (a card to the
-    // hand, Timewarped Peggy +1/+1). Golden Balinda: it is cast three times.
+    // hand, Timewarped Peggy +2/+3 since 37.2.2). Golden Balinda: it is cast three times.
     let board = |balinda: Option<&'static str>| {
         let mut b = vec![m("BG34_925").stats(1, 50), v("PIRATE", 0, 500), m("BG34_Giant_327").stats(0, 500)];
         b.extend(balinda.map(|id| m(id).stats(0, 500)));
         gain_at_first_attack(&fight(side(b), wall(0)), 0, 1)
     };
-    assert_eq!(board(None), (1, 1));
-    assert_eq!(board(Some("BG35_883_G")), (3, 3));
+    assert_eq!(board(None), (2, 3));
+    assert_eq!(board(Some("BG35_883_G")), (6, 9));
 }
 
 // ---- Start of Combat ----
@@ -397,37 +399,38 @@ fn blade_collector_golden_hits_the_neighbours_of_its_target() {
 #[test]
 fn undead_summon_and_excess_summon_listeners() {
     // Cadaver Caretaker dies on a full board: one Skeleton fits, two do not. Golden Thundering
-    // Abomination: +4/+4 for the one that fits, +12/+12 for each that does not. Golden Catacomb
-    // Crasher: your minions +4/+4 for each that does not.
+    // Abomination: +6/+6 for the one that fits, +18/+18 for each that does not. Golden Catacomb
+    // Crasher: your minions +6/+4 for each that does not. (37.2.2; they were +4/+4, +12/+12 and
+    // +4/+4.)
     let board = |listener: &'static str| {
         let mut b = vec![m("BG30_125").stats(1, 1).kw("TAUNT"), m(listener).stats(0, 100)];
         b.extend((0..5).map(|_| v("NONE", 0, 50)));
         let step = first_death(b, 5);
         our_stats(&step, &[1, 2])
     };
-    assert_eq!(board("BG30_124_G"), [(28, 128), (0, 50)]);
-    assert_eq!(board("BG30_129_G"), [(8, 108), (8, 58)]);
-    // A summon that fits: Foul Egg's Undead Chicken, +4/+4.
+    assert_eq!(board("BG30_124_G"), [(42, 142), (0, 50)]);
+    assert_eq!(board("BG30_129_G"), [(12, 108), (12, 58)]);
+    // A summon that fits: Foul Egg's Undead Chicken, +6/+6.
     let step = first_death(vec![m("BG26_RLK_833").kw("TAUNT"), m("BG30_124_G").stats(0, 100)], 5);
-    assert_eq!(our_stats(&step, &[1]), [(4, 104)]);
+    assert_eq!(our_stats(&step, &[1]), [(6, 106)]);
 }
 
 #[test]
 fn golden_ancestral_automaton_counts_other_automatons() {
-    // +6/+4 for each other Automaton summoned this game. Three were summoned, this one among them
-    // (6/8 + 2 x 6/4 = 18/16); Auto Assembler summons a fourth: 24/20.
-    let mut s = side(vec![m("BG32_172").stats(2, 1).kw("TAUNT"), m("BG_TTN_401_G").stats(18, 16)]);
+    // +8/+4 for each other Automaton summoned this game (37.2.2; +6/+4 before). Three were
+    // summoned, this one among them (6/8 + 2 x 8/4 = 22/16); Auto Assembler summons a fourth: 30/20.
+    let mut s = side(vec![m("BG32_172").stats(2, 1).kw("TAUNT"), m("BG_TTN_401_G").stats(22, 16)]);
     s.automatons_summoned = Some(3);
     let step = after_first_death(&fight(s, wall(5)));
-    assert_eq!(our_stats(&step, &[1]), [(24, 20)]);
+    assert_eq!(our_stats(&step, &[1]), [(30, 20)]);
 }
 
 #[test]
 fn golden_brann_triggers_battlecries_three_times() {
     // Timewarped Rylak's Deathrattle triggers Rescue Bot's Battlecry; with golden Brann three
-    // times: Kalecgos gives your Dragons +2/+2 three times.
+    // times: Kalecgos gives your Dragons +3/+3 three times (37.2.2; +2/+2 before).
     let step = first_death(vec![m("BG37_Giant_300").stats(1, 1), m("BG36_854").stats(1, 50).without("TAUNT"), m("TB_BaconUps_045").stats(0, 50), m("BGS_041"), v("DRAGON", 1, 50)], 5);
-    assert_eq!(our_stats(&step, &[4]), [(7, 56)]);
+    assert_eq!(our_stats(&step, &[4]), [(10, 59)]);
 }
 
 #[test]

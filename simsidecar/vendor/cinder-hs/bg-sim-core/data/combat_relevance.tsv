@@ -3702,8 +3702,8 @@ BG35_809e	ENCHANTMENT	no_combat_effect	Swamped	stats and keywords only (logged a
 BG35_814	MINION	combat	Scarlet Survivor	mission: once this reaches 6 attack, gain divine shield permanently.
 BG35_814_G	MINION	combat	Scarlet Survivor	mission: once this reaches 6 attack, gain divine shield permanently.
 BG35_814e	ENCHANTMENT	no_combat_effect	Survived	stats and keywords only (logged as tags)
-BG35_881	MINION	no_combat_effect	Leyline Surfacer	recruit-only text
-BG35_881_G	MINION	no_combat_effect	Leyline Surfacer	recruit-only text
+BG35_881	MINION	combat	Leyline Surfacer	bgsim: card-generating combat trigger (Deathrattle; back in the pool with 37.2.2)
+BG35_881_G	MINION	combat	Leyline Surfacer	bgsim: card-generating combat trigger (Deathrattle; back in the pool with 37.2.2)
 BG35_882	MINION	no_combat_effect	Firelands Fugitive	recruit-only text
 BG35_882_G	MINION	no_combat_effect	Firelands Fugitive	recruit-only text
 BG35_883	MINION	combat	Balinda Stonehearth	aura buffs in-combat Tavern spells
@@ -4408,8 +4408,8 @@ BG37_039_G	MINION	combat	Saronite Colossus	whenever you would summon an excess m
 BG37_039e	ENCHANTMENT	no_combat_effect	Saronite Power	stats and keywords only (logged as tags)
 BG37_041	MINION	no_combat_effect	Patrolling Gargoyle	recruit-only text
 BG37_041_G	MINION	no_combat_effect	Patrolling Gargoyle	recruit-only text
-BG37_042	MINION	combat	Crypt Crawler	mission: once 18 friendly minions die, your undead have +10 attack this game, wherever they are.
-BG37_042_G	MINION	combat	Crypt Crawler	mission: once 18 friendly minions die, your undead have +20 attack this game, wherever they are.
+BG37_042	MINION	combat	Crypt Crawler	mission: once 15 friendly minions die, your undead have +10 attack this game, wherever they are.
+BG37_042_G	MINION	combat	Crypt Crawler	mission: once 15 friendly minions die, your undead have +20 attack this game, wherever they are.
 BG37_049	MINION	combat	Tainted Tormentor	whenever you summon an aberration, give it +3 attack.
 BG37_049_G	MINION	combat	Tainted Tormentor	whenever you summon an aberration, give it +6 attack.
 BG37_049e	ENCHANTMENT	no_combat_effect	Tainted	stats and keywords only (logged as tags)
@@ -4474,8 +4474,8 @@ BG37_322	MINION	no_combat_effect	Great Wolf Cub	recruit-only text
 BG37_322_G	MINION	no_combat_effect	Great Wolf Cub	recruit-only text
 BG37_323	MINION	no_combat_effect	Ribbiting Magician	recruit-only text
 BG37_323_G	MINION	no_combat_effect	Ribbiting Magician	recruit-only text
-BG37_324	MINION	no_combat_effect	Loti, Devilsaur Form	recruit-only text
-BG37_324_G	MINION	no_combat_effect	Loti, Devilsaur Form	recruit-only text
+BG37_324	MINION	combat	Loti, Devilsaur Form	bgsim: mission counted in combat (once this deals 40 damage, 37.2.2): card-generating combat trigger
+BG37_324_G	MINION	combat	Loti, Devilsaur Form	bgsim: mission counted in combat (once this deals 40 damage, 37.2.2): card-generating combat trigger
 BG37_325	MINION	no_combat_effect	Young Mukla	recruit-only text
 BG37_325_G	MINION	no_combat_effect	Young Mukla	recruit-only text
 BG37_326	MINION	no_combat_effect	Flying Monkey	recruit-only text
@@ -4507,8 +4507,8 @@ BG37_521	MINION	no_combat_effect	Sickly Ooze	recruit-only text
 BG37_521_G	MINION	no_combat_effect	Sickly Ooze	recruit-only text
 BG37_862	MINION	no_combat_effect	Squirky	recruit-only text (Activate)
 BG37_862_G	MINION	no_combat_effect	Squirky	recruit-only text (Activate)
-BG37_863	MINION	no_combat_effect	Greymist Infiltrator	recruit-only text
-BG37_863_G	MINION	no_combat_effect	Greymist Infiltrator	recruit-only text
+BG37_863	MINION	combat	Greymist Infiltrator	bgsim: mission counted in combat (once this deals 15 damage, 37.2.2): card-generating combat trigger
+BG37_863_G	MINION	combat	Greymist Infiltrator	bgsim: mission counted in combat (once this deals 15 damage, 37.2.2): card-generating combat trigger
 BG37_864	MINION	no_combat_effect	Ambitious Recruit	recruit-only text
 BG37_864_G	MINION	no_combat_effect	Ambitious Recruit	recruit-only text
 BG37_864e	ENCHANTMENT	no_combat_effect	Ambitious	stats and keywords only (logged as tags)
@@ -4562,8 +4562,8 @@ BG37_Giant_301	MINION	no_combat_effect	Timewarped Fruit Vendor	recruit-only text
 BG37_Giant_301_G	MINION	no_combat_effect	Timewarped Fruit Vendor	recruit-only text
 BG37_Giant_302	MINION	no_combat_effect	Timewarped Cub	recruit-only text
 BG37_Giant_302_G	MINION	no_combat_effect	Timewarped Cub	recruit-only text
-BG37_Giant_303	MINION	combat	Timewarped Cage Gnawer	whenever another friendly beast attacks, cast goldrinn's blessing.
-BG37_Giant_303_G	MINION	combat	Timewarped Cage Gnawer	whenever another friendly beast attacks, cast goldrinn's blessing twice.
+BG37_Giant_303	MINION	combat	Timewarped Cage Gnawer	bgsim: 37.2.2 text: avenge (3): cast goldrinn's blessing.
+BG37_Giant_303_G	MINION	combat	Timewarped Cage Gnawer	bgsim: 37.2.2 text: avenge (3): cast goldrinn's blessing twice.
 BG37_Giant_304	MINION	no_combat_effect	Timewarped Assistant	recruit-only text
 BG37_Giant_304_G	MINION	no_combat_effect	Timewarped Assistant	recruit-only text
 BG37_Giant_305	MINION	no_combat_effect	Timewarped Picky Eater	recruit-only text (Activate)
@@ -4588,8 +4588,8 @@ BG37_Giant_503_G	MINION	no_combat_effect	Timewarped Terrorguard	recruit-only tex
 BG37_Giant_520	MINION	no_combat_effect	Timewarped Necromancer	recruit-only text
 BG37_Giant_520_G	MINION	no_combat_effect	Timewarped Necromancer	recruit-only text
 BG37_Giant_520e	ENCHANTMENT	no_combat_effect	Necromancy	stats and keywords only (logged as tags)
-BG37_Giant_521	MINION	combat	Timewarped Soldier	whenever this gains stats, also give the stats to your deity.
-BG37_Giant_521_G	MINION	combat	Timewarped Soldier	whenever this gains stats, also give double the stats to your deity.
+BG37_Giant_521	MINION	no_combat_effect	Timewarped Soldier	bgsim: 37.2.2 text "whenever this gains stats outside combat", recruit-only
+BG37_Giant_521_G	MINION	no_combat_effect	Timewarped Soldier	bgsim: 37.2.2 text "whenever this gains stats outside combat", recruit-only
 BG37_Giant_522	MINION	no_combat_effect	Timewarped Willbreaker	recruit-only text (Activate)
 BG37_Giant_522_G	MINION	no_combat_effect	Timewarped Willbreaker	recruit-only text (Activate)
 BG37_Giant_523	MINION	no_combat_effect	Timewarped Duke	recruit-only text

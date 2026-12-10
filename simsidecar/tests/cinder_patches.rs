@@ -93,10 +93,12 @@ fn unit(step: &ReplayStep, slot: usize) -> &bg_sim_core::ReplayUnit {
 
 #[test]
 fn every_titus_repeat_of_a_deathrattle_feeds_thundering_abomination_on_a_full_board() {
-    // 9 rituals x 3 triggers x 2 skeletons, none fits: 54 x (+6/+6) on top of 14/6.
+    // 9 rituals x 3 triggers x 2 skeletons, none fits: 54 x (+9/+9) on top of 14/6. The position is
+    // a real fight from before patch 37.2.2 (two Skeletons a ritual, +6/+6 each: 338/330 in the game,
+    // which this test matched then); since the patch the Abomination gains +9/+9 for each.
     let step = after_first_attack(0);
     let abomination = unit(&step, ABOMINATION);
-    assert_eq!((abomination.attack, abomination.health), (338, 330), "{}", step.label);
+    assert_eq!((abomination.attack, abomination.health), (500, 492), "{}", step.label);
 }
 
 #[test]
@@ -275,8 +277,16 @@ fn land_upheaver_uses_the_buff_the_log_shows() {
         let fight = fight_against_with_tags(card, golden, 0, serde_json::json!({"TAG_SCRIPT_DATA_NUM_1": "88"}));
         let scenario = bg_sim_core::observed::scenario_from_combat(&fight, &test_cards(), StartMode::PreCombat).unwrap();
         let effect = scenario.opponent.minions[0].deathrattle.as_ref().and_then(|dr| dr.friendly_effect);
-        assert_eq!(effect, Some(FriendlyDeathrattle::BuffElementalsByPlayed { base, per_elemental: 0 }), "{card}");
+        assert_eq!(effect, Some(FriendlyDeathrattle::BuffElementalsByPlayed { base, per_elemental: 0, base_health: base, per_elemental_health: 0 }), "{card}");
         let estimate = bg_sim_core::observed::estimate_from_start(&fight, &test_cards(), settings).unwrap();
         assert!(estimate.unsupported_effects.is_empty(), "{card}: {:?}", estimate.unsupported_effects);
+    }
+    // Since 37.2.2 the buff is +3/+2, so the two stats differ: the Health comes from NUM_2 when the
+    // log has it (no post-patch game has been saved yet; coverage/questions.md).
+    for (card, golden, copies) in [("BG37_014", false, 1), ("BG37_014_G", true, 2)] {
+        let fight = fight_against_with_tags(card, golden, 0, serde_json::json!({"TAG_SCRIPT_DATA_NUM_1": "33", "TAG_SCRIPT_DATA_NUM_2": "22"}));
+        let scenario = bg_sim_core::observed::scenario_from_combat(&fight, &test_cards(), StartMode::PreCombat).unwrap();
+        let effect = scenario.opponent.minions[0].deathrattle.as_ref().and_then(|dr| dr.friendly_effect);
+        assert_eq!(effect, Some(FriendlyDeathrattle::BuffElementalsByPlayed { base: 33 * copies, per_elemental: 0, base_health: 22 * copies, per_elemental_health: 0 }), "{card}");
     }
 }

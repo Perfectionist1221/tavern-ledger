@@ -15,7 +15,7 @@ pub struct ObservedMinion<'a> {
     hammer_hero_logged_buff: Option<u16>,
     /// bgsim patch: Land Upheaver's current buff per Deathrattle (`TAG_SCRIPT_DATA_NUM_1`, which
     /// already includes "each Elemental you played this game").
-    land_upheaver_logged_buff: Option<u16>,
+    land_upheaver_logged_buff: Option<(u16, Option<u16>)>,
     /// bgsim patch: the current value of a "this game" counter effect, as the minion's own
     /// TAG_SCRIPT_DATA_NUM_1 shows it (U'cha's Monkey size, Converter's and Tormentor's buff).
     counter_logged_value: Option<u16>,
@@ -36,17 +36,27 @@ impl ObservedMinion<'_> {
         {
             *bonus = logged;
         }
-        if let Some(logged) = self.land_upheaver_logged_buff
-            && let Some(crate::FriendlyDeathrattle::BuffElementalsByPlayed { base, per_elemental }) = self
+        if let Some((logged, logged_health)) = self.land_upheaver_logged_buff
+            && let Some(crate::FriendlyDeathrattle::BuffElementalsByPlayed {
+                base,
+                per_elemental,
+                base_health,
+                per_elemental_health,
+            }) = self
                 .stats
                 .deathrattle
                 .as_mut()
                 .and_then(|dr| dr.friendly_effect.as_mut())
         {
             // Golden applies the buff twice; the tag holds one application.
-            let copies = if *base > 2 { 2 } else { 1 };
+            let copies = if crate::season_15::is_golden_card_id(id, self.stats.golden) { 2 } else { 1 };
             *base = logged.saturating_mul(copies);
             *per_elemental = 0;
+            // NUM_1 held both stats while the buff was +N/+N (37.2). Since 37.2.2 (+3/+2) the two
+            // differ: the Health is read from NUM_2 when the log has it, else taken as NUM_1 (no
+            // post-patch log has been seen yet; coverage/questions.md).
+            *base_health = logged_health.unwrap_or(logged).saturating_mul(copies);
+            *per_elemental_health = 0;
         }
         if let (Some(logged), Some(crate::OnLoseShieldEffect::BuffWarband { attack, health })) =
             (self.hammer_hero_logged_buff, &mut self.stats.on_lose_shield)
@@ -1593,10 +1603,13 @@ pub(super) fn board_minions_with_mode<'a>(
                     (None, None)
                 },
                 land_upheaver_logged_buff: if matches!(id, Some("BG37_014" | "BG37_014_G")) {
-                    snap_entity
-                        .and_then(|entity| entity.script_num(1))
-                        .and_then(|buff| u16::try_from(buff).ok())
-                        .filter(|&buff| buff > 0)
+                    let num = |n| {
+                        snap_entity
+                            .and_then(|entity| entity.script_num(n))
+                            .and_then(|buff| u16::try_from(buff).ok())
+                            .filter(|&buff| buff > 0)
+                    };
+                    num(1).map(|attack| (attack, num(2)))
                 } else {
                     None
                 },
