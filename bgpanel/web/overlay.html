@@ -1055,7 +1055,7 @@ function damageRange(damage) {
 // The combat odds bar: 胜/平/负 percentages, a bar split in the same proportions, the number of
 // simulations (or 结果确定 for a fight the simulator found fully determined), and notes on
 // unsupported or approximate positions and lethal chances, and the 10-90% damage spread of the
-// trials won (赢时打) and lost (输时掉) when the simulator gave one and that side does not show as 0%.
+// trials won (赢时多半打) and lost (输时多半掉) when the simulator gave one and that side does not show as 0%.
 // Empty outside a visible combat, and when any of the three probabilities is not a number in [0, 1].
 function renderOdds(state) {
   var o = state && state.odds;
@@ -1087,14 +1087,29 @@ function renderOdds(state) {
       '<div class="o-note">只算双方先上场的阵容谁能打赢，不含后上场的队友</div>' +
       (unsupported ? '<div class="o-warn">含模拟器不支持的随从，结果可能不准</div>' : "") + "</div>";
   }
-  // Duos, a partner still to come: an estimate is never "certain"; and with the opposing partner's
-  // board two or more rounds old it is marked like an unsure fight (archived games: such estimates
-  // at 95% or more were right about four times in five).
+  // Duos, a partner still to come: an estimate is never "certain".
   var pending = wholeRound && duoRoundTag(o) === "整轮估算";
-  var stale = wholeRound && duoReserveAge(o.reserve_age_opp) >= 2;
-  var html = '<div class="odds-bar' + (unsure || stale ? " unsure" : "") + '"><div class="o-row">' +
+  // Duos, the opposing partner still to come: his board is filled in as it was when last seen, rounds
+  // ago and so weaker than what will come on (archived games: an estimate calling a win at 100% was
+  // followed by a lost round again and again). Such an estimate is an upper bound, not a forecast: no
+  // big numbers and no meter, the figures go in a small line. Except when even against the old board
+  // the round is lost (95% or more) and the own partner's board is this turn's: that holds.
+  var oppAge = wholeRound ? duoReserveAge(o.reserve_age_opp) : -1;
+  var ownAge = wholeRound ? duoReserveAge(o.reserve_age_own) : -1;
+  var lostAnyway = oppAge >= 0 && p[2] >= 95 && ownAge < 1;
+  var front = wholeRound && o.front && typeof o.front === "object" ? percentShares([o.front.win, o.front.tie, o.front.loss]) : null;
+  var frontNote = front ? '<div class="o-note">首发对决：胜 ' + front[0] + "% · 平 " + front[1] + "% · 负 " + front[2] + "%</div>" : "";
+  if (oppAge >= 0 && !lostAnyway) {
+    return '<div class="odds-bar' + (unsure ? " unsure" : "") + '"><div class="o-row">' +
+      '<span class="o-duo-tag">整轮估算</span>' + (unsure ? '<span class="o-warn-tag">可能不准</span>' : "") +
+      '<span class="o-wait">对方队友还没上场，整轮结果未定</span></div>' +
+      '<div class="o-note">' + duoReserveNote(o) + "：胜 " + p[0] + "% · 平 " + p[1] + "% · 负 " + p[2] + "%</div>" +
+      '<div class="o-note">对方队友现在的阵容多半比那时强，实际胜率通常更低</div>' + frontNote +
+      (unsupported ? '<div class="o-warn">含模拟器不支持的随从，结果可能不准</div>' : "") + "</div>";
+  }
+  var html = '<div class="odds-bar' + (unsure ? " unsure" : "") + '"><div class="o-row">' +
     (duo ? '<span class="o-duo-tag">' + duoRoundTag(o) + "</span>" : "") +
-    (unsure || stale ? '<span class="o-warn-tag">可能不准</span>' : "") +
+    (unsure ? '<span class="o-warn-tag">可能不准</span>' : "") +
     '<span class="o-win">胜 ' + p[0] + "%</span>" +
     '<span class="o-tie">平 ' + p[1] + "%</span>" +
     '<span class="o-loss">负 ' + p[2] + "%</span>" +
@@ -1108,14 +1123,14 @@ function renderOdds(state) {
   var ghost = !duo && fightsGhost(state, o);
   var dealtRange = p[0] > 0 && !unsure && !ghost && !duo ? damageRange(o.damage_dealt) : "";
   var takenRange = p[2] > 0 && !unsure && !duo ? damageRange(o.damage_taken) : "";
-  var spread = (dealtRange ? ["赢时打 " + dealtRange] : []).concat(takenRange ? ["输时掉 " + takenRange] : []);
+  // "多半": the range leaves out a tenth of the trials at each end (实战：胜 100% 写着 8–10，实际打了 5)
+  var spread = (dealtRange ? ["赢时多半打 " + dealtRange] : []).concat(takenRange ? ["输时多半掉 " + takenRange] : []);
   if (ghost && p[0] > 0) spread.unshift("对手是残影，赢了也不掉血");
   if (spread.length) html += '<div class="o-dmg">' + spread.join(" · ") + "</div>";
   if (wholeRound) {
     html += '<div class="o-note">' + duoReserveNote(o) + "</div>";
-    var f = o.front, fp = f && typeof f === "object" ? percentShares([f.win, f.tie, f.loss]) : null;
-    if (fp) html += '<div class="o-note">首发对决：胜 ' + fp[0] + "% · 平 " + fp[1] + "% · 负 " + fp[2] + "%</div>";
-    if (stale) html += '<div class="o-warn">对方后手的阵容是 ' + duoReserveAge(o.reserve_age_opp) + " 回合前的，结果可能不准</div>";
+    html += frontNote;
+    if (lostAnyway) html += '<div class="o-note">对方队友还没上场，按他更早的阵容算都打不过</div>';
   }
   if (unsure) {
     if (changed.length) {

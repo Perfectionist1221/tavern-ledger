@@ -727,34 +727,49 @@ test("renderOdds: a card whose text changed after it was checked marks the fight
 
 test("renderOdds duos: odds for the whole round are called an estimate and say what they rest on", () => {
   const duo = (over) => renderOdds(combat(odds({ duo: true, scope: "round", stage: 1, ...over }), { mode: "duo" }));
-  const start = text(duo({ reserve_age_own: 0, reserve_age_opp: 3, front: { win: 0.9, tie: 0.05, loss: 0.05 },
-                           lethal_taken: 0.5, damage_dealt: { mean: 5, max: 9, p10: 3, p90: 8 } }));
+  // the opposing partner still to come: his old board makes the estimate an upper bound, so no big
+  // numbers, no meter; the figures and what they rest on go in small lines
+  const startHtml = duo({ reserve_age_own: 0, reserve_age_opp: 3, front: { win: 0.9, tie: 0.05, loss: 0.05 },
+                          lethal_taken: 0.5, damage_dealt: { mean: 5, max: 9, p10: 3, p90: 8 } });
+  const start = text(startHtml);
   assert.match(start, /整轮估算/);
-  assert.match(start, /己方后手按本回合的阵容，对方后手按 3 回合前的阵容估算/);
+  assert.match(start, /对方队友还没上场，整轮结果未定/);
+  assert.match(start, /己方后手按本回合的阵容，对方后手按 3 回合前的阵容估算：胜 62% · 平 4% · 负 34%/);
+  assert.match(start, /对方队友现在的阵容多半比那时强，实际胜率通常更低/);
   assert.match(start, /首发对决：胜 90% · 平 5% · 负 5%/);
-  assert.doesNotMatch(start, /斩杀|赢时打|输时掉|已按场上阵容重算|只算双方先上场/);
-  assert.deepEqual(shares(duo({ reserve_age_opp: 2 })), [62, 4, 34]);
-  // the opposing partner's board two or more rounds old: marked as possibly wrong, with the reason
-  assert.match(start, /可能不准/);
-  assert.match(start, /对方后手的阵容是 3 回合前的，结果可能不准/);
-  assert.match(duo({ reserve_age_opp: 2 }), /odds-bar unsure/);
-  for (const fresh of [{ reserve_age_opp: 1 }, { reserve_age_opp: 0 }, { reserve_age_own: 5 }, { stage: 3 }]) {
-    assert.doesNotMatch(duo(fresh), /unsure|可能不准/);
-  }
-  // an estimate is never called certain, even when the one simulation it took says 100%
+  assert.doesNotMatch(start, /斩杀|赢时多半打|输时多半掉|已按场上阵容重算|只算双方先上场|结果确定|模拟 \d+ 次/);
+  assert.doesNotMatch(startHtml, /o-win|o-meter|unsure/);
+  for (const age of [0, 1, 2]) assert.match(text(duo({ stage: 2, reserve_age_opp: age })), /整轮结果未定/);
+  // 实战：己方第二人上场打对方第一人时报胜 100%，对方第二人上来后才变成负 100%
   const sure = { sims: 1, win: 1, tie: 0, loss: 0 };
+  const called = duo({ ...sure, stage: 2, reserve_age_opp: 3 });
+  assert.match(text(called), /整轮结果未定/);
+  assert.match(text(called), /估算（已按场上阵容重算）：胜 100% · 平 0% · 负 0%/);
+  assert.doesNotMatch(called, /o-win|结果确定/);
+  assert.match(duo({ reserve_age_opp: 3, unsupported: ["BG1"] }), /odds-bar unsure/);
+  // lost even against the old board, with the own partner's board this turn's: that holds, shown in full
+  const lost = duo({ win: 0.01, tie: 0.02, loss: 0.97, reserve_age_own: 0, reserve_age_opp: 3 });
+  assert.deepEqual(shares(lost), [1, 2, 97]);
+  assert.match(text(lost), /整轮估算/);
+  assert.match(text(lost), /对方队友还没上场，按他更早的阵容算都打不过/);
+  assert.doesNotMatch(text(lost), /整轮结果未定|可能不准|结果确定/);
+  assert.deepEqual(shares(duo({ win: 0, tie: 0, loss: 1, reserve_age_opp: 2 })), [0, 0, 100]);
+  // ... but not when the own partner's board is an old one too (he is stronger now), or under 95%
+  assert.match(text(duo({ win: 0, tie: 0, loss: 1, reserve_age_own: 1, reserve_age_opp: 3 })), /整轮结果未定/);
+  assert.match(text(duo({ win: 0.04, tie: 0.02, loss: 0.94, reserve_age_opp: 3 })), /整轮结果未定/);
+  // only the own partner still to come: an estimate in full, never called certain
   assert.doesNotMatch(text(duo({ ...sure, stage: 2, reserve_age_own: 1 })), /结果确定/);
-  assert.doesNotMatch(text(duo({ ...sure, reserve_age_opp: 3 })), /结果确定/);
   assert.match(text(duo({ ...sure, stage: 3 })), /结果确定/);
   const later = text(duo({ stage: 2, reserve_age_own: 1 }));
   assert.match(later, /整轮估算/);
   assert.match(later, /己方后手按 1 回合前的阵容估算（已按场上阵容重算）/);
-  assert.doesNotMatch(later, /对方后手|首发对决：/);
+  assert.doesNotMatch(later, /对方后手|首发对决：|未定|可能不准/);
+  assert.deepEqual(shares(duo({ stage: 2, reserve_age_own: 5 })), [62, 4, 34]);
   const all = text(duo({ stage: 3 }));
   assert.match(all, /整轮(?!估算)/);
   assert.match(all, /后手都已上场，按场上实际阵容计算/);
   for (const bad of [-1, "3", NaN, null]) {
-    assert.doesNotMatch(text(duo({ stage: 2, reserve_age_opp: bad })), /对方后手/);
+    assert.doesNotMatch(text(duo({ stage: 2, reserve_age_opp: bad })), /对方后手|未定/);
   }
   assert.doesNotMatch(text(duo({ front: { win: "x", tie: 0, loss: 0 }, reserve_age_opp: 1 })), /首发对决：/);
 });
@@ -935,22 +950,22 @@ const dmg = (p10, p90) => ({ mean: 5, max: 20, p10, p90 });
 
 test("renderOdds: damage spread for both sides, one side, or a single number", () => {
   assert.match(text(renderOdds(combat(odds({ damage_dealt: dmg(3, 9), damage_taken: dmg(5, 12) })))),
-               /赢时打 3–9 · 输时掉 5–12/);
+               /赢时多半打 3–9 · 输时多半掉 5–12/);
   const dealtOnly = text(renderOdds(combat(odds({ damage_dealt: dmg(3, 9) }))));
-  assert.match(dealtOnly, /赢时打 3–9/);
+  assert.match(dealtOnly, /赢时多半打 3–9/);
   assert.doesNotMatch(dealtOnly, /输时/);
   const takenOnly = text(renderOdds(combat(odds({ damage_taken: dmg(5, 12) }))));
-  assert.match(takenOnly, /输时掉 5–12/);
+  assert.match(takenOnly, /输时多半掉 5–12/);
   assert.doesNotMatch(takenOnly, /赢时/);
   assert.match(text(renderOdds(combat(odds({ damage_dealt: dmg(6, 6), damage_taken: dmg(4, 7) })))),
-               /赢时打 6 · 输时掉 4–7/);
+               /赢时多半打 6 · 输时多半掉 4–7/);
   assert.match(renderOdds(combat(odds({ damage_dealt: dmg(3, 9) }))), /<div class="o-dmg">/);
 });
 
 test("renderOdds: a certain result shows its damage the same way", () => {
   const t = text(renderOdds(combat(odds({ sims: 1, win: 1, tie: 0, loss: 0, damage_dealt: dmg(7, 7) }))));
   assert.match(t, /结果确定/);
-  assert.match(t, /赢时打 7/);
+  assert.match(t, /赢时多半打 7/);
 });
 
 test("renderOdds: no spread line without percentiles, and bad ones never show", () => {
@@ -963,7 +978,7 @@ test("renderOdds: no spread line without percentiles, and bad ones never show", 
     assert.doesNotMatch(html, /NaN|Infinity|undefined|null|赢时|输时|o-dmg/, JSON.stringify(d));
   }
   const mixed = text(renderOdds(combat(odds({ damage_dealt: dmg(NaN, 3), damage_taken: dmg(2, 8) }))));
-  assert.match(mixed, /输时掉 2–8/);
+  assert.match(mixed, /输时多半掉 2–8/);
   assert.doesNotMatch(mixed, /赢时|NaN/);
 });
 
@@ -971,17 +986,17 @@ test("renderOdds: no damage line for a side whose chance shows as 0%", () => {
   const both = { damage_dealt: dmg(3, 10), damage_taken: dmg(5, 12) };
   const noWin = text(renderOdds(combat(odds({ win: 0.004, tie: 0.1, loss: 0.896, ...both }))));
   assert.match(noWin, /胜 0%/);
-  assert.match(noWin, /输时掉 5–12/);
+  assert.match(noWin, /输时多半掉 5–12/);
   assert.doesNotMatch(noWin, /赢时/);
   const noLoss = text(renderOdds(combat(odds({ win: 0.9, tie: 0.096, loss: 0.004, ...both }))));
   assert.match(noLoss, /负 0%/);
-  assert.match(noLoss, /赢时打 3–10/);
+  assert.match(noLoss, /赢时多半打 3–10/);
   assert.doesNotMatch(noLoss, /输时/);
   const tieOnly = renderOdds(combat(odds({ win: 0, tie: 1, loss: 0, ...both })));
   assert.doesNotMatch(tieOnly, /赢时|输时|o-dmg/);
   const half = text(renderOdds(combat(odds({ win: 0.006, tie: 0.5, loss: 0.494, ...both }))));
   assert.match(half, /胜 1%/);
-  assert.match(half, /赢时打 3–10 · 输时掉 5–12/);
+  assert.match(half, /赢时多半打 3–10 · 输时多半掉 5–12/);
 });
 
 test("cardTop: pinned to the top, below the odds bar when it shows, inside the screen", () => {
@@ -1356,17 +1371,17 @@ test("renderOdds: no damage range for an unsure fight; a ghost opponent is said 
   const base = { in_game: true, phase: "combat", log_idle_seconds: 0, turn: 12 };
   const odds = { turn: 12, opponent_player_id: 3, win: 0.6, tie: 0, loss: 0.4, sims: 20000, unsupported: [],
                  damage_dealt: { mean: 26, max: 33, p10: 24, p90: 33 }, damage_taken: { mean: 9, max: 12, p10: 8, p90: 11 } };
-  assert.match(renderOdds({ ...base, odds }), /赢时打 24–33 · 输时掉 8–11/);
-  assert.doesNotMatch(renderOdds({ ...base, odds: { ...odds, unsupported: ["BG27_556"] } }), /赢时打|输时掉/);
-  assert.doesNotMatch(renderOdds({ ...base, odds: { ...odds, approx: true } }), /赢时打|输时掉/);
+  assert.match(renderOdds({ ...base, odds }), /赢时多半打 24–33 · 输时多半掉 8–11/);
+  assert.doesNotMatch(renderOdds({ ...base, odds: { ...odds, unsupported: ["BG27_556"] } }), /赢时多半打|输时多半掉/);
+  assert.doesNotMatch(renderOdds({ ...base, odds: { ...odds, approx: true } }), /赢时多半打|输时多半掉/);
   const ghost = { player_id: 3, last_board: { ghost: true, turn: 12, minions: [] } };
   const g = renderOdds({ ...base, odds, players: [ghost] });
-  assert.match(g, /对手是残影，赢了也不掉血 · 输时掉 8–11/);
-  assert.doesNotMatch(g, /赢时打/);
+  assert.match(g, /对手是残影，赢了也不掉血 · 输时多半掉 8–11/);
+  assert.doesNotMatch(g, /赢时多半打/);
   // an older ghost board, another player, or a live opponent: the range as usual
   for (const pl of [{ ...ghost, last_board: { ghost: true, turn: 9 } }, { ...ghost, player_id: 4 },
                     { player_id: 3, last_board: { ghost: false, turn: 12 } }, null, { player_id: 3 }]) {
-    assert.match(renderOdds({ ...base, odds, players: [pl] }), /赢时打 24–33/);
+    assert.match(renderOdds({ ...base, odds, players: [pl] }), /赢时多半打 24–33/);
   }
 });
 
@@ -1392,7 +1407,7 @@ test("duos: the odds bar shows only odds marked as the first pair's, labelled, w
   assert.match(text(html), /整轮结果要等队友上场/);
   assert.match(text(html), /首发对决：胜 62% · 平 4% · 负 34%/);
   assert.match(text(html), /只算双方先上场的阵容谁能打赢，不含后上场的队友/);
-  assert.doesNotMatch(text(html), /斩杀|赢时打|输时掉|残影/);
+  assert.doesNotMatch(text(html), /斩杀|赢时多半打|输时多半掉|残影/);
   const sure = renderOdds(combat(odds({ duo: true, sims: 1, win: 1, tie: 0, loss: 0 }), { mode: "duo" }));
   assert.doesNotMatch(sure, /结果确定|o-win/);
   assert.match(text(sure), /首发对决：胜 100% · 平 0% · 负 0%/);

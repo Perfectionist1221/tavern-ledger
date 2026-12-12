@@ -126,7 +126,7 @@ A step-by-step guide for a first install is in [INSTALL.zh-CN.md](INSTALL.zh-CN.
 - Each opponent's board is recorded from the part of the fight they were on the board for, and the record is kept per team.
 - Your teammate gets the same card as an opponent, with the tier curve and the board from their most recent fight.
 - Hero selection uses duos statistics.
-- The odds are an estimate for the whole round, and the bar says how many turns old the boards used for the partners in reserve are; once someone has come on on screen they are worked out again from what is on the table (see "Known limits" below).
+- The odds are an estimate for the whole round, and the bar says how many turns old the boards used for the partners in reserve are; once someone has come on on screen they are worked out again from what is on the table. While the opposing partner has not come on, the bar only says the round is undecided and gives the estimate in small print, unless the round is lost even against that partner's old board (see "Known limits" below).
 - The leaderboard position and the order within a team are estimates for now; check them in calibration mode and adjust them in `layout.json`.
 
 ## Known limits

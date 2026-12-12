@@ -124,10 +124,10 @@ class BGTracker:
         self._staged: list[tuple] = []
         self._names_taken = 0  # how many of the store's placeholder names have been looked at
         self._resumed = False  # the entities written again after a reconnect are being read
-        # The places last shown and the health plus armour they were reached with (see _places). Not carried
-        # over a reconnect: what the server writes anew then is what the client shows.
+        # The places last shown, and each player's health plus armour when the last recruit phase got under
+        # way (see _places). Not carried over a reconnect: what the server writes anew then is what the client shows.
         self._shown_place: dict[int, int] = {}
-        self._shown_health: dict[int, int] = {}
+        self._phase_health: dict[int, int] = {}
         self._clear_hero_choices()
         self._clear_timewarp()
 
@@ -227,6 +227,8 @@ class BGTracker:
             if (not isinstance(event, PlayerDef) and "PLAYER_LEADERBOARD_PLACE" in event.tags
                     and event.entity_id in self._hero_owner):
                 self._settle_places()  # a place written with the entity (after a reconnect): shown as written
+                if not self._in_combat_turn():  # ... in a recruit phase already under way: its health from here
+                    self._phase_health = {pid: health for pid, (_, health, _) in self._tag_places().items()}
             for tag in _PROGRESS_TAGS:  # a re-emitted definition may carry missed progress
                 if tag in event.tags:
                     self._on_tag(event.entity_id, tag, None, event.tags[tag])
@@ -472,6 +474,9 @@ class BGTracker:
     def _on_game_tag(self, tag: str, old: str | None, new: str) -> None:
         if tag == "STATE" and new.strip() == "COMPLETE":
             self._end_game()
+        elif tag == "STEP":
+            if new.strip() == "MAIN_ACTION" and not self._in_combat_turn():  # a recruit phase is under way
+                self._phase_health = {pid: health for pid, (_, health, _) in self._tag_places().items()}
         elif tag == _ALT_TAVERN_TAG:
             if _int(new) != 1:
                 self._clear_timewarp()
@@ -944,14 +949,19 @@ class BGTracker:
         exception: the server sometimes swaps the tags of living players level on health plus armour with
         nobody's health changing (seen in a saved game: two players on 10, swapped in the middle of a recruit
         phase), and the client leaves the portraits where they were. So when every player whose tag differs
-        from the place last shown is alive, has the health he had then, and they are all level, the places
-        last shown stay. Solo only: in duos partners are always level."""
+        from the place last shown is alive, has the health he had when the last recruit phase got under way
+        (STEP=MAIN_ACTION), and they are all level, the places last shown stay. Not the health the places last
+        shown were reached with: a combat's outcome that brings a player level with another swaps the two
+        back and forth, each step a clean order, up to the opening steps of the next turn, and the client ends
+        on the last one (seen in a saved game: the local player down to 3 like another, four swaps after the
+        TURN change, shown above him as the last tags said).
+        Solo only: in duos partners are always level."""
         tags = self._tag_places()
         out = {pid: tag for pid, (tag, _, _) in tags.items()}
         if self._mode == "duo":
             return out
         moved = [pid for pid, (tag, _, _) in tags.items() if tag > 0 and self._shown_place.get(pid, tag) != tag]
-        if moved and all(not tags[pid][2] and self._shown_health.get(pid) == tags[pid][1] == tags[moved[0]][1]
+        if moved and all(not tags[pid][2] and self._phase_health.get(pid) == tags[pid][1] == tags[moved[0]][1]
                          for pid in moved):
             kept = {**out, **{pid: self._shown_place[pid] for pid in moved}}
             placed = [place for place in kept.values() if place > 0]
@@ -969,7 +979,6 @@ class BGTracker:
         if len(set(placed.values())) != len(placed) or self._places() != {pid: t[0] for pid, t in tags.items()}:
             return
         self._shown_place = placed
-        self._shown_health = {pid: tags[pid][1] for pid in placed}
 
     def _live_values(self, p: _Player, places: dict[int, int] | None = None) -> dict:
         """The fields the result gate holds back during a combat."""

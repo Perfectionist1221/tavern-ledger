@@ -589,16 +589,27 @@ def test_real_logs_capture_one_board_per_combat_on_its_turn(path):
         pytest.skip("no real log available")
     t = BGTracker()
     captured = []
+    # a combat nobody attacked in (实战：双方或一方空场) is only captured when it is over, at the line that
+    # opens the next turn: by then the live turn is one on
+    finishing = [0]
+    real_finish = t._finish_combat
+    def finish():
+        finishing[0] = 1
+        try:
+            real_finish()
+        finally:
+            finishing[0] = 0
+    t._finish_combat = finish
     real_capture = t._capture
     def capture(minions, hand_count, hand_known):
-        captured.append((t._combat.turn, t._bg_turn(), len(minions)))
+        captured.append((t._combat.turn, t._bg_turn() - finishing[0], len(minions)))
         real_capture(minions, hand_count, hand_known)
     t._capture = capture
     real_take = t._take_board   # duos: one board per player who came on
     def take(side, pid, at_attack, first):
         board = real_take(side, pid, at_attack, first)
         if board is not None:
-            captured.append(((t._combat.turn, pid), t._bg_turn(), len(board["minions"])))
+            captured.append(((t._combat.turn, pid), t._bg_turn() - finishing[0], len(board["minions"])))
         return board
     t._take_board = take
     with path.open(encoding="utf-8", errors="replace") as f:
@@ -1757,11 +1768,13 @@ def _place(entity, place):
 def _places(t):
     return {p["player_id"]: p["place"] for p in t.snapshot()["players"]}
 
+_ACTION = P + "TAG_CHANGE Entity=GameEntity tag=STEP value=MAIN_ACTION "   # 招募阶段正式开始
+
 def _level_game():
     """Player 2 (hero 11) fourth and the local player (hero 10) fifth, both on 10 health."""
     t = _feed(BGTracker(), create_game_lines() + [_turn(1)])
     return _feed(t, [P + "TAG_CHANGE Entity=10 tag=DAMAGE value=20 ", P + "TAG_CHANGE Entity=11 tag=DAMAGE value=20 ",
-                     _place(11, 4), _place(10, 5)])
+                     _place(11, 4), _place(10, 5), _ACTION])   # 招募阶段开始：两人带着 10 血进入
 
 def test_a_place_swap_between_players_level_on_health_is_not_shown():
     # 实战：两人都是 10 血，服务器在招募阶段把两人的名次对调，画面上的顺序没有变
@@ -1786,6 +1799,18 @@ def test_a_place_swap_after_a_change_of_health_is_shown():
     _feed(t, [P + "TAG_CHANGE Entity=10 tag=ARMOR value=3 ", _place(10, 4), _place(11, 5)])
     assert _places(t) == {1: 4, 2: 5}
 
+def test_place_swaps_in_the_burst_that_levels_two_players_end_as_the_tags_say():
+    # 实战（20261211 一局）：本地玩家在战斗里掉到和另一人同血，服务器在同一瞬间把两人的名次来回对调了
+    # 几次，最后本地玩家排前面，游戏画面也是这样。中间的每一步都不能当成"已经显示过的顺序"留下来。
+    t = _feed(BGTracker(), create_game_lines() + [_turn(1), P + "TAG_CHANGE Entity=11 tag=DAMAGE value=27 ",
+                                                  _place(10, 4), _place(11, 5), _ACTION, _turn(2)])
+    _feed(t, [P + "TAG_CHANGE Entity=10 tag=DAMAGE value=27 ",          # 战斗里掉到同为 3 血
+              _place(11, 4), _place(10, 5), _turn(3),                   # 新回合开头的几步里还在对调
+              _place(10, 4), _place(11, 5), _place(11, 4), _place(10, 5), _place(10, 4), _place(11, 5)])
+    assert _places(t) == {1: 4, 2: 5}
+    _feed(t, [_ACTION, _place(11, 4), _place(10, 5)])                   # 招募阶段开始后血量没变的对调：不显示
+    assert _places(t) == {1: 4, 2: 5}
+
 def test_players_not_level_on_health_follow_the_place_tags():
     t = _feed(BGTracker(), create_game_lines() + [_turn(1), P + "TAG_CHANGE Entity=10 tag=DAMAGE value=5 ",
                                                   _place(11, 4), _place(10, 5)])
@@ -1801,8 +1826,21 @@ def test_the_order_kept_is_forgotten_over_a_reconnect_and_not_used_in_duos():
     duo = _feed(BGTracker(), create_game_lines() + [G + "GameType=GT_BATTLEGROUNDS_DUO", _turn(1),
                                                     P + "TAG_CHANGE Entity=10 tag=DAMAGE value=20 ",
                                                     P + "TAG_CHANGE Entity=11 tag=DAMAGE value=20 ",
-                                                    _place(11, 4), _place(10, 5), _place(10, 4), _place(11, 5)])
+                                                    _place(11, 4), _place(10, 5), _ACTION, _place(10, 4), _place(11, 5)])
     assert _places(duo) == {1: 4, 2: 5}
+
+def test_a_swap_in_the_recruit_phase_a_reconnect_came_back_into_is_not_shown():
+    # 实战（20261209 一局）：招募阶段中途重连，之后两个同为 10 血的人名次对调，画面没有变
+    def hero(entity, controller, pid, place):
+        return [P + f"FULL_ENTITY - Creating ID={entity} CardID=HERO_X", P + f"    tag=CONTROLLER value={controller}",
+                P + "    tag=CARDTYPE value=HERO", P + f"    tag=PLAYER_ID value={pid}", P + "    tag=HEALTH value=30",
+                P + "    tag=DAMAGE value=20", P + "    tag=ZONE value=PLAY",
+                P + f"    tag=PLAYER_LEADERBOARD_PLACE value={place}"]
+    t = _level_game()
+    _feed(t, reconnect_lines(1) + hero(10, 1, 1, 5) + hero(11, 9, 2, 4) + [P + "TAG_CHANGE Entity=11 tag=X value=1 "])
+    assert _places(t) == {1: 5, 2: 4}
+    _feed(t, [_place(10, 4), _place(11, 5)])
+    assert _places(t) == {1: 5, 2: 4}
 
 def test_dead_players_are_never_reordered():
     t = _feed(BGTracker(), create_game_lines() + [_turn(1), P + "TAG_CHANGE Entity=10 tag=DAMAGE value=30 ",
