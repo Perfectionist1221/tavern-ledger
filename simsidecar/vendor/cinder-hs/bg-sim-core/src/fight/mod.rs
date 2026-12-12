@@ -2839,7 +2839,14 @@ impl Board {
                 continue;
             };
             let spawn = pools.spawns[slot.get() - 1];
-            let dr_repeats = repeats.saturating_add(consume_phylactery(self));
+            // bgsim patch (PATCHES.md #60): an entry may stand for a run of identical Deathrattles;
+            // each of them triggers with its own repeats.
+            let run = self.unit_dr_run(&unit, dr_idx);
+            let mut dr_repeats = 0_u16;
+            for _ in 0..run {
+                dr_repeats =
+                    dr_repeats.saturating_add(repeats.saturating_add(consume_phylactery(self)));
+            }
             for _ in 0..dr_repeats {
                 let mut did_effect = false;
                 for _ in 0..spawn.count {
@@ -3549,9 +3556,11 @@ impl Board {
                 spawned += added;
                 if (self.active_hooks & hooks::FISH_COPIES) != 0 {
                     let mut dr_ids = [0_u16; MAX_UNIT_DEATHRATTLES];
+                    let mut dr_runs = [1_u16; MAX_UNIT_DEATHRATTLES];
                     let dr_cnt = usize::from(unit.dr_len()).min(MAX_UNIT_DEATHRATTLES);
                     for (i, slot) in dr_ids.iter_mut().enumerate().take(dr_cnt) {
                         *slot = self.unit_dr_at(&unit, i).map_or(0, |n| n.get() as u16);
+                        dr_runs[i] = self.unit_dr_run(&unit, i);
                     }
                     let mut gd_ids = [0_u8; 6];
                     let gd_cnt = usize::from(unit.granted_dr_len()).min(6);
@@ -3566,8 +3575,8 @@ impl Board {
                         {
                             let mut ally = self.slots[ally_idx];
                             for _ in 0..copies {
-                                for &dr_id in &dr_ids[..dr_cnt] {
-                                    if dr_id != 0 {
+                                for (&dr_id, &run) in dr_ids[..dr_cnt].iter().zip(&dr_runs) {
+                                    for _ in 0..if dr_id != 0 { run } else { 0 } {
                                         self.push_unit_dr(&mut ally, dr_id);
                                     }
                                 }
@@ -8257,8 +8266,10 @@ fn execute_unit_soc_rule(
                 }
                 copied_sources += 1;
                 let mut dr_ids = [0_u16; MAX_UNIT_DEATHRATTLES];
+                let mut dr_runs = [1_u16; MAX_UNIT_DEATHRATTLES];
                 for (i, slot) in dr_ids.iter_mut().enumerate().take(dr_cnt) {
                     *slot = friendly.unit_dr_at(&src, i).map_or(0, |n| n.get() as u16);
+                    dr_runs[i] = friendly.unit_dr_run(&src, i);
                 }
                 let mut gd_ids = [0_u8; 6];
                 for (i, slot) in gd_ids.iter_mut().enumerate().take(gd_cnt) {
@@ -8266,8 +8277,8 @@ fn execute_unit_soc_rule(
                 }
                 let mut dst = friendly.slots[index];
                 for _ in 0..copies_per_dr.get() {
-                    for &dr_id in &dr_ids[..dr_cnt] {
-                        if dr_id != 0 {
+                    for (&dr_id, &run) in dr_ids[..dr_cnt].iter().zip(&dr_runs) {
+                        for _ in 0..if dr_id != 0 { run } else { 0 } {
                             friendly.push_unit_dr(&mut dst, dr_id);
                         }
                     }

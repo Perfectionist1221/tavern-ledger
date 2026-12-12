@@ -15,6 +15,12 @@ use super::{MAX_HAND_SIZE, Spawn};
 
 pub(super) const NO_SLOT: u8 = u8::MAX;
 pub(super) const MAX_UNIT_DEATHRATTLES: usize = 12;
+// bgsim patch (PATCHES.md #60): a Deathrattle entry past the first two (kept in `dr_overflow`) stands
+// for a run of identical Deathrattles: the low 10 bits are the spawn id, the high 6 bits the number of
+// repeats after the first. A minion with dozens of Unholy Rituals keeps every one of them.
+pub(super) const DR_RUN_ID_MASK: u16 = 0x03FF;
+pub(super) const DR_RUN_SHIFT: u32 = 10;
+pub(super) const DR_RUN_MAX: u16 = 64;
 
 pub(super) const TPL_BEETLE: u16 = 1;
 pub(super) const TPL_WHELP: u16 = 2;
@@ -914,15 +920,33 @@ impl Unit {
         let reborn_attack = minion.reborn_attack.unwrap_or(minion.attack);
         anyhow::ensure!(reborn_attack >= 0, "Reborn attack cannot be negative");
 
+        // bgsim patch (PATCHES.md #60): identical Deathrattles of one minion share a spawn id, and a
+        // run of them past the first two entries is one run-length entry instead of being cut at 12.
         let mut dr_ids = [0_u16; MAX_UNIT_DEATHRATTLES];
         let mut dr_len = 0_u8;
-        for effect in minion
-            .deathrattle
-            .iter()
-            .chain(&minion.extra_deathrattles)
-            .take(MAX_UNIT_DEATHRATTLES)
-        {
-            dr_ids[usize::from(dr_len)] = Spawn::register(effect, spawns)?.get() as u16;
+        let mut registered: Vec<(String, u16)> = Vec::new();
+        for effect in minion.deathrattle.iter().chain(&minion.extra_deathrattles) {
+            let key = format!("{effect:?}");
+            let id = match registered.iter().find(|(known, _)| *known == key) {
+                Some(&(_, id)) => id,
+                None => {
+                    let id = Spawn::register(effect, spawns)?.get() as u16;
+                    registered.push((key, id));
+                    id
+                }
+            };
+            let len = usize::from(dr_len);
+            if len > 2 && id <= DR_RUN_ID_MASK {
+                let last = dr_ids[len - 1];
+                if last & DR_RUN_ID_MASK == id && (last >> DR_RUN_SHIFT) + 1 < DR_RUN_MAX {
+                    dr_ids[len - 1] = last + (1 << DR_RUN_SHIFT);
+                    continue;
+                }
+            }
+            if len >= MAX_UNIT_DEATHRATTLES || (len >= 2 && id > DR_RUN_ID_MASK) {
+                continue;
+            }
+            dr_ids[len] = id;
             dr_len += 1;
         }
         let rally_spawn = match minion.rally {
@@ -1388,12 +1412,26 @@ impl Board {
 
     pub(super) fn push_unit_dr(&mut self, unit: &mut Unit, dr_id: u16) {
         let len = usize::from(unit.dr_len());
-        if len >= MAX_UNIT_DEATHRATTLES {
-            return;
-        }
         if len < 2 {
             unit.drs[len] = dr_id;
             unit.set_dr_len(unit.dr_len() + 1);
+            return;
+        }
+        // bgsim patch (PATCHES.md #60): the same Deathrattle again lengthens the last run.
+        if dr_id > DR_RUN_ID_MASK {
+            return;
+        }
+        if len > 2 {
+            let bucket = usize::from(unit.dr_overflow_slot & 0x0F);
+            if let Some(last) = self.dr_overflow.get_mut(bucket).and_then(|b| b.get_mut(len - 3))
+                && *last & DR_RUN_ID_MASK == dr_id
+                && (*last >> DR_RUN_SHIFT) + 1 < DR_RUN_MAX
+            {
+                *last += 1 << DR_RUN_SHIFT;
+                return;
+            }
+        }
+        if len >= MAX_UNIT_DEATHRATTLES {
             return;
         }
         let mut bucket = usize::from(unit.dr_overflow_slot & 0x0F);
@@ -1423,12 +1461,24 @@ impl Board {
             let bucket = usize::from(unit.dr_overflow_slot & 0x0F);
             if bucket < self.dr_overflow.len() {
                 let offset = index - 2;
-                *self.dr_overflow[bucket].get(offset)?
+                *self.dr_overflow[bucket].get(offset)? & DR_RUN_ID_MASK
             } else {
                 0
             }
         };
         NonZeroUsize::new(usize::from(raw))
+    }
+
+    /// How many identical Deathrattles the entry at `index` stands for (1 for the first two).
+    pub(super) fn unit_dr_run(&self, unit: &Unit, index: usize) -> u16 {
+        if index < 2 || index >= usize::from(unit.dr_len()) {
+            return 1;
+        }
+        let bucket = usize::from(unit.dr_overflow_slot & 0x0F);
+        self.dr_overflow
+            .get(bucket)
+            .and_then(|b| b.get(index - 2))
+            .map_or(1, |raw| (raw >> DR_RUN_SHIFT) + 1)
     }
 
     pub(super) fn push_unit_granted_dr(&mut self, unit: &mut Unit, dr_id: u8) {

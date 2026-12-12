@@ -1916,6 +1916,18 @@ BLOCK_END";
         );
         power.card_type = Some("HERO_POWER".into());
         snap.opposing.hero_powers.push(power);
+        // bgsim patch (PATCHES.md #59): the power unlocks on turn 7 whatever its tags say; the
+        // demo fight is on an earlier turn, where nothing is queued.
+        let early_turn = snap.game.as_ref().and_then(|game| game.tag_i64("TURN"));
+        assert!(early_turn.is_some_and(|turn| turn < 13), "{early_turn:?}");
+        fight.snapshot = Some(Arc::new(snap.clone()));
+        let early = scenario_from_combat(&fight, &cards, StartMode::FirstAttackSnapshot).unwrap();
+        assert!(early.opponent.space_queue.is_empty());
+        snap.game
+            .as_mut()
+            .unwrap()
+            .tags
+            .insert("TURN".into(), "14".into());
         fight.snapshot = Some(Arc::new(snap));
 
         let scenario =
@@ -3191,6 +3203,7 @@ fn goldrinn_blessing_aura_and_patch_37_2_diremuck_extract_cleanly() {
         bg_state_engine::Fighter::default(),
         &mut wb,
         crate::StartMode::FirstAttackSnapshot,
+        None,
         &mut unsupported,
     );
     assert_eq!(wb.effects.diremuck_summons, 1);

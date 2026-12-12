@@ -221,7 +221,7 @@ pub fn combat_effects(
 ) -> CombatEffects {
     let mut effects = CombatEffects::default();
     rules::quest_rewards::apply_combat_effects(snapshot, side, &mut effects);
-    rules::hero_powers::apply_combat_effects(side, &mut effects);
+    rules::hero_powers::apply_combat_effects(snapshot.game.as_ref(), side, &mut effects);
     rules::trinkets::apply_combat_effects(side, &mut effects);
     rules::spells_enchantments::apply_combat_effects(side, &mut effects);
     effects

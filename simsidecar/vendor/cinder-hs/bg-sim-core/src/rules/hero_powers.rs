@@ -117,7 +117,22 @@ fn enchanted_slot(
     NonZeroU8::new(u8::try_from(idx + 1).ok()?)
 }
 
-pub(crate) fn unlock_ready(power: &EntityState) -> bool {
+/// The Battlegrounds turn of the combat a snapshot was taken in, from the game entity's TURN tag
+/// (two per Battlegrounds turn: recruit, then combat). None when the snapshot has no game entity.
+pub(crate) fn combat_round(game: Option<&EntityState>) -> Option<i64> {
+    game?.tag_i64("TURN").filter(|&turn| turn > 0).map(|turn| (turn + 1) / 2)
+}
+
+/// bgsim patch (PATCHES.md #59). Frostwolf Fervor / Stormpike Strength: "(Unlocks on Turn 7.)". The hero power's own tags are the
+/// same before and after it unlocks (in the logs: TAG_SCRIPT_DATA_NUM_1 1 and
+/// BACON_HERO_POWER_ACTIVATED 1 from turn 1 on), so the turn decides; with no turn to read, the tags
+/// decide as before.
+pub(crate) const UNLOCK_TURN: i64 = 7;
+
+pub(crate) fn unlock_ready(power: &EntityState, round: Option<i64>) -> bool {
+    if round.is_some_and(|round| round < UNLOCK_TURN) {
+        return false;
+    }
     if power.tag_i64("BACON_HERO_POWER_ACTIVATED") == Some(1) {
         power.script_num(1).unwrap_or(1) > 0 && power.script_num(2) != Some(0)
     } else {
@@ -125,7 +140,12 @@ pub(crate) fn unlock_ready(power: &EntityState) -> bool {
     }
 }
 
-pub(crate) fn apply_combat_effects(side: &SideSnapshot, effects: &mut CombatEffects) {
+pub(crate) fn apply_combat_effects(
+    game: Option<&EntityState>,
+    side: &SideSnapshot,
+    effects: &mut CombatEffects,
+) {
+    let round = combat_round(game);
     let has = |id: &str| {
         side.hero_powers
             .iter()
@@ -161,7 +181,7 @@ pub(crate) fn apply_combat_effects(side: &SideSnapshot, effects: &mut CombatEffe
                     element: BrukanElement::Lightning,
                 });
             }
-            FROSTWOLF_FERVOR if unlock_ready(power) => {
+            FROSTWOLF_FERVOR if unlock_ready(power, round) => {
                 effects.push_start_effect_in_phase(
                     crate::StartPhase::HeroPower,
                     SideStartEffect::QueueSpaceSummon {
@@ -169,7 +189,7 @@ pub(crate) fn apply_combat_effects(side: &SideSnapshot, effects: &mut CombatEffe
                     },
                 );
             }
-            STORMPIKE_STRENGTH if unlock_ready(power) => {
+            STORMPIKE_STRENGTH if unlock_ready(power, round) => {
                 effects.push_start_effect_in_phase(
                     crate::StartPhase::HeroPower,
                     SideStartEffect::QueueSpaceSummon {

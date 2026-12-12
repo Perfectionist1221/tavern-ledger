@@ -1002,6 +1002,7 @@ fn apply_side_snapshot_common(
     side_fighter: Fighter,
     warband: &mut Warband,
     start_mode: StartMode,
+    round: Option<i64>,
     unsupported: &mut Vec<UnsupportedEffect>,
 ) {
     flag_effects_with_unlogged_counters(state, side, side_fighter, warband, unsupported);
@@ -1031,7 +1032,7 @@ fn apply_side_snapshot_common(
                 continue;
             };
             if matches!(card_id, "BG22_HERO_002p" | "BG22_HERO_003p")
-                && crate::rules::hero_powers::unlock_ready(power)
+                && crate::rules::hero_powers::unlock_ready(power, round)
                 && state
                     .minions
                     .iter()
@@ -1803,6 +1804,7 @@ fn build_snapshot_scenario_impl(
                 side_fighter,
                 warband,
                 StartMode::FirstAttackSnapshot,
+                crate::rules::hero_powers::combat_round(snapshot.game.as_ref()),
                 &mut unsupported_effects,
             );
             if has_card(&state.trinkets, SOUL_FERMENTER) == 1
@@ -2266,6 +2268,7 @@ fn build_start_scenario_impl(
                 side_fighter,
                 warband,
                 StartMode::PreCombat,
+                crate::rules::hero_powers::combat_round(snapshot.game.as_ref()),
                 &mut unsupported_effects,
             );
             if side == CombatSide::Opposing && ghost && warband.deity.is_some() {
@@ -2726,6 +2729,9 @@ fn to_duo_warband(
         for minion in &mut warband.minions {
             minion.start_of_combat = None;
             minion.start_of_combat_rule = None;
+            // bgsim patch: the second rule of a minion that has two as well (seen in archived games: a
+            // minion that stayed on had its stats tripled once more, another doubled once more)
+            minion.extra_start_of_combat_rule = None;
         }
         // bgsim patch: ... and so have the Start of Combat effects of the cards in hand
         for minion in &mut warband.hand {
@@ -2843,6 +2849,7 @@ pub fn duo_warband_from_table(
             fighter,
             &mut warband.clone(),
             StartMode::FirstAttackSnapshot,
+            crate::rules::hero_powers::combat_round(snapshot.game.as_ref()),
             &mut reported,
         );
         for effect in reported {

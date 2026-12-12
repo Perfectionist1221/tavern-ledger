@@ -3629,7 +3629,12 @@ impl Tracker {
             || self.entities.get(&id).is_some_and(|entity| {
                 entity.card.as_deref().is_some_and(|card| {
                     card == "TB_BaconShop_8P_PlayerE" || card.starts_with("TB_BaconShopBob")
-                }) || (entity.card.is_none()
+                })
+                // bgsim patch (PATCHES.md #61): a cosmetic pet (CARDTYPE=PET, ZONE=COSMETIC) reacts
+                // to the fight with blocks of its own; they are no Start of Combat effect.
+                || entity.card_type.as_deref() == Some("PET")
+                || entity.zone.as_deref() == Some("COSMETIC")
+                || (entity.card.is_none()
                     && entity
                         .tags
                         .get("CARDTYPE")

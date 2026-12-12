@@ -10,10 +10,10 @@
 |---|---|---|---|---|---|---|---|
 | BATTLEGROUND_SPELL | 0 | 0 | 24 | 0 | 0 | 145 | 169 |
 | ENCHANTMENT | 1 | 0 | 29 | 0 | 2 | 274 | 306 |
-| HERO_POWER | 6 | 0 | 9 | 0 | 0 | 111 | 126 |
+| HERO_POWER | 7 | 0 | 8 | 0 | 0 | 111 | 126 |
 | MINION | 94 | 442 | 0 | 0 | 2 | 968 | 1506 |
 
-## 已实现并核对（101 张）
+## 已实现并核对（102 张）
 
 | 编号 | 名称 | 类型 | 等级 | 存档出现 | 本版出场 | 依据 |
 |---|---|---|---|---|---|---|
@@ -99,7 +99,8 @@
 | `TB_BaconShop_HP_033t_SKIN_B` | Book-eating Amalgam | MINION | 1 | 是 | 40 | 结果级核对（未逐值）：20261206-204011_game14 第 3 回合触发 1 次（实际结果预测概率 1.00）；20261206-204011_game14 第 6 回合触发 1 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
 | `BG20_HERO_282p` | Fragrant Phylactery | HERO_POWER | - | 是 | 0 | 结果级核对（未逐值）：20261206-142413_game5 第 3 回合触发 1 次（实际结果预测概率 0.99）；无标记、实际伤害在预测区间内 |
 | `BG22_HERO_000p_Alt` | Lock and Load | HERO_POWER | - | 是 | 0 | 结果级核对（未逐值）：20261206-142413_game5 第 9 回合触发 1 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
-| `BG22_HERO_003p` | Stormpike Strength | HERO_POWER | - | 是 | 0 | 结果级核对（未逐值）：20261206-142413_game5 第 13 回合触发 1 次（实际结果预测概率 1.00）；20261206-145623_game6 第 9 回合触发 1 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
+| `BG22_HERO_002p` | Frostwolf Fervor | HERO_POWER | - | 是 | 0 | 20261211-223904_game6 第 2 回合：技能未解锁，实战没有召唤复制、平局（修正前模拟召唤了复制，算成必负；修正后平 100%）；第 9 回合（已解锁）实战触发 1 次，预测负 100%、实际负（PATCHES #59，测试 frostwolf_fervor_and_stormpike_strength_do_nothing_before_turn_7）；第 7 回合才解锁，之前不触发（PATCHES #59）；按回合数判断，技能自身的标签解锁前后相同 |
+| `BG22_HERO_003p` | Stormpike Strength | HERO_POWER | - | 是 | 0 | 结果级核对（未逐值）：20261206-142413_game5 第 13 回合触发 1 次（实际结果预测概率 1.00）；20261206-145623_game6 第 9 回合触发 1 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内；第 7 回合才解锁，之前不触发（PATCHES #59，20261206-162217_game9 每回合都有它：第 1–6 回合不触发、第 7 回合起触发）；实战核对记录都在第 7 回合之后 |
 | `BG23_HERO_201p` | Tentacular | HERO_POWER | - | 是 | 0 | 20261206-135835_game4 第 3、11 回合：对手 Tentacular 技能 TAG_SCRIPT_DATA_NUM_1 为 2，实战开战时召唤 2/2 触手（第 18370 行），模拟召唤同样大小（PATCHES #41，测试 tentacular_is_ready_before_combat_without_the_readiness_tag）；两场无标记，实际结果预测概率 1.00，伤害在区间内 |
 | `BG25_010_G` | Handless Forsaken | MINION | 3 | 是 | 0 | 结果级核对（未逐值）：20261206-142413_game5 第 10 回合触发 2 次（实际结果预测概率 0.98）；20261206-204011_game14 第 13 回合触发 2 次（实际结果预测概率 1.00） 等 3 场；无标记、实际伤害在预测区间内 |
 | `BG25_022_G` | Scarlet Skull | MINION | 2 | 是 | 0 | 结果级核对（未逐值）：20261206-151854_game7 第 9 回合触发 6 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
@@ -114,7 +115,7 @@
 | `BG37_039_G` | Saronite Colossus | MINION | 4 | 是 | 0 | 结果级核对（未逐值）：20261206-142413_game5 第 10 回合触发 8 次（实际结果预测概率 0.98）；无标记、实际伤害在预测区间内；37.2.2 补丁（PATCHES #58）：+24/+24（原 +20/+20）；实战核对记录是补丁前的对局，新数值只按卡面和单元测试核对 |
 | `BG37_182_G` | Defense Mechanism | MINION | 5 | 是 | 0 | 结果级核对（未逐值）：20261206-135835_game4 第 12 回合触发 1 次（实际结果预测概率 1.00）；20261206-145623_game6 第 8 回合触发 2 次（实际结果预测概率 0.84）；无标记、实际伤害在预测区间内 |
 | `BG37_330_G` | U'cha the Mighty | MINION | 4 | 是 | 0 | 结果级核对（未逐值）：20261206-142413_game5 第 8 回合触发 2 次（实际结果预测概率 0.99）；无标记、实际伤害在预测区间内 |
-| `BG37_900e` | Unholy Ritual | ENCHANTMENT | - | 是 | 0 | 同上：9 个邪恶仪式乘提图斯 3 倍，每次两只 1/1 骷髅，与实战块数一致；37.2.2 补丁（PATCHES #58）：亡语召唤一只 1/1 骷髅（原为两只）；实战核对记录是补丁前的对局，新数值只按卡面和单元测试核对 |
+| `BG37_900e` | Unholy Ritual | ENCHANTMENT | - | 是 | 0 | 同上：9 个邪恶仪式乘提图斯 3 倍，每次两只 1/1 骷髅，与实战块数一致；37.2.2 补丁（PATCHES #58）：亡语召唤一只 1/1 骷髅（原为两只）；实战核对记录是补丁前的对局，新数值只按卡面和单元测试核对；一个随从身上超过 11 个仪式时不再被截断（PATCHES #60，20261211-225957_game7 第 13 回合 28 个仪式，进击后全场身材与实战逐值一致） |
 | `TB_BaconShop_HERO_76_Buddy_G` | Spirit of Air | MINION | 1 | 是 | 0 | 结果级核对（未逐值）：20261206-201425_game13 第 9 回合触发 3 次（实际结果预测概率 1.00）；20261206-201425_game13 第 10 回合触发 1 次（实际结果预测概率 0.88）；无标记、实际伤害在预测区间内 |
 | `TB_BaconShop_HP_107` | Sprout It Out! | HERO_POWER | - | 是 | 0 | 结果级核对（未逐值）：20261205-222301_game2 第 1 回合触发 2 次（实际结果预测概率 1.00）；20261205-222301_game2 第 2 回合触发 2 次（实际结果预测概率 1.00） 等 5 场；无标记、实际伤害在预测区间内 |
 | `TB_BaconUps_135` | Monstrous Macaw | MINION | 4 | 是 | 0 | 结果级核对（未逐值）：20261205-222301_game2 第 12 回合触发 2 次（实际结果预测概率 1.00）；20261206-204011_game14 第 9 回合触发 1 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
@@ -566,7 +567,7 @@
 | `TB_BaconUps_251` | Deadly Spore | MINION | 3 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 keyword_only_cards_carry_their_keywords |
 | `TB_BaconUps_307` | Fish of N'Zoth | MINION | 1 |  | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_c.rs 的 fish_of_nzoth_golden_gains_a_deathrattle_twice |
 
-## 已实现未核对（62 张）
+## 已实现未核对（61 张）
 
 | 编号 | 名称 | 类型 | 等级 | 存档出现 | 本版出场 | 依据 |
 |---|---|---|---|---|---|---|
@@ -574,7 +575,6 @@
 | `BG34_889` | Brood of Nozdormu | BATTLEGROUND_SPELL | 5 | 是 | 10265 | start of combat: double your left-most minion's attack. |
 | `BG20_HERO_100p` | Glory of Combat | HERO_POWER | - | 是 | 0 | after a friendly minion kills an enemy, give it +1 attack permanently. |
 | `BG20_HERO_282e2` | Impending Sacrifice | ENCHANTMENT | - | 是 | 0 | deathrattle: give your other minions this minion's stats. |
-| `BG22_HERO_002p` | Frostwolf Fervor | HERO_POWER | - | 是 | 0 | once you have space each combat, summon a copy of your highest-attack minion. |
 | `BG22_HERO_305p` | Broodmother | HERO_POWER | - | 是 | 0 | 开战前模式：雏龙大小取技能 TAG_SCRIPT_DATA_NUM_1，同场每只 +1/+1，立即攻击（与 Firestone 一致，PATCHES #41） |
 | `BG25_011pe` | Undead Bonus Attack Player Enchant [DNT] | ENCHANTMENT | - | 是 | 0 | recruit-only text |
 | `BG25_HERO_103pe` | Impending Death | ENCHANTMENT | - | 是 | 0 | will be destroyed and reanimated. |

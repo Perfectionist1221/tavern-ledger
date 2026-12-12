@@ -598,3 +598,36 @@ done
 - 没有按版本号区分：`is_season_15_build` 比较的是"不小于 258741"，37.2.2 的版本号仍然成立；37.2.0 的旧存档现在也按新数值模拟。
 - 证据：补丁后的 enUS 卡牌数据（卡面文字和身材）。没有补丁后的对局存档；上面标了"推断"的三处幅度没有来源可查。
 - 测试：`simsidecar/tests/cards_patch_37_2_2.rs`（15 条，按卡牌编号）；`tests/cards_round3.rs`、`cards_round4.rs`、`cards_round4_mid.rs`、`cards_round5_a.rs`、`cards_round5_b.rs`、`cards_round5_c.rs` 里涉及这些牌的断言改成新数值，其中三条原来靠啃笼者"野兽攻击时施放祝福"来施放法术的测试，改用时空扭曲高德林的亡语施放；测试用的卡牌表 `tests/fixtures/pool_cards.json` 按补丁后的数据重新生成。`tests/cinder_patches.rs` 的 `every_titus_repeat_of_a_deathrattle_feeds_thundering_abomination_on_a_full_board` 重现的是补丁前一场实战的数值（338/330），雷鸣憎恶改值后不再通过，没有改它。
+
+### 59. 霜狼狂热、雷矛之力在第 7 回合才解锁
+
+- 位置：`bg-sim-core/src/rules/hero_powers.rs`（`unlock_ready` 多收一个回合数，新增 `combat_round`、`UNLOCK_TURN`；`apply_combat_effects` 多收快照里的游戏实体）；`bg-sim-core/src/observed/effects.rs`（`combat_effects` 把游戏实体传下去）；`bg-sim-core/src/observed/mod.rs`（`apply_side_snapshot_common` 多收回合数，三处调用跟着传，其中一处在双打的 `duo_warband_from_table` 里）。
+- 上游行为：德雷克塔尔的霜狼狂热（`BG22_HERO_002p`）和范达尔的雷矛之力（`BG22_HERO_003p`）"每场战斗有空位时召唤攻击力/生命值最高的随从的复制（第 7 回合解锁）"。上游用技能实体的标签判断是否解锁（`BACON_HERO_POWER_ACTIVATED`、`TAG_SCRIPT_DATA_NUM_1`、`_NUM_2`）。实际日志里这些标签从第 1 回合起就是"已解锁"的样子（`NUM_1` 为 1、`ACTIVATED` 为 1），解锁前后完全相同，所以模拟从第 1 回合起每场都召唤复制。
+- 改动：快照里有游戏实体的 `TURN` 时，换算成酒馆回合（两个 `TURN` 一回合），小于 7 就不挂这个开战效果，也不排进"有空位再召唤"的队列；读不到回合时仍按标签判断。
+- 证据：`20261211-223904_game6.log` 第 2 回合，对手德雷克塔尔 1/3 对本方 2/1 圣盾风怒：实战没有召唤复制，平局；修正前模拟召唤一个 1/3 的复制，算成必负（实际结果的预测概率 0%），修正后平 100%。同一局第 9 回合（技能战斗副本的标签与第 2 回合逐项相同）实战触发了。全部存档里有 12 份出现过这两个技能，其中：`20261206-162217_game9.log` 每回合都有雷矛之力的战斗副本，第 1–6 回合没有触发块，第 7、8、10–16 回合各触发一次；`20261206-170050_game10.log` 第 3、6 回合不触发，第 9 回合触发。没有见到第 7 回合之前触发的例子。这是 37.2.2 之前就有的错，不是补丁带来的。
+- 测试：`simsidecar/tests/solo_review_1211.rs` 的 `frostwolf_fervor_and_stormpike_strength_do_nothing_before_turn_7`（修正前失败）。
+
+### 60. 一个随从身上的亡语不再只留 12 条
+
+- 位置：`bg-sim-core/src/fight/state.rs`（`Unit::from_minion_compiled` 登记亡语的循环，`Board::push_unit_dr`、`unit_dr_at`，新增 `unit_dr_run` 和三个 `DR_RUN_*` 常量）；`bg-sim-core/src/fight/mod.rs`（`trigger_unit_deathrattles` 的亡语循环；两处把亡语抄给别的随从的地方跟着按条数抄）。
+- 上游行为：每个随从最多存 12 条亡语（自身 2 条加溢出表 10 条，`MAX_UNIT_DEATHRATTLES`），多出来的在建局面时被 `.take(12)` 悄悄丢掉，也不报告。邪恶仪式（`BG37_900e`）一类附魔可以在一个随从身上叠几十条：全部存档里最多 43 条（`20261209-005203_game1.log` 第 13 回合），超过 12 条的有 19 场。
+- 改动：同一个随从身上内容相同的亡语共用一个编号；溢出表里的一格改成"编号（低 10 位）加连续重复的条数（高 6 位，最多 64 条）"，连续相同的亡语只占一格，触发时按条数逐条结算（每条照样各自乘提图斯的倍数、各自消耗一次 Deathly Phylactery 的次数）。`Unit` 和 `FightState` 的大小不变。还装不下的情况（12 格都是互不相同的亡语，或编号超过 1023）仍然丢弃，和以前一样。
+- 证据：`20261211-225957_game7.log` 第 13 回合。本方时空扭曲护植绿龙、带 28 个邪恶仪式的血色骷髅、金色提图斯、时空扭曲食尸鬼、雷鸣憎恶，满场。护植绿龙进击触发骷髅的 29 条亡语各 3 次：实战里食尸鬼触发 87 次，全场每个随从 +348/+261（例如巴琳达 926/698 → 1274/959），憎恶 970/905 → 2074/1922。修正前模拟只结算 12 条，每个随从 +144/+108，预测"赢时打 14–25"，实际 34（上限）；修正后模拟的全场身材与实战逐值一致，区间 23–34。同一局第 14、15 回合（33、37 条）的区间从 33–36、20–29 变为 35–36、20–30（实际 35、30）。
+- 测试：`simsidecar/tests/solo_review_1211.rs` 的 `every_one_of_dozens_of_deathrattles_on_one_minion_triggers`、`runs_of_deathrattles_keep_their_number_whatever_it_is`（修正前失败）。
+
+### 61. 宠物的触发块不算开战时效果
+
+- 位置：`bg-state-engine/src/lib.rs`（`Tracker::is_system_source`）；`simsidecar/src/main.rs` 的 `start_of_combat_block` 同样不把宠物算进去。
+- 上游行为：开战前局面在 `STEP=MAIN_START` 之后第一个"非系统来源"的块开始时取。系统来源只认游戏实体、玩家、鲍勃、占位玩家和没有卡牌的实体。酒馆宠物（`CARDTYPE=PET`、`ZONE=COSMETIC`，卡牌编号 `PET_*`）会对战斗做出反应，有自己的 TRIGGER 块，被当成了开战时效果。多数战斗里宠物的块排在双方阵容摆好之后，没有影响；但有的战斗 `MAIN_START` 先于对手阵容的复制出现，宠物的块紧随其后，局面就取在对手阵容还没摆上来的时候。
+- 改动：`CARDTYPE=PET` 或 `ZONE=COSMETIC` 的实体算系统来源。
+- 证据：`20261211-223904_game6.log` 第 1 回合：取到的开战前局面是本方 1 个随从对 0 个、对手英雄缺失，模拟报"hero Tavern Tiers are missing"，这一场没有胜率。修正后局面是 1 对 1，预测胜 100%、打 2，实战胜、打 2。11 份单排存档其余各场的结果不变。
+- 测试：`simsidecar/tests/solo_review_1211.rs` 的 `a_pets_block_does_not_fix_the_start_before_the_opposing_board_is_laid_out`（修正前失败）；`simsidecar/src/main.rs` 的 `start_of_combat_blocks_are_those_of_card_entities_other_than_the_shop`。
+
+### 62. 双打：留在场上的一方，第二条开战时规则也不再重跑
+
+- 位置：`bg-sim-core/src/observed/mod.rs`（`to_duo_warband`，`clear_soc` 分支）。
+- 之前的行为（第 57 条前后我们自己的代码）：留在场上的一方开战时效果已经结算过，取阵容时清掉 `start_of_combat` 和 `start_of_combat_rule`，却漏了 `extra_start_of_combat_rule`，带两条开战时规则的随从在队友上场后被再结算一次。
+- 改动：同一处把 `extra_start_of_combat_rule` 也清掉。
+- 证据：`20261212-004244_game10.log` 第 13 回合最后一段，对手留场的 `BG35_883_G` 4503/3014 被再乘 3 成 13509/9042；`20261211-233939_game8.log` 第 9 回合最后一段，本方留场的 `BG37_888` 90/30 被再翻倍成 180/30（这一行的胜率修正前后相同）。修正后前一行从负 100% 变成胜 9%、平 10%、负 81%（实战负）。
+- 测试：没有单独的单元测试；上面两行是用存档重放核对的。
+

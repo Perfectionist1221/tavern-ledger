@@ -158,6 +158,12 @@ fn board_rows(s: &Side, first_id: u32) -> (Vec<Value>, Vec<Value>, Vec<Value>) {
 /// The fight of two sides as cinder's log layer builds it before combat (Season 15 build, tavern
 /// tier 6, 30 health, no damage cap). The first side is "friendly".
 pub fn fight(ours: Side, theirs: Side) -> Scenario {
+    fight_with(ours, theirs, |_| {})
+}
+
+/// Like `fight`, after `edit` changed the logged fight (the JSON of a `bg_state_engine::Combat`:
+/// "snapshot" and "start"."snapshot" hold the entities; add a "game" entity or "hero_powers" there).
+pub fn fight_with(ours: Side, theirs: Side, edit: impl FnOnce(&mut Value)) -> Scenario {
     let (our_minions, our_entities, our_hand) = board_rows(&ours, 100);
     let (their_minions, their_entities, their_hand) = board_rows(&theirs, 200);
     let player = |s: &Side, id: u32| {
@@ -188,11 +194,12 @@ pub fn fight(ours: Side, theirs: Side) -> Scenario {
         f
     };
     let setup = json!({"hs_build": 999_999, "friendly": fighter(&ours), "opposing": fighter(&theirs), "damage_cap": "uncapped", "first_attacker": null});
-    let combat: bg_state_engine::Combat = serde_json::from_value(json!({
+    let mut logged = json!({
         "round": 10, "clock": "20:00:00", "friendly": our_minions, "opposing": their_minions, "setup": setup, "snapshot": snapshot,
         "start": {"clock": "20:00:00", "friendly": our_minions, "opposing": their_minions, "setup": setup, "snapshot": snapshot},
-    }))
-    .expect("combat");
+    });
+    edit(&mut logged);
+    let combat: bg_state_engine::Combat = serde_json::from_value(logged).expect("combat");
     bg_sim_core::observed::scenario_from_combat(&combat, &CARDS, StartMode::PreCombat).expect("scenario")
 }
 

@@ -86,9 +86,10 @@ pub struct Duo {
     on_table: [Option<u32>; 2],
     been_on: [Vec<u32>; 2],
     windows_closed: u32,
-    /// This combat, per side: the board (entity ids, left to right) when its last attack began, and
-    /// the position of the attacker in it.
-    last_attack: [Option<(Vec<u32>, usize)>; 2],
+    /// This combat, per side: the minions (entity ids) that have attacked in the pass over the board
+    /// now under way, and the last attacker.
+    attacked: [Vec<u32>; 2],
+    last_attacker: [Option<u32>; 2],
 }
 
 /// The sum of Attack and Health over a board.
@@ -102,7 +103,8 @@ fn grown(board: &DuoWarband, rate: f64, age: u32) -> DuoWarband {
     let factor = rate.powi(age.min(8) as i32).clamp(1.0, 4.0);
     let mut out = board.clone();
     if factor > 1.0 {
-        for minion in &mut out.minions {
+        // the hand too: a minion that takes the stats of the hand at the start of combat is as big as it
+        for minion in out.minions.iter_mut().chain(out.hand.iter_mut()) {
             minion.attack = (f64::from(minion.attack) * factor).round() as i32;
             minion.health = (f64::from(minion.health) * factor).round().max(1.0) as i32;
         }
@@ -200,7 +202,8 @@ impl Duo {
         self.on_table = [None, None];
         self.been_on = [Vec::new(), Vec::new()];
         self.windows_closed = 0;
-        self.last_attack = [None, None];
+        self.attacked = [Vec::new(), Vec::new()];
+        self.last_attacker = [None, None];
         let (Some(local), Some(table)) = (self.local, tracker.capture_table()) else {
             return;
         };
@@ -223,9 +226,14 @@ impl Duo {
             return;
         };
         for (side, board) in [&table.friendly, &table.opposing].into_iter().enumerate() {
-            let ids: Vec<u32> = board.iter().map(|m| m.entity_id).collect();
-            if let Some(at) = ids.iter().position(|&id| id == attacker) {
-                self.last_attack[side] = Some((ids, at));
+            if !board.iter().any(|m| m.entity_id == attacker) {
+                continue;
+            }
+            // the same minion again is a second swing (Windfury), not a new turn
+            if self.last_attacker[side] != Some(attacker) {
+                let able: Vec<u32> = board.iter().filter(|m| m.attack.unwrap_or(0) > 0).map(|m| m.entity_id).collect();
+                note_attack(&mut self.attacked[side], attacker, &able);
+                self.last_attacker[side] = Some(attacker);
             }
         }
     }
@@ -254,11 +262,13 @@ impl Duo {
             let (mut board, side_unsure) = observed::duo_warband_from_table(&table, sides[side], cards, !fresh).ok()?;
             unsure.extend(side_unsure.iter().cloned());
             if fresh {
-                self.last_attack[side] = None;
-            } else if let Some((order, at)) = &self.last_attack[side] {
-                let ids: Vec<u32> = if side == 0 { &table.friendly } else { &table.opposing }.iter().map(|m| m.entity_id).collect();
-                if ids.len() == board.minions.len() {
-                    board.next_attacker = next_in_order(order, *at, &ids);
+                self.attacked[side].clear();
+                self.last_attacker[side] = None;
+            } else if self.last_attacker[side].is_some() {
+                let seen = if side == 0 { &table.friendly } else { &table.opposing };
+                if seen.len() == board.minions.len() {
+                    let row: Vec<(u32, bool)> = seen.iter().map(|m| (m.entity_id, m.attack.unwrap_or(0) > 0)).collect();
+                    board.next_attacker = next_to_attack(&row, &self.attacked[side]);
                 }
             }
             if let (true, Some(player)) = (fresh, came_on[side]) {
@@ -268,6 +278,11 @@ impl Duo {
             now[side] = Some(board);
         }
         let settings = settings?;
+        // A window nobody came on in, with one side's table empty: the round is already decided (the
+        // game only moves the winners' partner's minions across). Odds here would be hindsight.
+        if came_on == [None, None] && now.iter().flatten().any(|board| board.minions.is_empty()) {
+            return None;
+        }
         let mut reserve = [empty_warband(), empty_warband()];
         let mut ages = [None, None];
         for side in 0..2 {
@@ -340,14 +355,25 @@ pub fn attacker_entity(line: &[u8]) -> Option<u32> {
     std::str::from_utf8(&digits).ok()?.parse().ok()
 }
 
-/// Whose turn it is on a board that goes on fighting: the first minion still there after the last
-/// attacker, in the order the board had when it attacked (the attacker itself last); 0 when none of
-/// them is left. Minions summoned since are passed over: an approximation.
-fn next_in_order(order: &[u32], attacker: usize, now: &[u32]) -> u8 {
-    (1..=order.len())
-        .map(|step| order[(attacker + step) % order.len()])
-        .find_map(|id| now.iter().position(|&here| here == id))
-        .unwrap_or(0) as u8
+/// Notes that `attacker` begins a turn. A pass over the board is over once every minion that can attack
+/// (`able`) has: the next attacker opens a new one.
+fn note_attack(attacked: &mut Vec<u32>, attacker: u32, able: &[u32]) {
+    if able.iter().all(|id| attacked.contains(id)) {
+        attacked.clear();
+    }
+    if !attacked.contains(&attacker) {
+        attacked.push(attacker);
+    }
+}
+
+/// Whose turn it is on a board that goes on fighting: the leftmost minion that can attack and has not
+/// yet in the pass under way (`row`: entity id and whether it has Attack, left to right); the leftmost
+/// when all have. A minion summoned or reborn since counts as not having attacked, as in the archived
+/// games (a reborn 4/1 went next and died on a Taunt, which decided the round): of 208 boards that
+/// stayed on, this names the minion that attacked next 202 times, going on from the minion after the
+/// last attacker in the old order 185 times.
+fn next_to_attack(row: &[(u32, bool)], attacked: &[u32]) -> u8 {
+    row.iter().position(|(id, able)| *able && !attacked.contains(id)).unwrap_or(0) as u8
 }
 
 fn table_minions(table: &Combat) -> Vec<String> {
@@ -441,14 +467,24 @@ mod tests {
     }
 
     #[test]
-    fn a_board_that_stays_on_goes_on_from_the_minion_after_its_last_attacker() {
-        assert_eq!(next_in_order(&[10, 11, 12], 0, &[10, 11, 12]), 1);
-        assert_eq!(next_in_order(&[10, 11, 12], 2, &[10, 11, 12]), 0);
-        assert_eq!(next_in_order(&[10, 11, 12], 0, &[10, 12]), 1);      // the next one died: the one after it
-        assert_eq!(next_in_order(&[10, 11, 12], 1, &[10, 12]), 1);      // the attacker died: still the one after it
-        assert_eq!(next_in_order(&[10, 11], 0, &[10, 20, 11]), 2);      // a token in between is passed over
-        assert_eq!(next_in_order(&[10, 11], 0, &[10]), 0);              // only the attacker is left
-        assert_eq!(next_in_order(&[10, 11], 0, &[30]), 0);
+    fn a_board_that_stays_on_goes_on_with_the_leftmost_minion_yet_to_attack() {
+        let row = |ids: &[u32]| ids.iter().map(|&id| (id, true)).collect::<Vec<_>>();
+        assert_eq!(next_to_attack(&row(&[10, 11, 12]), &[10]), 1);
+        assert_eq!(next_to_attack(&row(&[10, 11, 12]), &[10, 11, 12]), 0);   // all have: a new pass from the left
+        assert_eq!(next_to_attack(&row(&[10, 12]), &[10]), 1);               // the next one died: the one after it
+        assert_eq!(next_to_attack(&row(&[10, 20, 11]), &[10]), 1);           // a minion reborn or summoned since goes first
+        assert_eq!(next_to_attack(&[(10, true), (11, false), (12, true)], &[10]), 2);   // no Attack: passed over
+        assert_eq!(next_to_attack(&row(&[30]), &[10, 11]), 0);
+        assert_eq!(next_to_attack(&[], &[10]), 0);
+        // a pass is over once every minion that can attack has
+        let mut attacked = Vec::new();
+        note_attack(&mut attacked, 10, &[10, 11]);
+        note_attack(&mut attacked, 11, &[10, 11]);
+        assert_eq!(attacked, vec![10, 11]);
+        note_attack(&mut attacked, 10, &[10, 11]);
+        assert_eq!(attacked, vec![10]);
+        note_attack(&mut attacked, 12, &[10, 12]);                           // 11 died, 12 was summoned
+        assert_eq!(attacked, vec![10, 12]);
     }
 
     #[test]

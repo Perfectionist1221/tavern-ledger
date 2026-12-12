@@ -193,7 +193,9 @@ fn odds_json(o: &Outcome) -> Option<Value> {
         }
         return Some(Value::Object(out));
     }
-    // Mean, largest, 10th and 90th percentile damage over the trials won (dealt) or lost (taken).
+    // Mean, smallest, largest, 10th and 90th percentile damage over the trials won (dealt) or lost
+    // (taken). p10-p90 leaves a tenth of those trials out on either side: "min" and "max" say how far
+    // the rest reaches.
     for (key, sign) in [("damage_dealt", 1_i32), ("damage_taken", -1_i32)] {
         let mut side: Vec<(i32, u64)> = o.damage.iter()
             .map(|&(damage, count)| (i32::from(damage) * sign, u64::from(count)))
@@ -201,10 +203,12 @@ fn odds_json(o: &Outcome) -> Option<Value> {
             .collect();
         side.sort_unstable();
         let trials: u64 = side.iter().map(|&(_, count)| count).sum();
-        if let (Some(&(max, _)), Some(p10), Some(p90)) = (side.last(), percentile(&side, 10), percentile(&side, 90)) {
+        if let (Some(&(min, _)), Some(&(max, _)), Some(p10), Some(p90)) =
+            (side.first(), side.last(), percentile(&side, 10), percentile(&side, 90))
+        {
             let sum: u64 = side.iter().map(|&(d, count)| d as u64 * count).sum();
             let mean = (sum as f64 / trials as f64 * 10.0).round() / 10.0;
-            out.insert(key.into(), json!({"mean": mean, "max": max, "p10": p10, "p90": p90}));
+            out.insert(key.into(), json!({"mean": mean, "min": min, "max": max, "p10": p10, "p90": p90}));
         }
     }
     if let Some(n) = o.lethal_dealt {
@@ -367,7 +371,8 @@ fn is_main_start(line: &[u8]) -> bool {
 }
 
 /// A GameState block other than an attack whose source is a card entity other than the shop
-/// (Bob, the player placeholder) or an unknown entity: in combat, a start-of-combat effect.
+/// (Bob, the player placeholder), a cosmetic pet or an unknown entity: in combat, a start-of-combat
+/// effect.
 fn start_of_combat_block(line: &[u8]) -> bool {
     if find(line, b"GameState.").is_none() {
         return false;
@@ -386,7 +391,8 @@ fn start_of_combat_block(line: &[u8]) -> bool {
         return false;
     };
     let id: Vec<u8> = card.iter().copied().take_while(|&b| b != b' ' && b != b']').collect();
-    !id.is_empty() && !id.starts_with(b"TB_BaconShop")
+    // a cosmetic pet (cardId PET_*, zone COSMETIC) reacts to the fight; it is no effect either
+    !id.is_empty() && !id.starts_with(b"TB_BaconShop") && !id.starts_with(b"PET_")
 }
 
 /// The GameEntity's tag 3533 dropping to 0: a setup window of a combat has ended (both boards are
@@ -737,6 +743,7 @@ mod tests {
         assert!(!start_of_combat_block(block(minion, "ATTACK").as_bytes()));
         for system in ["GameEntity", "SomePlayer", "[entityName=Bob id=67 zone=PLAY zonePos=0 cardId=TB_BaconShopBob player=9]",
                        "[entityName=x id=5 zone=PLAY zonePos=0 cardId=TB_BaconShop_8P_PlayerE player=1]",
+                       "[entityName=x id=145 zone=COSMETIC zonePos=0 cardId=PET_4_3 player=12]",
                        "[entityName=UNKNOWN ENTITY [cardType=INVALID] id=70 zone=SETASIDE zonePos=0 cardId= player=1]"] {
             assert!(!start_of_combat_block(block(system, "TRIGGER").as_bytes()), "{system}");
         }
@@ -779,8 +786,8 @@ mod tests {
         assert_eq!(v["minions"], json!(["BG37_123", "BG26_800"]));
         // dealt: (5*12000 + 19*426) / 12426 = 5.48...; taken: (14*45 + 3*6700) / 6745 = 3.07...
         // p10 / p90 by nearest rank: dealt ranks 1243 and 11184 of 12426 both fall on 5; taken 675 and 6071 of 6745 on 3
-        assert_eq!(v["damage_dealt"], json!({"mean": 5.5, "max": 19, "p10": 5, "p90": 5}));
-        assert_eq!(v["damage_taken"], json!({"mean": 3.1, "max": 14, "p10": 3, "p90": 3}));
+        assert_eq!(v["damage_dealt"], json!({"mean": 5.5, "min": 5, "max": 19, "p10": 5, "p90": 5}));
+        assert_eq!(v["damage_taken"], json!({"mean": 3.1, "min": 3, "max": 14, "p10": 3, "p90": 3}));
         assert_eq!(v["lethal_dealt"], 0.0);
         assert_eq!(v["lethal_taken"], 0.012);
         let line = serde_json::to_string(&v).unwrap();
@@ -804,7 +811,7 @@ mod tests {
         for absent in ["opponent_player_id", "lethal_dealt", "lethal_taken", "damage_dealt"] {
             assert!(!keys.iter().any(|k| k == absent), "{absent} in {keys:?}");
         }
-        assert_eq!(v["damage_taken"], json!({"mean": 4.0, "max": 4, "p10": 4, "p90": 4}));
+        assert_eq!(v["damage_taken"], json!({"mean": 4.0, "min": 4, "max": 4, "p10": 4, "p90": 4}));
         assert_eq!((v["win"].as_f64(), v["tie"].as_f64(), v["loss"].as_f64()), (Some(0.0), Some(0.0), Some(1.0)));
         assert_eq!(v["sims"], 1);
         assert_eq!(v["unsupported"], json!([]));
@@ -829,6 +836,9 @@ mod tests {
         let (dealt, taken) = spread(vec![(-2, 100), (-30, 1), (4, 3), (11, 1)]);
         assert_eq!((dealt["p10"].clone(), dealt["p90"].clone()), (json!(4), json!(11)));
         assert_eq!((taken["p10"].clone(), taken["p90"].clone()), (json!(2), json!(2)));
+        // the range leaves the rare trial out; min and max do not
+        assert_eq!((taken["min"].clone(), taken["max"].clone()), (json!(2), json!(30)));
+        assert_eq!((dealt["min"].clone(), dealt["max"].clone()), (json!(4), json!(11)));
         // 9 losses taking 1, 1 taking 20: rank ceil(90 * 10 / 100) = 9 is still 1; 10 + 1 more moves it.
         let (_, taken) = spread(vec![(-1, 9), (-20, 1)]);
         assert_eq!((taken["p10"].clone(), taken["p90"].clone()), (json!(1), json!(1)));
@@ -839,11 +849,11 @@ mod tests {
     #[test]
     fn damage_percentiles_of_a_single_point_and_of_one_sided_results() {
         let (dealt, taken) = spread(vec![(6, 500)]);
-        assert_eq!(dealt, json!({"mean": 6.0, "max": 6, "p10": 6, "p90": 6}));
+        assert_eq!(dealt, json!({"mean": 6.0, "min": 6, "max": 6, "p10": 6, "p90": 6}));
         assert_eq!(taken, Value::Null);
         let (dealt, taken) = spread(vec![(-9, 1)]);
         assert_eq!(dealt, Value::Null, "all lost: no damage_dealt");
-        assert_eq!(taken, json!({"mean": 9.0, "max": 9, "p10": 9, "p90": 9}));
+        assert_eq!(taken, json!({"mean": 9.0, "min": 9, "max": 9, "p10": 9, "p90": 9}));
         let (dealt, taken) = spread(vec![(0, 10)]);
         assert_eq!((dealt, taken), (Value::Null, Value::Null), "all tied");
     }
