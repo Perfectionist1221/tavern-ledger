@@ -1811,6 +1811,16 @@ def test_place_swaps_in_the_burst_that_levels_two_players_end_as_the_tags_say():
     _feed(t, [_ACTION, _place(11, 4), _place(10, 5)])                   # 招募阶段开始后血量没变的对调：不显示
     assert _places(t) == {1: 4, 2: 5}
 
+def test_swaps_before_a_recruit_phase_gets_under_way_are_shown_even_with_health_unchanged():
+    # 实战（20261213 一局）：两人整场战斗都没掉血、一直同血，服务器在新回合开头的几步里把两人对调，
+    # 游戏画面按最后的名次显示。招募阶段正式开始时，以当时的名次为准。
+    t = _level_game()
+    _feed(t, [_turn(2), _turn(3), _place(10, 4), _place(11, 5), _place(11, 4), _place(10, 5),
+              _place(10, 4), _place(11, 5), _ACTION])
+    assert _places(t) == {1: 4, 2: 5}
+    _feed(t, [_place(11, 4), _place(10, 5)])       # 之后招募阶段里的对调照旧不显示
+    assert _places(t) == {1: 4, 2: 5}
+
 def test_players_not_level_on_health_follow_the_place_tags():
     t = _feed(BGTracker(), create_game_lines() + [_turn(1), P + "TAG_CHANGE Entity=10 tag=DAMAGE value=5 ",
                                                   _place(11, 4), _place(10, 5)])

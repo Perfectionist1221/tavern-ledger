@@ -509,6 +509,12 @@ class BGTracker:
             self._end_game()
         elif tag == "STEP":
             if new.strip() == "MAIN_ACTION" and not self._in_combat_turn():  # a recruit phase is under way
+                # ... with the places its opening steps ended on, whether or not anybody's health changed
+                # (seen in a saved game: two players level through a whole combat, swapped in those steps,
+                # shown as the last tags said)
+                placed = {pid: tag for pid, (tag, _, _) in self._tag_places().items() if tag > 0}
+                if len(set(placed.values())) == len(placed):
+                    self._shown_place = placed
                 self._phase_health = {pid: health for pid, (_, health, _) in self._tag_places().items()}
         elif tag == _ALT_TAVERN_TAG:
             if _int(new) != 1:
@@ -987,7 +993,8 @@ class BGTracker:
         nobody's health changing (seen in a saved game: two players on 10, swapped in the middle of a recruit
         phase), and the client leaves the portraits where they were. So when every player whose tag differs
         from the place last shown is alive, has the health he had when the last recruit phase got under way
-        (STEP=MAIN_ACTION), and they are all level, the places last shown stay. Not the health the places last
+        (STEP=MAIN_ACTION), and they are all level, the places last shown stay; the places the tags give at
+        that step are always shown. Not the health the places last
         shown were reached with: a combat's outcome that brings a player level with another swaps the two
         back and forth, each step a clean order, up to the opening steps of the next turn, and the client ends
         on the last one (seen in a saved game: the local player down to 3 like another, four swaps after the
