@@ -157,6 +157,7 @@ bash tools/install_autostart.sh
 | 看某个对手的详细信息 | 鼠标悬停在排行栏的头像上 |
 | 隐藏或显示整个浮层 | Control+Option+B |
 | 校准模式 | Control+Option+L |
+| 展开或收起阵容表 | 点屏幕右边的"阵容"标签，或按 Control+Option+C |
 
 插件会随炉石自动启动和退出，不需要手动开关。
 

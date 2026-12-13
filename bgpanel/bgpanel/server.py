@@ -16,10 +16,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Callable
 
-from bgpanel import carddb, cardwatch, encounters, herostats, logkeep, ratings, updatecheck
+from bgpanel import carddb, cardwatch, comps, encounters, herostats, logkeep, ratings, updatecheck
 from bgpanel.art import DEFAULT_DIR as DEFAULT_ART_DIR, ArtCache
 from bgpanel.bgstate import BGTracker
 from bgpanel.carddb import CardDB
+from bgpanel.comps import CompList
 from bgpanel.herostats import HeroStats
 from bgpanel.ratings import RatingBoards
 from bgpanel import layout
@@ -132,7 +133,8 @@ class App:
                  clock: Callable[[], float] = time.monotonic, sim: SimProcess | None = None,
                  hero_stats: HeroStats | None = None, timewarp_stats: TimewarpStats | None = None,
                  duo_hero_stats: HeroStats | None = None, ratings: RatingBoards | None = None,
-                 encounters_path: Path | None = None, card_changes: list[dict] | None = None):
+                 encounters_path: Path | None = None, card_changes: list[dict] | None = None,
+                 comp_list: CompList | None = None):
         self.cards = cards
         # Cards whose text or stats changed since their simulation was checked (cardwatch): id -> name.
         self._changed_cards = {c["id"]: c.get("name") or c["id"] for c in card_changes or []}
@@ -147,7 +149,8 @@ class App:
         self._hero_stats = hero_stats
         self._duo_hero_stats = duo_hero_stats
         self._timewarp_stats = timewarp_stats
-        self._last_stats_metas: tuple = (None, None, None)
+        self._comp_list = comp_list  # the compositions of the patch; refreshed like the statistics
+        self._last_stats_metas: tuple = (None, None, None, None)
         self._sim = sim
         self._last_sim_view: tuple = (None, "off", 0)  # odds, sim status and resyncs last pushed
         self._game_mark: int | None = None  # sim line number of the current game's CREATE_GAME line
@@ -259,7 +262,7 @@ class App:
                 self._last_sim_view = view
                 changed = True
         metas = tuple(stats.meta() if stats is not None else None
-                      for stats in (self._hero_stats, self._duo_hero_stats, self._timewarp_stats))
+                      for stats in (self._hero_stats, self._duo_hero_stats, self._timewarp_stats, self._comp_list))
         if metas != self._last_stats_metas:  # new statistics, or they went out of date
             self._last_stats_metas = metas
             changed = True
@@ -296,8 +299,19 @@ class App:
                 offer["stats"] = warps.lookup(offer.get("card_id") or "") if warps is not None else None
             state["timewarp_stats_meta"] = warps.meta() if warps is not None else None
             self._add_ratings(state)
+            self._add_comps(state)
             state["card_changes"] = len(self._changed_cards)
             return state
+
+    def _add_comps(self, state: dict) -> None:
+        """The patch's compositions as they stand in this lobby (comps.view); the tracker's raw card lists
+        they are worked out from are not passed on."""
+        shop, held = state.pop("shop_cards", []), state.pop("held_cards", [])
+        source, in_game = self._comp_list, bool(state.get("in_game"))
+        seen, complete = comps.lobby_tribes(shop, self.cards) if in_game else ([], False)
+        state["comps"] = comps.view(source.comps(), self.cards, shop, held, in_game) if source is not None else []
+        state["comps_meta"] = source.meta() if source is not None else None
+        state["lobby_tribes"] = {"seen": [comps.TRIBE_NAMES[t] for t in seen], "complete": complete}
 
     def _add_ratings(self, state: dict) -> None:
         """Each named opponent's leaderboard rating (None for the others), what the boards are, and a summary
@@ -685,6 +699,7 @@ def main(argv: list[str] | None = None) -> int:
     hero_stats = None if args.no_hero_stats else HeroStats(herostats.DEFAULT_DIR)
     duo_hero_stats = None if args.no_hero_stats else HeroStats(herostats.DEFAULT_DIR, mode=herostats.DUO)
     timewarp_stats = None if args.no_hero_stats else TimewarpStats(herostats.DEFAULT_DIR, keep=cards.is_timewarp)
+    comp_list = None if args.no_hero_stats else CompList(herostats.DEFAULT_DIR)
     boards = None if args.no_ratings else RatingBoards(herostats.DEFAULT_DIR, lambda: ratings.read_region(args.logs))
     card_changes = cardwatch.changed_cards() if sim is not None else []
     if card_changes:
@@ -693,7 +708,8 @@ def main(argv: list[str] | None = None) -> int:
               "详情：python3 -m bgpanel.cardwatch", flush=True)
     app = App(args.logs, args.archive, cards, sim=sim, hero_stats=hero_stats, timewarp_stats=timewarp_stats,
               duo_hero_stats=duo_hero_stats, ratings=boards,
-              encounters_path=None if args.no_ratings else encounters.DEFAULT_PATH, card_changes=card_changes)
+              encounters_path=None if args.no_ratings else encounters.DEFAULT_PATH, card_changes=card_changes,
+              comp_list=comp_list)
     try:
         server = make_server(app, args.port, ArtCache(args.art_dir, cards))
     except OSError as exc:
@@ -705,7 +721,7 @@ def main(argv: list[str] | None = None) -> int:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     print(f"面板地址：{url}", flush=True)
     stop_stats = threading.Event()
-    sources = [stats for stats in (hero_stats, duo_hero_stats, timewarp_stats) if stats is not None]
+    sources = [stats for stats in (hero_stats, duo_hero_stats, timewarp_stats, comp_list) if stats is not None]
     if sources:  # downloads never block the log loop
         threading.Thread(target=keep_stats_fresh, args=(sources, stop_stats), daemon=True).start()
     if boards is not None:  # its own thread: a whole board takes minutes

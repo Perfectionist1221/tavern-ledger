@@ -5,6 +5,7 @@
 //                          炉石不在前台满 1.5 秒就隐藏，回到前台立即显示（--always-show 关闭这项检查）；
 //                          Control+Option+B 手动隐藏浮层（期间炉石回到前台也不显示），再按一次恢复自动行为；
 //                          Control+Option+L 切换标定模式；
+//                          Control+Option+C 打开或收起阵容表（也可以点它的标题）；
 //                          Control+Option+D 拔线（要先运行一次 tools/install_unplug.sh）；
 //                          战斗阶段页面上有"拔线"按钮，点它等同于按 Control+Option+D。
 import AppKit
@@ -39,6 +40,7 @@ let hotKeySignature = OSType(0x42475050) // 'BGPP'
 let toggleHotKeyID: UInt32 = 1       // Control+Option+B
 let calibrationHotKeyID: UInt32 = 2  // Control+Option+L
 let unplugHotKeyID: UInt32 = 3       // Control+Option+D
+let compsHotKeyID: UInt32 = 4        // Control+Option+C
 let unplugTool = "/usr/local/libexec/bgpanel-unplug" // installed by tools/install_unplug.sh
 
 @MainActor
@@ -90,6 +92,10 @@ final class Shell: NSObject, WKNavigationDelegate {
             }
         case unplugHotKeyID where overlay:
             unplug()
+        case compsHotKeyID where overlay:
+            if pageLoaded {
+                webView.evaluateJavaScript("window.bgToggleComps && window.bgToggleComps()") { _, _ in }
+            }
         default:
             break
         }
@@ -339,6 +345,11 @@ if overlayMode {
     hotKeyRefs.append(unplugRef)
     if unplugStatus != noErr {
         warn("快捷键 Control+Option+D 注册失败（\(unplugStatus)），无法拔线")
+    }
+    let (compsRef, compsStatus) = registerHotKey(kVK_ANSI_C, id: compsHotKeyID)
+    hotKeyRefs.append(compsRef)
+    if compsStatus != noErr {
+        warn("快捷键 Control+Option+C 注册失败（\(compsStatus)），阵容表只能用鼠标点开")
     }
 } else if toggleStatus != noErr {
     warn("快捷键注册失败（\(toggleStatus)），面板将一直显示")

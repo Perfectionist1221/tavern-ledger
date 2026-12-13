@@ -61,6 +61,19 @@ class CardDB:
             return [card["race"]]
         return []
 
+    def is_pool_minion(self, card_id: str) -> bool:
+        """Whether the tavern offers it from the shared pool (not a buddy, a token or a timewarped card)."""
+        return bool(self._cards.get(card_id, {}).get("isBattlegroundsPoolMinion"))
+
+    def card_type(self, card_id: str) -> str | None:
+        kind = self._cards.get(card_id, {}).get("type")
+        return kind if isinstance(kind, str) else None
+
+    def normal_id(self, card_id: str) -> str:
+        """The plain card of a golden one; the id itself for any other."""
+        normal = self._by_dbf.get(self._cards.get(card_id, {}).get("battlegroundsNormalDbfId"))
+        return normal["id"] if normal is not None else card_id
+
     def is_timewarp(self, card_id: str) -> bool:
         return bool(self._cards.get(card_id, {}).get("battlegroundsTimewarpCard"))
 

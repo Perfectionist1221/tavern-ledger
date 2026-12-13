@@ -1496,3 +1496,32 @@ def test_main_reports_a_new_version_in_the_background_unless_told_not_to(monkeyp
     monkeypatch.setattr(server.updatecheck, "check", lambda *a, **k: 1 / 0)
     server._report_update()                   # a failing check says nothing and does not raise
     assert capsys.readouterr().out == ""
+
+
+# ---- 阵容表 ----
+
+class _FakeComps:
+    def comps(self):
+        return [{"id": "undead_overflow", "name_en": "Undead Overflow", "patch": "37.2.0", "power": "S",
+                 "difficulty": "Easy", "sign_en": "", "cards": [{"card_id": "X_1", "role": "CORE", "name_en": ""}]}]
+
+    def meta(self):
+        return {"source": "Firestone", "patch": "37.2.0", "comps": 1, "stale": False}
+
+
+def test_state_carries_the_compositions_and_not_the_raw_card_lists(tmp_path, real_log):
+    root, _ = _logs(tmp_path, real_log)
+    app = App(root, tmp_path / "games", _cards(tmp_path), comp_list=_FakeComps())
+    app.tick()
+    s = app.state()
+    assert [c["id"] for c in s["comps"]] == ["undead_overflow"] and s["comps"][0]["name"] == "亡灵溢出"
+    assert s["comps_meta"]["patch"] == "37.2.0"
+    assert set(s["lobby_tribes"]) == {"seen", "complete"}
+    assert "shop_cards" not in s and "held_cards" not in s
+    json.dumps(s)
+
+
+def test_state_without_a_composition_list_has_none(tmp_path):
+    app = App(tmp_path / "missing", tmp_path / "games", _cards(tmp_path))
+    s = app.state()
+    assert s["comps"] == [] and s["comps_meta"] is None and s["lobby_tribes"] == {"seen": [], "complete": False}

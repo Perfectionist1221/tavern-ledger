@@ -1847,3 +1847,41 @@ def test_dead_players_are_never_reordered():
                                                   P + "TAG_CHANGE Entity=11 tag=DAMAGE value=30 ",
                                                   _place(11, 7), _place(10, 8), _place(10, 7), _place(11, 8)])
     assert _places(t) == {1: 7, 2: 8}
+
+
+# ---- 阵容表用到的两样：酒馆里出现过的随从、自己场上和手里的牌 ----
+
+def _entity(entity_id, card_id, controller, zone, cardtype="MINION"):
+    return [P + f"FULL_ENTITY - Creating ID={entity_id} CardID={card_id}",
+            P + f"    tag=CONTROLLER value={controller}",
+            P + f"    tag=CARDTYPE value={cardtype}",
+            P + f"    tag=ZONE value={zone}",
+            P + "BLOCK_END"]                                          # 下一行到了，这个实体才算写完
+
+
+def test_minions_the_tavern_offers_in_a_recruit_phase_are_remembered_not_the_opponents_in_combat():
+    t = BGTracker()
+    _feed(t, create_game_lines())
+    _feed(t, _entity(40, "BEFORE_TURN_ONE", 9, "PLAY"))              # 还没开始：不算
+    _feed(t, [_turn(1)] + _entity(41, "SHOP_A", 9, "PLAY") + _entity(42, "SHOP_SPELL", 9, "PLAY", "BATTLEGROUND_SPELL")
+          + _entity(43, "SHOP_LATER", 9, "SETASIDE"))
+    assert t.snapshot()["shop_cards"] == ["SHOP_A"]
+    _feed(t, [P + "TAG_CHANGE Entity=43 tag=ZONE value=PLAY "])        # 刷新后才摆上来的
+    assert t.snapshot()["shop_cards"] == ["SHOP_A", "SHOP_LATER"]
+    _feed(t, [_turn(2)] + _entity(50, "ENEMY_MINION", 9, "PLAY"))    # 战斗里占位玩家那边是对手的阵容
+    _feed(t, [_turn(3)] + _entity(51, "SHOP_B", 9, "PLAY"))
+    assert t.snapshot()["shop_cards"] == ["SHOP_A", "SHOP_B", "SHOP_LATER"]
+
+
+def test_held_cards_are_the_local_players_board_and_hand_as_of_the_last_recruit_phase():
+    t = BGTracker()
+    _feed(t, create_game_lines() + [_turn(1)])
+    _feed(t, _entity(60, "MINE_BOARD", 1, "PLAY") + _entity(61, "MINE_HAND", 1, "HAND")
+          + _entity(62, "MINE_SPELL", 1, "HAND", "BATTLEGROUND_SPELL") + _entity(63, "MINE_GONE", 1, "GRAVEYARD")
+          + _entity(64, "REFRESH_BUTTON", 1, "PLAY", "GAME_MODE_BUTTON") + _entity(65, "SHOP_A", 9, "PLAY"))
+    assert t.snapshot()["held_cards"] == ["MINE_BOARD", "MINE_HAND", "MINE_SPELL"]
+    # 战斗里场上的随从会死、会换成复制：不看，沿用招募阶段最后看到的
+    _feed(t, [_turn(2), P + "TAG_CHANGE Entity=60 tag=ZONE value=GRAVEYARD "])
+    assert t.snapshot()["held_cards"] == ["MINE_BOARD", "MINE_HAND", "MINE_SPELL"]
+    _feed(t, [_turn(3)])
+    assert t.snapshot()["held_cards"] == ["MINE_HAND", "MINE_SPELL"]

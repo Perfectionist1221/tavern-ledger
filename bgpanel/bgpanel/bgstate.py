@@ -37,7 +37,9 @@ _GHOST_TAG = "BACON_ODD_PLAYER_OUT"  # on the local Player entity and hero: this
 _GONE_ZONES = {"REMOVEDFROMGAME", "GRAVEYARD"}
 # What a game has gathered that a reconnect must not lose (see _resume).
 _CARRIED = ("_mode", "_players", "_hero_owner", "_next_opponent", "_opponents", "_combat", "_team_records",
-            "_staged")
+            "_staged", "_shop_cards", "_held_cards")
+# Card types a composition is made of: what counts among the cards the player holds (not the tavern's buttons).
+_HELD_TYPES = ("MINION", "SPELL", "BATTLEGROUND_SPELL", "BATTLEGROUND_TRINKET")
 _TS = re.compile(r"^[A-Z] (\d{2}:\d{2}:\d{2})")
 
 
@@ -128,6 +130,11 @@ class BGTracker:
         # way (see _places). Not carried over a reconnect: what the server writes anew then is what the client shows.
         self._shown_place: dict[int, int] = {}
         self._phase_health: dict[int, int] = {}
+        # For the composition list: every minion card the tavern has offered this game (which tribes are in
+        # the lobby is not in the log: the offers tell), and the cards the local player held (board and hand)
+        # when last looked at in a recruit phase.
+        self._shop_cards: set[str] = set()
+        self._held_cards: list[str] = []
         self._clear_hero_choices()
         self._clear_timewarp()
 
@@ -218,6 +225,10 @@ class BGTracker:
             self._resync_game(event)  # re-emitted after a reconnect
             return
         change = self._store.apply(event)
+        if isinstance(event, (FullEntity, ShowEntity, ChangeEntity)):
+            self._note_shop(event.entity_id)
+        elif change is not None and change[1] in ("ZONE", "CONTROLLER"):
+            self._note_shop(change[0])
         if isinstance(event, (FullEntity, ShowEntity, ChangeEntity, PlayerDef)):
             if not isinstance(event, PlayerDef):
                 self._consider_hero(event.entity_id)
@@ -309,6 +320,28 @@ class BGTracker:
             if ent is not None and ent.tag("BACON_DUMMY_PLAYER") == 1:
                 return player_id
         return None
+
+    def _note_shop(self, entity_id: int) -> None:
+        """Remember a minion standing in the tavern during a recruit phase (the placeholder's side then)."""
+        ent = self._ent(entity_id)
+        if (ent is None or not ent.card_id or ent.card_id in self._shop_cards or ent.raw("ZONE") != "PLAY"
+                or ent.raw("CARDTYPE") != "MINION" or not self._in_game or self._in_combat_turn()):
+            return
+        game = self._ent(self._store.game_entity_id)
+        if game is None or game.tag("TURN") <= 0 or ent.tag("CONTROLLER") != self._placeholder_controller():
+            return
+        self._shop_cards.add(ent.card_id)
+        self._dirty = True
+
+    def _held_now(self) -> list[str]:
+        """Card ids of the minions, spells and trinkets on the local player's board and in hand right now."""
+        placeholder = self._placeholder_controller()
+        mine = [pid for pid in self._store.players if pid != placeholder]
+        if len(mine) != 1:
+            return []
+        return sorted({ent.card_id for ent in self._store.entities.values()
+                       if ent.card_id and ent.tag("CONTROLLER") == mine[0] and ent.raw("ZONE") in ("PLAY", "HAND")
+                       and ent.raw("CARDTYPE") in _HELD_TYPES})
 
     def _local_player_id(self) -> int | None:
         local, _ = self._player_entities()
@@ -864,6 +897,8 @@ class BGTracker:
         shown_game = self._gate.view_game(self._live_game_values())
         local_pid = self._local_player_id()
         teammate = self._teammate_id()
+        if self._in_game and not frozen and raw_turn % 2 == 1:  # combat copies and deaths never count
+            self._held_cards = self._held_now()
         players = []
         places = self._places()
         for pid in sorted(self._players):
@@ -905,6 +940,8 @@ class BGTracker:
             "players": players,
             "hero_choices": self._hero_choice_view(),
             "timewarp_offers": self._timewarp_view(),
+            "shop_cards": sorted(self._shop_cards),
+            "held_cards": list(self._held_cards),
             "problems": None,  # filled in last: the prediction may add a problem
             "result_gate": self._gate.mode,
             # duos: setup windows of the combat on screen that have been played out (see ResultGate)

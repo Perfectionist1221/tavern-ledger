@@ -23,7 +23,7 @@ const LAYOUT = {
   slot_x: 0.137, first_slot_y: 0.215, slot_step_y: 0.0865,
   slot_w: 0.045, slot_h: 0.078, card_x: 0.36, card_w: 0.30, odds_x: 0.5, odds_y: 0.085, card_y: 0.01,
   picks_y: 0.02, pick_first_x: 0.245, pick_step_x: 0.17, pick_y: 0.20, pick_w: 0.15,
-  unplug_x: 0.945, unplug_y: 0.115,
+  unplug_x: 0.945, unplug_y: 0.115, comps_y: 0.2,
   duo_first_slot_y: 0.2254, duo_pair_step_y: 0.0707, duo_team_step_y: 0.1713, duo_slot_x: 0.137, duo_slot_w: 0.045,
   duo_slot_h: 0.065, duo_swap_in_team: 0,
 };
@@ -1844,4 +1844,94 @@ test("badgeTop: the marks beside a portrait sit a little below the top edge of i
   const r = slotRects(LAYOUT, W, H)[2];
   assert.ok(badgeTop(r) > r.y && badgeTop(r) < r.y + r.h / 4);
   assert.ok(Math.abs(badgeTop(r) - (r.y + 0.22 * r.h)) < 1e-9);
+});
+
+// ---- 阵容表 ----
+
+const o = sandbox.module.exports;
+
+function compState(extra) {
+  const comp = (id, name, power, lobby, more) => Object.assign({
+    id, name, power, difficulty: "易", tribes: ["亡灵"], lobby, missing: [], held: 0, core_held: 0, core: 2,
+    sign: "", cards: [] }, more || {});
+  return Object.assign({
+    in_game: true, log_idle_seconds: 0,
+    comps: [comp("a", "亡灵溢出", "S", "in", { held: 2 }), comp("b", "龙<回合>", "A", "unseen", { missing: ["龙"] }),
+            comp("c", "恶魔自残", "S", "out", { missing: ["恶魔"] })],
+    comps_meta: { source: "Firestone", patch: "37.2.0", stale: false },
+    lobby_tribes: { seen: ["亡灵", "野兽"], complete: false } }, extra || {});
+}
+
+test("阵容表：不在对局里或没有数据时不显示", () => {
+  assert.equal(o.compsShown(compState()), true);
+  assert.equal(o.compsShown(compState({ in_game: false })), false);
+  assert.equal(o.compsShown(compState({ comps: [] })), false);
+  assert.equal(o.renderComps(compState({ comps: [] }), true, null), "");
+});
+
+test("阵容表：收起时只有一个标签，贴着屏幕右边", () => {
+  const s = compState(), L = o.mergeLayout({});
+  const box = o.compsBox(s, L, 1000, 800, false);
+  assert.ok(box.left + box.w <= 1000 && box.left + box.w >= 980);
+  assert.equal(o.compsHit(s, L, 1000, 800, false, box.left + 5, box.top + 5), "head");
+  assert.equal(o.compsHit(s, L, 1000, 800, false, box.left - 5, box.top + 5), null);
+  const html = o.renderComps(s, false, null);
+  assert.ok(html.includes("阵容") && !html.includes("亡灵溢出"));
+});
+
+test("阵容表：展开后每套一行，指到哪一行就是哪一套", () => {
+  const s = compState(), L = o.mergeLayout({});
+  const box = o.compsBox(s, L, 1000, 800, true);
+  const closed = o.compsBox(s, L, 1000, 800, false);
+  assert.ok(box.h > closed.h && box.top === closed.top);
+  const x = box.left + 20;
+  assert.equal(o.compsHit(s, L, 1000, 800, true, x, box.top + 3), "head");
+  const first = o.compsHit(s, L, 1000, 800, true, x, box.top + closed.h + 2);
+  assert.equal(first, 0);
+  const rowH = (box.h - closed.h) / 4;   // 三行加页脚，页脚比行矮，按下面的断言核对最后一行
+  assert.equal(o.compsHit(s, L, 1000, 800, true, x, box.top + closed.h + 2 * 24 + 2), 2);
+  assert.equal(o.compsHit(s, L, 1000, 800, true, x, box.top + box.h - 2), null);   // 页脚不是一行
+  assert.ok(rowH > 0);
+});
+
+test("阵容表：行里写明分级、已有几张、本局能不能打，名字要转义", () => {
+  const html = o.renderComps(compState(), true, 1);
+  assert.ok(html.includes("亡灵溢出") && html.includes("有 2"));
+  assert.ok(html.includes("龙&lt;回合&gt;") && !html.includes("龙<回合>"));
+  assert.ok(html.includes("还没见到") && html.includes("本局没有"));
+  assert.ok(html.includes("cp-row hot dim"));
+  assert.ok(html.includes("已见到：亡灵 野兽") && html.includes("37.2.0"));
+  const done = o.renderComps(compState({ lobby_tribes: { seen: ["亡灵"], complete: true } }), true, null);
+  assert.ok(done.includes("本局种族：亡灵"));
+});
+
+test("阵容表：屏幕太矮时整张表仍在屏幕内", () => {
+  const s = compState(), L = o.mergeLayout({ comps_y: 0.95 });
+  const box = o.compsBox(s, L, 1000, 300, true);
+  assert.ok(box.top >= 0 && box.top + box.h <= 300);
+});
+
+test("阵容详情：按角色分组，已有的牌打勾，写成型信号", () => {
+  const comp = { name: "亡灵溢出", power: "S", difficulty: "易", tribes: ["亡灵", "野兽"], lobby: "partial",
+    missing: ["野兽"], sign: "古墓捣蛋鬼 + 提图斯", cards: [
+      { card_id: "A", role: "CORE", name: "古墓捣蛋鬼", tier: 4, held: true, spell: false },
+      { card_id: "B", role: "CORE", name: "二本<牌>", tier: 2, held: false, spell: false },
+      { card_id: "C", role: "CYCLE", name: "法术甲", tier: 3, held: false, spell: true },
+      { card_id: "D", role: "TIMEWARP", name: "时空扭曲甲", tier: 5, held: false, spell: false }] };
+  const html = o.renderCompCard(comp, { source: "Firestone", patch: "37.2.0" });
+  assert.ok(html.includes("S 档") && html.includes("难度易") && html.includes("亡灵、野兽"));
+  assert.ok(html.indexOf("二本&lt;牌&gt;") < html.indexOf("古墓捣蛋鬼 ✓"));     // 同组里按本数从低到高
+  assert.ok(html.includes('cc-chip held') && html.includes('cc-chip spell'));
+  assert.ok(html.indexOf("核心") < html.indexOf("循环") && html.indexOf("循环") < html.indexOf("时空扭曲甲"));
+  assert.ok(!html.includes("补强"));                                           // 没有这一组的牌就不写标题
+  assert.ok(html.includes("成型信号") && html.includes("古墓捣蛋鬼 + 提图斯"));
+  assert.ok(html.includes("本局没有野兽，核心牌凑不齐"));
+  assert.equal(o.renderCompCard(null, null), "");
+});
+
+test("阵容详情：放在表的左边，不出屏幕", () => {
+  const box = { left: 700, top: 100, w: 244, h: 400 };
+  const at = o.compCardBox(box, 3, 500, 600);
+  assert.ok(at.left + at.width <= box.left);
+  assert.ok(at.top >= 0 && at.top + 500 <= 600);
 });

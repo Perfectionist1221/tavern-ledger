@@ -72,7 +72,7 @@ sudo bash ~/Library/Application\ Support/TavernLedger/app/tools/install_unplug.s
 
 - 只读游戏写在本机的日志文件，不读游戏内存。
 - 不向游戏发送任何操作，不代替玩家决策。
-- 不把对手的昵称或任何对局内容发给第三方。对外只有三类匿名下载：卡牌数据与卡图（HearthstoneJSON）、英雄与时空扭曲牌的统计（Firestone 的公开文件）、暴雪公开的酒馆战棋排行榜。排行榜是整份下载（请求里只有地区、模式、赛季号和页码），昵称在本机匹配。另外，启动时会向本仓库的远端（`git fetch`）查一次有没有新版本，不发送任何对局内容。
+- 不把对手的昵称或任何对局内容发给第三方。对外只有三类匿名下载：卡牌数据与卡图（HearthstoneJSON）、英雄与时空扭曲牌的统计和阵容表（Firestone 的公开文件）、暴雪公开的酒馆战棋排行榜。排行榜是整份下载（请求里只有地区、模式、赛季号和页码），昵称在本机匹配。另外，启动时会向本仓库的远端（`git fetch`）查一次有没有新版本，不发送任何对局内容。
 - 界面上不显示对手手牌的牌名，只显示张数。战斗胜率的模拟会用到日志里对手手牌的内容（见下文"胜率"）。
 
 ## 功能详解
@@ -111,6 +111,13 @@ sudo bash ~/Library/Application\ Support/TavernLedger/app/tools/install_unplug.s
 - Control+Option+D 或点一下圆形按钮：把炉石连对局服务器的那一条连接断开一次，客户端随即自动重连，用来跳过战斗动画。重连后这一局此前的记录都保留。
 - 只针对这一条连接，其他网络不受影响；不向服务器发任何东西。做法是用系统自带的防火墙拦下这条连接，再让它在本机产生一个包来触发断开（战斗动画期间连接是空闲的，不这样做要等到动画结束才断）。
 - 需要管理员权限安装一次：`sudo bash tools/install_unplug.sh`，卸载加 `--uninstall`。它比只读日志的功能更容易被判定为违规，风险自负。
+
+**阵容表**
+
+- 屏幕右边有一个"阵容"标签，点它的标题或按 Control+Option+C 展开、收起。展开后列出当前补丁的强势阵容，按强度分级（S 到 C）排序，写明难度。
+- 鼠标停在某一行上，旁边显示这套阵容的牌，分成核心、循环（反复买卖）、补强、时空扭曲几组，标出几本；你场上和手里已经有的牌打勾。最下面是"成型信号"：拿到哪几张就可以转这套。
+- 本局打不了的阵容排到最后并变淡。本局有哪些种族日志里没有，是从酒馆里出现过的随从推断的：还没见过的种族标"还没见到"，见满五个种族之后其余的标"本局没有"。
+- 阵容、分级和牌表来自 Firestone 维护的阵容数据，每天最多下载一次；只取这些事实信息，不显示原作者写的打法说明。阵容名是本项目翻译的，没翻译过的新阵容显示英文原名。
 
 **其他**
 
@@ -225,6 +232,7 @@ bash tools/update.sh
 
 - Control+Option+B：隐藏或显示整个浮层。
 - Control+Option+L：标定模式，画出头像和英雄标签的判定框。
+- Control+Option+C：展开或收起阵容表。
 
 头像位置因屏幕而异，可在 `~/Library/Application Support/bgpanel/layout.json` 里调整（各项是占屏幕宽高的比例）。对局存档、卡牌与统计数据的缓存也在这个目录下。
 
@@ -257,5 +265,5 @@ cd simsidecar && cargo test --release
 
 - 卡牌数据与卡图：[HearthstoneJSON](https://hearthstonejson.com)。
 - 对手分数：暴雪公开的酒馆战棋排行榜（`hearthstone.blizzard.com`），和官网排行榜页面是同一份数据。
-- 英雄与时空扭曲牌的统计：Firestone（Zero to Heroes）的公开统计文件。样本来自安装了 Firestone 的玩家，分段是相对这些玩家而言的。
+- 英雄与时空扭曲牌的统计、阵容表：Firestone（Zero to Heroes）的公开文件。样本来自安装了 Firestone 的玩家，分段是相对这些玩家而言的。
 - 整个仓库以 GPL-3.0 授权（见 `LICENSE`）。`simsidecar/` 里带着一份打过补丁的 cinder-hs，同为 GPL-3.0，每处改动都记在 `simsidecar/vendor/cinder-hs/PATCHES.md`。

@@ -72,7 +72,7 @@ A step-by-step guide for a first install is in [INSTALL.zh-CN.md](INSTALL.zh-CN.
 
 - It only reads the log files the game writes on this machine. It does not read game memory.
 - It never sends input to the game and never makes decisions for the player.
-- It does not send opponents' names or any match content to third parties. The only outbound requests are three kinds of anonymous downloads: card data and card art (HearthstoneJSON), hero and timewarped-card statistics (Firestone's public files), and Blizzard's public Battlegrounds leaderboards, fetched whole (a request says only the region, the mode, the season and a page number) and matched against names on this machine. At startup it also asks this repository's remote once (`git fetch`) whether there is a newer version; nothing about any game is sent.
+- It does not send opponents' names or any match content to third parties. The only outbound requests are three kinds of anonymous downloads: card data and card art (HearthstoneJSON), hero and timewarped-card statistics and the composition list (Firestone's public files), and Blizzard's public Battlegrounds leaderboards, fetched whole (a request says only the region, the mode, the season and a page number) and matched against names on this machine. At startup it also asks this repository's remote once (`git fetch`) whether there is a newer version; nothing about any game is sent.
 - The overlay never shows the names of cards in an opponent's hand, only how many there are. The combat simulation does use the opponent hand contents found in the log (see "Combat odds" below).
 
 ## Features in detail
@@ -111,6 +111,13 @@ A step-by-step guide for a first install is in [INSTALL.zh-CN.md](INSTALL.zh-CN.
 - Control+Option+D, or a click on the round button: cuts the one connection from Hearthstone to the game server once; the client reconnects by itself at once. Used to skip the combat animation. Everything recorded of the game so far is kept over the reconnect.
 - Only that one connection is touched, and nothing is sent to the server. The system firewall blocks the connection, and a packet made on this machine makes it speak so that the block takes effect (during the combat animation the connection is idle, and would otherwise only drop when the animation ends).
 - Needs installing once with administrator rights: `sudo bash tools/install_unplug.sh` (`--uninstall` removes it). It is more likely to be judged a violation than the log-reading features; use it at your own risk.
+
+**Compositions**
+
+- A "阵容" tab sits at the right edge of the screen. Click its head, or press Control+Option+C, to open and close it. Open, it lists the strong compositions of the current patch by power tier (S to C), with their difficulty.
+- Hover over a row to see that composition's cards beside the list, grouped as core, cycle (bought and sold over and over), add-on and timewarped, each with its tavern tier. The cards already on your board or in your hand are ticked. The last line is the sign to commit: the cards that, once you have them, make the composition worth going for.
+- Compositions the lobby cannot play are dimmed and moved to the end. Which tribes are in a lobby is not in the log; it is inferred from the minions the tavern has offered. A tribe not seen yet is marked "还没见到"; once five tribes have been seen the others are marked "本局没有".
+- The compositions, tiers and card lists come from the composition data Firestone maintains, downloaded at most once a day. Only these facts are taken; the authors' written advice is not shown. The composition names are translated by this project; a new one without a translation keeps its English name.
 
 **Other**
 
@@ -225,6 +232,7 @@ Hotkeys:
 
 - Control+Option+B: hide or show the whole overlay.
 - Control+Option+L: calibration mode, which draws the hit boxes for the portraits and hero tags.
+- Control+Option+C: opens or closes the composition list.
 
 Portrait positions depend on the screen and can be adjusted in `~/Library/Application Support/bgpanel/layout.json` (each value is a fraction of the screen width or height). Game archives and the card and statistics caches live in the same directory.
 
@@ -257,7 +265,7 @@ cd simsidecar && cargo test --release
 
 - Card data and art: [HearthstoneJSON](https://hearthstonejson.com).
 - Ratings: Blizzard's public Battlegrounds leaderboards (`hearthstone.blizzard.com`), the same data the official leaderboard page shows.
-- Hero and timewarped-card statistics: Firestone (Zero to Heroes) public statistics files. The sample comes from players who run Firestone, and rating brackets are relative to those players.
+- Hero and timewarped-card statistics, the composition list: Firestone (Zero to Heroes) public files. The sample comes from players who run Firestone, and rating brackets are relative to those players.
 - The whole repository is licensed GPL-3.0 (see `LICENSE`). `simsidecar/` includes a patched copy of cinder-hs, also GPL-3.0; every change to it is listed in `simsidecar/vendor/cinder-hs/PATCHES.md`.
 
 ## Language

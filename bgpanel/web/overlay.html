@@ -8,8 +8,8 @@
   html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
   body { color: #f2eee6; font: 13px/1.4 -apple-system, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
          -webkit-user-select: none; user-select: none; cursor: default; }
-  #badges, #calib, #card, #status, #notice, #unplug, #odds, #picks, #heropicks { position: fixed; pointer-events: none; }
-  #badges *, #calib *, #card *, #status *, #notice *, #odds *, #picks *, #heropicks * { pointer-events: none; }
+  #badges, #calib, #card, #status, #notice, #unplug, #odds, #picks, #heropicks, #comps, #compcard { position: fixed; pointer-events: none; }
+  #badges *, #calib *, #card *, #status *, #notice *, #odds *, #picks *, #heropicks *, #comps *, #compcard * { pointer-events: none; }
 
   /* tier flag next to a portrait: purple rounded banner with a notch-point at the bottom */
   .badge { position: fixed; transform: translate(2px, -50%); min-width: 20px; height: 20px; padding: 0 5px;
@@ -146,6 +146,47 @@
   #unplug.hot { opacity: 1; border-color: #ffe29a; background: radial-gradient(circle at 35% 30%, #c8402f 0%, #7a1c14 60%, #3a0b08 100%);
     box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7), 0 0 14px rgba(255, 190, 110, 0.75), inset 0 0 8px rgba(0, 0, 0, 0.4); }
 
+  /* the patch's compositions: a tab at the right edge that opens into a list; a row's cards beside it */
+  #comps { display: none; border-radius: 8px; background: rgba(18, 16, 24, 0.9); overflow: hidden;
+           border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5); }
+  #comps.on { display: block; }
+  .cp-head { display: flex; align-items: center; gap: 6px; padding: 0 9px; color: #e9c46a; font-size: 12px;
+             font-weight: 700; white-space: nowrap; }
+  .cp-head.hot { background: rgba(233, 196, 106, 0.18); color: #ffe7a6; }
+  .cp-head .cp-sub { margin-left: auto; color: #8d8a96; font-weight: 400; font-size: 10.5px; }
+  .cp-row { display: flex; align-items: center; gap: 6px; padding: 0 9px; font-size: 12px; white-space: nowrap;
+            border-top: 1px solid rgba(255, 255, 255, 0.06); }
+  .cp-row.hot { background: rgba(255, 255, 255, 0.12); }
+  .cp-row.dim { opacity: 0.6; }
+  .cp-row.out { opacity: 0.38; }
+  .cp-pow { flex: 0 0 18px; height: 16px; border-radius: 4px; font-size: 11px; font-weight: 800; line-height: 16px;
+            text-align: center; color: #1a1420; }
+  .cp-S { background: #f2a03d; } .cp-A { background: #e9c46a; } .cp-B { background: #9fc5e8; }
+  .cp-C { background: #b9b5c2; } .cp-D { background: #8d8a96; } .cp-none { background: #5d5a66; }
+  .cp-name { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; color: #f2eee6; }
+  .cp-diff { flex: 0 0 auto; color: #a7a3b0; font-size: 11px; }
+  .cp-have { flex: 0 0 auto; min-width: 26px; text-align: right; color: #7fd39a; font-size: 11px; font-weight: 700; }
+  .cp-tag { flex: 0 0 auto; color: #c9a9a9; font-size: 10.5px; }
+  .cp-foot { padding: 0 9px; color: #8d8a96; font-size: 10.5px; white-space: nowrap; overflow: hidden;
+             text-overflow: ellipsis; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+  #compcard { display: none; padding: 10px 12px; border-radius: 12px; background: rgba(18, 16, 24, 0.94);
+              border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55); }
+  #compcard.on { display: block; }
+  .cc-title { font-size: 15px; font-weight: 800; color: #fff; }
+  .cc-title span { margin-left: 8px; font-size: 12px; font-weight: 600; color: #e9c46a; }
+  .cc-lobby { margin-top: 2px; font-size: 11.5px; color: #b9b5c2; }
+  .cc-lobby.bad { color: #f0a59a; }
+  .cc-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .cc-chip { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 7px 0 3px;
+             border-radius: 6px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1);
+             font-size: 12px; color: #ddd8e6; white-space: nowrap; }
+  .cc-chip i { flex: 0 0 16px; height: 16px; border-radius: 4px; background: #4a3f6b; color: #fff; font-style: normal;
+               font-size: 10.5px; font-weight: 800; line-height: 16px; text-align: center; }
+  .cc-chip.spell i { background: #2f5f6b; }
+  .cc-chip.held { background: rgba(127, 211, 154, 0.2); border-color: #7fd39a; color: #fff; font-weight: 700; }
+  .cc-sign { margin-top: 10px; font-size: 12px; color: #f2eee6; }
+  .cc-sign b { color: #e9c46a; font-weight: 600; }
+
   /* combat odds: a small bar at the top centre during a combat */
   #odds { display: none; transform: translateX(-50%); }
   #odds.on { display: block; }
@@ -238,6 +279,8 @@
   <path d="M33 9.5l1.6-3.4M37.2 13.4l3.5-1.4M38 19l3.6 0.9" stroke="#ffcf6b" stroke-width="2.2"/>
 </svg></div>
 <div id="odds"></div>
+<div id="comps"></div>
+<div id="compcard"></div>
 <div id="picks"></div>
 <div id="heropicks"></div>
 <script>
@@ -249,7 +292,7 @@ var DEFAULT_LAYOUT = {
   slot_x: 0.137, first_slot_y: 0.215, slot_step_y: 0.0865,
   slot_w: 0.045, slot_h: 0.078, card_x: 0.36, card_w: 0.30,
   odds_x: 0.5, odds_y: 0.085, card_y: 0.01, picks_y: 0.02,
-  pick_first_x: 0.245, pick_step_x: 0.17, pick_y: 0.20, pick_w: 0.15, unplug_x: 0.945, unplug_y: 0.115,
+  pick_first_x: 0.245, pick_step_x: 0.17, pick_y: 0.20, pick_w: 0.15, unplug_x: 0.945, unplug_y: 0.115, comps_y: 0.2,
   duo_first_slot_y: 0.2254, duo_pair_step_y: 0.0707, duo_team_step_y: 0.1713, duo_slot_x: 0.137, duo_slot_w: 0.045,
   duo_slot_h: 0.065, duo_swap_in_team: 0
 };
@@ -753,6 +796,101 @@ function unplugHit(state, layout, w, h, x, y) {
   if (!unplugShown(state)) return false;
   var r = unplugRect(layout, w, h), dx = x - (r.left + r.w / 2), dy = y - (r.top + r.h / 2);
   return dx * dx + dy * dy <= r.w * r.w / 4;
+}
+
+// The patch's compositions (state.comps): a tab at the right edge, opened and closed by a click on its head or
+// by the shell's hotkey. Open, it lists the compositions, one fixed-height row each, and the row under the
+// pointer shows its cards beside the list. The overlay lets clicks through, so everything is hit-tested from
+// the pointer position and these sizes (the CSS takes its heights from them).
+var COMPS_OPEN_W = 244, COMPS_TAB_W = 62, COMPS_HEAD_H = 28, COMPS_ROW_H = 24, COMPS_FOOT_H = 20;
+var COMPS_MARGIN = 8, COMPCARD_W = 320;
+var COMP_ROLES = [["CORE", "核心"], ["CYCLE", "循环（反复买卖）"], ["ADDON", "补强"], ["RECOMMENDED", "推荐"],
+                  ["TIMEWARP", "时空扭曲"]];
+function compList(state) {
+  return state && Array.isArray(state.comps) ? state.comps : [];
+}
+function compsShown(state) {
+  return overlayVisible(state) && compList(state).length > 0;
+}
+function compsBox(state, layout, w, h, open) {
+  var n = compList(state).length;
+  var width = open ? COMPS_OPEN_W : COMPS_TAB_W;
+  var height = open ? COMPS_HEAD_H + n * COMPS_ROW_H + COMPS_FOOT_H : COMPS_HEAD_H;
+  var top = Math.max(COMPS_MARGIN, Math.min(num(layout && layout.comps_y) * num(h), num(h) - height - COMPS_MARGIN));
+  return { left: num(w) - width - COMPS_MARGIN, top: top, w: width, h: height };
+}
+// What the pointer is on: "head" (a click there opens or closes the list), a row's index, or null.
+function compsHit(state, layout, w, h, open, x, y) {
+  if (!compsShown(state)) return null;
+  var b = compsBox(state, layout, w, h, open);
+  if (x < b.left || x >= b.left + b.w || y < b.top || y >= b.top + b.h) return null;
+  if (y < b.top + COMPS_HEAD_H) return "head";
+  var row = Math.floor((y - b.top - COMPS_HEAD_H) / COMPS_ROW_H);
+  return open && row < compList(state).length ? row : null;
+}
+function compLobbyTag(c) {
+  if (c.lobby === "out") return "本局没有";
+  if (c.lobby === "partial") return "缺" + (c.missing || []).join("、");
+  if (c.lobby === "unseen") return "还没见到";
+  return "";
+}
+function renderComps(state, open, hot) {
+  if (!compsShown(state)) return "";
+  var meta = state.comps_meta || {};
+  var head = '<div class="cp-head' + (hot === "head" ? " hot" : "") + '" style="height:' + COMPS_HEAD_H + 'px">' +
+    "阵容 " + (open ? "▾" : "◂") +
+    (open && meta.patch ? '<span class="cp-sub">' + esc(meta.patch) + (meta.stale ? " · 旧数据" : "") + "</span>" : "") +
+    "</div>";
+  if (!open) return head;
+  var rows = compList(state).map(function (c, i) {
+    var tag = compLobbyTag(c);
+    var cls = "cp-row" + (hot === i ? " hot" : "") + (c.lobby === "out" ? " out" : c.lobby === "in" ? "" : " dim");
+    return '<div class="' + cls + '" style="height:' + COMPS_ROW_H + 'px">' +
+      '<span class="cp-pow cp-' + (c.power ? esc(c.power) : "none") + '">' + esc(c.power || "?") + "</span>" +
+      '<span class="cp-name">' + esc(c.name) + "</span>" +
+      (tag ? '<span class="cp-tag">' + esc(tag) + "</span>" : "") +
+      (num(c.held) > 0 ? '<span class="cp-have">有 ' + num(c.held) + "</span>" : "") +
+      (c.difficulty ? '<span class="cp-diff">' + esc(c.difficulty) + "</span>" : "") + "</div>";
+  }).join("");
+  var tribes = state.lobby_tribes || {}, seen = Array.isArray(tribes.seen) ? tribes.seen : [];
+  var foot = !seen.length ? "本局种族：还没见到" :
+    (tribes.complete ? "本局种族：" : "已见到：") + seen.join(" ");
+  return head + rows + '<div class="cp-foot" style="height:' + COMPS_FOOT_H + "px;line-height:" + COMPS_FOOT_H +
+    'px">' + esc(foot) + "</div>";
+}
+// One composition's cards by role; the ones the player holds are marked.
+function renderCompCard(c, meta) {
+  if (!c) return "";
+  var cards = Array.isArray(c.cards) ? c.cards : [];
+  var tag = compLobbyTag(c);
+  var lobby = c.lobby === "out" ? "本局没有" + (c.missing || []).join("、") :
+    c.lobby === "partial" ? "本局没有" + (c.missing || []).join("、") + "，核心牌凑不齐" :
+    c.lobby === "unseen" ? "酒馆里还没见到" + (c.missing || []).join("、") + "，本局不一定有" : "";
+  var html = '<div class="cc-title">' + esc(c.name) + "<span>" + esc(c.power || "?") + " 档" +
+    (c.difficulty ? " · 难度" + esc(c.difficulty) : "") +
+    ((c.tribes || []).length ? " · " + esc(c.tribes.join("、")) : "") + "</span></div>";
+  if (lobby) html += '<div class="cc-lobby' + (tag && c.lobby !== "unseen" ? " bad" : "") + '">' + esc(lobby) + "</div>";
+  COMP_ROLES.forEach(function (role) {
+    var group = cards.filter(function (card) { return card.role === role[0]; });
+    if (!group.length) return;
+    group.sort(function (a, b) { return num(a.tier) - num(b.tier); });
+    html += '<div class="sec"><div class="sec-title">' + role[1] + '</div><div class="cc-chips">' +
+      group.map(function (card) {
+        return '<span class="cc-chip' + (card.spell ? " spell" : "") + (card.held ? " held" : "") + '"><i>' +
+          (card.spell ? "法" : esc(card.tier == null ? "?" : card.tier)) + "</i>" + esc(card.name) +
+          (card.held ? " ✓" : "") + "</span>";
+      }).join("") + "</div></div>";
+  });
+  if (c.sign) html += '<div class="cc-sign"><b>成型信号</b>　' + esc(c.sign) + "</div>";
+  html += '<div class="note">绿色打勾的是你场上或手里已有的牌 · 数据：' + esc((meta && meta.source) || "") +
+    (meta && meta.patch ? " " + esc(meta.patch) : "") + "</div>";
+  return html;
+}
+// Where the card of the row under the pointer goes: left of the list, level with the row, kept on screen.
+function compCardBox(box, row, cardH, h) {
+  var top = box.top + COMPS_HEAD_H + row * COMPS_ROW_H - 12;
+  return { left: box.left - COMPCARD_W - 8, width: COMPCARD_W,
+           top: Math.max(COMPS_MARGIN, Math.min(top, num(h) - num(cardH) - COMPS_MARGIN)) };
 }
 
 // A duos game (two-player teams): the duos leaderboard (slotRects, leaderboard) is used for cards and flags.
@@ -1381,6 +1519,9 @@ if (typeof document !== "undefined") {
     var oddsHtml = "";
     var picksHtml = "";
     var heroPicksHtml = "";
+    var compsEl = document.getElementById("comps"), compCardEl = document.getElementById("compcard");
+    var compsOpen = false;      // the composition list: closed to a tab until its head is clicked (or the hotkey)
+    var compsHtml = "", compCardHtml = "";
 
     function size() { return { w: window.innerWidth, h: window.innerHeight }; }
 
@@ -1423,7 +1564,34 @@ if (typeof document !== "undefined") {
       picksEl.style.left = px(picksPos.left);
       picksEl.style.top = px(picksPos.top);
       drawUnplug();
+      drawComps();
       drawCard();
+    }
+
+    function drawComps() {
+      var s = size(), shown = compsShown(state);
+      var hot = shown ? compsHit(state, layout, s.w, s.h, compsOpen, pointer.x, pointer.y) : null;
+      var html = renderComps(state, compsOpen, hot);
+      if (html !== compsHtml) compsEl.innerHTML = compsHtml = html;
+      compsEl.classList.toggle("on", shown);
+      var box = compsBox(state, layout, s.w, s.h, compsOpen);
+      compsEl.style.left = px(box.left); compsEl.style.top = px(box.top); compsEl.style.width = px(box.w);
+      var comp = shown && compsOpen && typeof hot === "number" ? compList(state)[hot] : null;
+      var card = renderCompCard(comp, state.comps_meta);
+      if (card !== compCardHtml) compCardEl.innerHTML = compCardHtml = card;
+      compCardEl.classList.toggle("on", card !== "");
+      if (card) {
+        compCardEl.style.width = px(COMPCARD_W);
+        var at = compCardBox(box, hot, compCardEl.offsetHeight, s.h);
+        compCardEl.style.left = px(at.left); compCardEl.style.top = px(at.top);
+      }
+    }
+
+    function clickComps(x, y) {
+      var s = size();
+      if (compsHit(state, layout, s.w, s.h, compsOpen, x, y) !== "head") return;
+      compsOpen = !compsOpen;
+      drawComps();
     }
 
     function drawUnplug() {
@@ -1436,6 +1604,7 @@ if (typeof document !== "undefined") {
     function onPointer() {
       var s = size();
       drawUnplug();
+      drawComps();
       var slot = slotAt(layout, s.w, s.h, pointer.x, pointer.y, isDuo(state));
       if (slot >= 0) {
         if (hideTimer !== null) { clearTimeout(hideTimer); hideTimer = null; }
@@ -1463,6 +1632,8 @@ if (typeof document !== "undefined") {
     window.bgClick = function (x, y, w, h) {
       var s = size();
       if (!(w > 0 && h > 0)) return false;
+      fromShell = true;
+      clickComps(x * s.w / w, y * s.h / h);
       return unplugHit(state, layout, s.w, s.h, x * s.w / w, y * s.h / h);
     };
 
@@ -1475,6 +1646,12 @@ if (typeof document !== "undefined") {
       el.className = el.textContent ? "on" : "";
       if (noticeTimer) clearTimeout(noticeTimer);
       noticeTimer = setTimeout(function () { el.className = ""; }, 4000);
+    };
+
+    // The shell's hotkey: open or close the composition list.
+    window.bgToggleComps = function () {
+      compsOpen = !compsOpen;
+      drawComps();
     };
 
     window.bgToggleCalibration = function () {
@@ -1493,6 +1670,9 @@ if (typeof document !== "undefined") {
       if (fromShell) return;
       pointer = { x: -1, y: -1 };
       onPointer();
+    });
+    document.addEventListener("click", function (ev) {
+      if (!fromShell) clickComps(ev.clientX, ev.clientY);
     });
     window.addEventListener("resize", drawAll);
 
@@ -1539,7 +1719,9 @@ if (typeof module !== "undefined") {
     picksPosition: picksPosition, renderTimewarp: renderTimewarp, pickRects: pickRects,
     renderNextNext: renderNextNext, nextNextText: nextNextText, calibrationDuo: calibrationDuo,
     ratingK: ratingK, ratingBadge: ratingBadge, renderRatings: renderRatings, lobbyText: lobbyText,
-    ratingSection: ratingSection, ratingFooter: ratingFooter
+    ratingSection: ratingSection, ratingFooter: ratingFooter,
+    compsShown: compsShown, compsBox: compsBox, compsHit: compsHit, renderComps: renderComps,
+    renderCompCard: renderCompCard, compCardBox: compCardBox
   };
 }
 </script>
