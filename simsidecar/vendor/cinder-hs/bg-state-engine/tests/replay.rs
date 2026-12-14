@@ -632,3 +632,16 @@ TAG_CHANGE Entity=GameEntity tag=TURN value=3";
     );
     assert_eq!(tracker.fights()[0].observed_damage, None);
 }
+
+#[test]
+fn a_game_entity_written_with_a_cap_and_no_switch_is_uncapped() {
+    // After a reconnect into a game whose cap is off, the game entity lists the cap's value only
+    // (a whole entity carries no tag at 0).
+    let mut tracker = Tracker::default();
+    ingest(
+        &mut tracker,
+        &SAMPLE.replace("tag=BACON_COMBAT_DAMAGE_CAP_ENABLED value=1\n", ""),
+    );
+    let snapshot = tracker.snapshot().unwrap();
+    assert_eq!(snapshot.fights[0].setup.damage_cap, Some(DamageCap::Uncapped));
+}

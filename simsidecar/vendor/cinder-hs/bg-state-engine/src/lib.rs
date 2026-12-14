@@ -1300,10 +1300,7 @@ impl Tracker {
         let damage_cap = self
             .game_entity
             .and_then(|id| self.entities.get(&id))
-            .and_then(|entity| match entity.damage_cap_enabled? {
-                true => entity.damage_cap.map(DamageCap::Capped),
-                false => Some(DamageCap::Uncapped),
-            });
+            .and_then(Entity::combat_damage_cap);
 
         Some(LiveFriendlyState {
             seat: local,
@@ -3222,10 +3219,7 @@ impl Tracker {
             hs_build: self.hs_build,
             friendly: self.fighter_for_seat(friendly_seat, friendly_hero, true),
             opposing: self.fighter_for_seat(opposing_seat, opposing_hero, false),
-            damage_cap: game.and_then(|entity| match entity.damage_cap_enabled? {
-                true => entity.damage_cap.map(DamageCap::Capped),
-                false => Some(DamageCap::Uncapped),
-            }),
+            damage_cap: game.and_then(Entity::combat_damage_cap),
             first_attacker,
             first_attacker_position: first_attacker
                 .and(attacking_minion.and_then(|entry| entry.position))
@@ -4150,6 +4144,17 @@ pub(crate) struct Entity {
 }
 
 impl Entity {
+    /// The combat damage cap this (game) entity carries. An entity written out whole lists only its
+    /// non-zero tags: after a reconnect into a game whose cap is switched off, the game entity comes with
+    /// the cap's value and without the switch, which is the switch at 0.
+    pub(crate) fn combat_damage_cap(&self) -> Option<DamageCap> {
+        match self.damage_cap_enabled {
+            Some(true) => self.damage_cap.map(DamageCap::Capped),
+            Some(false) => Some(DamageCap::Uncapped),
+            None => self.damage_cap.map(|_| DamageCap::Uncapped),
+        }
+    }
+
     fn is_kel_thuzad(&self) -> bool {
         self.card.as_deref() == Some("TB_BaconShop_HERO_KelThuzad")
             || self
