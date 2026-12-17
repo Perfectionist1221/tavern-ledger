@@ -13,6 +13,15 @@ TARGET_DIR=/usr/local/libexec
 TARGET="$TARGET_DIR/bgpanel-unplug"
 SUDOERS=/etc/sudoers.d/bgpanel-unplug
 SOURCE="$(cd "$(dirname "$0")" && pwd)/bgpanel_unplug.py"
+OLD_RELAY="$TARGET_DIR/bgpanel-relay"   # 2026-12-18 试过、没用上的本机中转；装过的话顺手清掉
+
+remove_old_relay() {
+  # 还在运行的话先结束它：只认 root 以 "python -I /usr/local/libexec/bgpanel-relay" 运行的进程
+  ps -axo pid=,uid=,command= | awk '$2 == 0 && $3 ~ /[Pp]ython3?$/ && $4 == "-I" && $5 == "/usr/local/libexec/bgpanel-relay" && NF == 5 {print $1}' |
+    while read -r pid; do kill -9 "$pid" 2>/dev/null || true; done
+  rm -f "$OLD_RELAY" /var/run/bgpanel-relay.pid
+  /sbin/pfctl -a com.apple/bgpanel_relay -F all >/dev/null 2>&1 || true
+}
 
 if [ "$(id -u)" -ne 0 ]; then
   echo "需要管理员权限：请在命令前加 sudo 再运行。" >&2
@@ -21,6 +30,7 @@ fi
 
 if [ "${1:-}" = "--uninstall" ]; then
   rm -f "$SUDOERS" "$TARGET"
+  remove_old_relay
   /sbin/pfctl -a com.apple/bgpanel_unplug -F rules >/dev/null 2>&1 || true
   echo "已卸载：授权规则和拔线程序都删掉了。"
   exit 0
@@ -38,6 +48,7 @@ fi
 
 install -d -o root -g wheel -m 755 "$TARGET_DIR"
 install -o root -g wheel -m 755 "$SOURCE" "$TARGET"
+remove_old_relay
 
 # 规则先写到临时文件并用 visudo 检查，通过了才放进去；写坏的授权文件会让 sudo 整个不能用。
 TMP="$(mktemp)"
