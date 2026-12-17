@@ -11,12 +11,13 @@
 | BATTLEGROUND_SPELL | 0 | 0 | 24 | 0 | 0 | 145 | 169 |
 | ENCHANTMENT | 1 | 0 | 29 | 0 | 2 | 274 | 306 |
 | HERO_POWER | 7 | 0 | 8 | 0 | 0 | 111 | 126 |
-| MINION | 94 | 442 | 0 | 0 | 2 | 968 | 1506 |
+| MINION | 95 | 443 | 0 | 0 | 2 | 966 | 1506 |
 
-## 已实现并核对（102 张）
+## 已实现并核对（103 张）
 
 | 编号 | 名称 | 类型 | 等级 | 存档出现 | 本版出场 | 依据 |
 |---|---|---|---|---|---|---|
+| `BG37_400` | Patron Gatherer | MINION | 1 | 是 | 101277 | 逐值核对：20261216-010454_game1 第 5 回合，战斗中召唤填满 7 格，7 个友方随从各 +2/+1，预测打 6、实战打 6（PATCHES #64） |
 | `BG35_883` | Balinda Stonehearth | MINION | 6 | 是 | 86257 | 结果级核对（未逐值）：20261205-222301_game2 第 12 回合触发 1 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
 | `BG28_300` | Harmless Bonehead | MINION | 1 | 是 | 69331 | 结果级核对（未逐值）：20261205-222301_game2 第 1 回合触发 1 次（实际结果预测概率 1.00）；20261206-142413_game5 第 3 回合触发 3 次（实际结果预测概率 0.99） 等 9 场；无标记、实际伤害在预测区间内 |
 | `BG22_402` | Mantid Queen | MINION | 6 | 是 | 64995 | 结果级核对（未逐值）：20261205-222301_game2 第 12 回合触发 4 次（实际结果预测概率 1.00）；20261206-142413_game5 第 12 回合触发 5 次（实际结果预测概率 0.98） 等 6 场；无标记、实际伤害在预测区间内 |
@@ -120,7 +121,7 @@
 | `TB_BaconShop_HP_107` | Sprout It Out! | HERO_POWER | - | 是 | 0 | 结果级核对（未逐值）：20261205-222301_game2 第 1 回合触发 2 次（实际结果预测概率 1.00）；20261205-222301_game2 第 2 回合触发 2 次（实际结果预测概率 1.00） 等 5 场；无标记、实际伤害在预测区间内 |
 | `TB_BaconUps_135` | Monstrous Macaw | MINION | 4 | 是 | 0 | 结果级核对（未逐值）：20261205-222301_game2 第 12 回合触发 2 次（实际结果预测概率 1.00）；20261206-204011_game14 第 9 回合触发 1 次（实际结果预测概率 1.00）；无标记、实际伤害在预测区间内 |
 
-## 已实现、按卡面核对（442 张）
+## 已实现、按卡面核对（443 张）
 
 | 编号 | 名称 | 类型 | 等级 | 存档出现 | 本版出场 | 依据 |
 |---|---|---|---|---|---|---|
@@ -227,6 +228,7 @@
 | `BG37_019_G` | Hammer Hero | MINION | 4 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 golden_hammer_hero_buffs_on_a_lost_shield |
 | `BG37_050_G` | Erupting Eyestalk | MINION | 3 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 underrot_infestor_golden_and_erupting_eyestalk_golden |
 | `BG37_051_G` | Underrot Infestor | MINION | 4 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round5_a.rs 的 underrot_infestor_golden_and_erupting_eyestalk_golden |
+| `BG37_400_G` | Patron Gatherer | MINION | 1 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/solo_review_1216.rs 的 patron_gatherer_buffs_the_warband_when_a_summon_fills_it_in_combat |
 | `BG37_510_G` | Merciless Warden | MINION | 6 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 merciless_warden_hits_the_highest_health_enemy_with_its_attack；第 4 轮修正：金色复仇触发两次，第二次重新选目标，都在亡语结算之前（PATCHES #45；用户确认，rulings 第 13 条） |
 | `BG37_887_G` | Driftaway Djinni | MINION | 3 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 bonus_keyword_listeners；"触发两次"按一次 +6/+8 结算 |
 | `BG37_888_G` | Desert Duelist | MINION | 6 | 是 | 0 | 对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 bonus_keyword_listeners；"触发两次"按一次 +12/+12 结算（只在"每次获得属性值"类监听上与两次 +6/+6 有差别） |
@@ -647,7 +649,7 @@
 | `BG37_Giant_825e` | Fading Reflection | ENCHANTMENT | - | 是 | 0 | deathrattle: summon a copy of n. |
 | `BG37_Giant_825_G` | Timewarped Graverobber | MINION | 3 |  | 0 | untagged combat text: n): destroy another friendly minion to gain "deathrattle: summon 2 copies of that minion" until next |
 
-## 无战斗效果（1498 张）
+## 无战斗效果（1496 张）
 
 | 编号 | 名称 | 类型 | 等级 | 存档出现 | 本版出场 | 依据 |
 |---|---|---|---|---|---|---|
@@ -687,7 +689,6 @@
 | `BG36_884` | Weapons Forge | BATTLEGROUND_SPELL | 4 | 是 | 104129 | Tavern spell cast in the Recruit phase；卡面：Get 3 Pointy Arrows. |
 | `BG37_894` | Command the Elements | BATTLEGROUND_SPELL | 5 | 是 | 102544 | Tavern spell cast in the Recruit phase；卡面：Get all 4 Elemental Invocations. |
 | `BG37_238` | Cut-rate Crewman | MINION | 1 | 是 | 102009 | recruit-only text；卡面：Taunt This costs (2). |
-| `BG37_400` | Patron Gatherer | MINION | 1 | 是 | 101277 | recruit-only text；卡面：[x]Mission: Fill your warband to give your minions +2/+1 permanently. |
 | `BG36_098` | Zoatroid | MINION | 1 | 是 | 99219 | recruit-only text；卡面：When you sell this, get a 1/1 Tentacle. |
 | `BG32_860` | Shoalfin Mystic | MINION | 2 | 是 | 97921 | recruit-only text；卡面：[x]When you sell this, your Tavern spells give an    extra +1/+1 this game. |
 | `BG37_041` | Patrolling Gargoyle | MINION | 2 | 是 | 97709 | recruit-only text；卡面：Battlecry: Get an Unholy Ritual. |
@@ -1372,7 +1373,6 @@
 | `BG37_325_G` | Young Mukla | MINION | 2 | 是 | 0 | recruit-only text；卡面：Battlecry: Get 4 Tavern Dish Bananas. |
 | `BG37_328_G` | Elder Moonbeast | MINION | 6 | 是 | 0 | recruit-only text；卡面：Whenever you cast a spell on this, give your Beasts +6/+6 this game (wherever they are). |
 | `BG37_330_Gt` | Monkey | MINION | 1 | 是 | 0 | no rules text |
-| `BG37_400_G` | Patron Gatherer | MINION | 1 | 是 | 0 | recruit-only text；卡面：[x]Mission: Fill your warband to give your minions +4/+2 permanently. |
 | `BG37_400e` | Got In Here | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：+0/+0. |
 | `BG37_512e2` | N'raqi Ritual | ENCHANTMENT | - | 是 | 0 | stats and keywords only (logged as tags)；卡面：Reborn until next turn. |
 | `BG37_521_G` | Sickly Ooze | MINION | 4 | 是 | 0 | recruit-only text；卡面：Rally: Get 2 Growing Oozes. |

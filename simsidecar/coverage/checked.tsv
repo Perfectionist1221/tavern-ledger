@@ -375,6 +375,7 @@ BG37_181	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 
 BG37_181_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 deathswarmer_and_mecherel
 BG37_324	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 mission_thresholds
 BG37_324_G	对照 37.2.2 补丁后的卡面核对（非实战）；单元测试 tests/cards_patch_37_2_2.rs 的 mission_thresholds
+BG37_400_G	对照卡面核对（非实战）；单元测试 tests/solo_review_1216.rs 的 patron_gatherer_buffs_the_warband_when_a_summon_fills_it_in_combat
 BG37_510	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 merciless_warden_hits_the_highest_health_enemy_with_its_attack
 BG37_510_G	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 merciless_warden_hits_the_highest_health_enemy_with_its_attack
 BG37_512	对照卡面核对（非实战）；单元测试 tests/cards_round4.rs 的 keyword_only_cards_carry_their_keywords

@@ -1904,6 +1904,18 @@ impl Board {
                 }
             }
         }
+        // bgsim patch: the summon that fills the warband completes "Fill your warband" missions.
+        if self.len() == MAX_BOARD_SIZE && self.active_hooks & hooks::COMBAT_MISSION != 0 {
+            for index in 0..self.len() {
+                self.advance_mission(
+                    index,
+                    crate::CombatMissionEvent::WarbandFilled,
+                    1,
+                    pools,
+                    false,
+                );
+            }
+        }
         Some(inserted)
     }
 
@@ -5388,6 +5400,18 @@ impl Board {
                 }
                 crate::CombatMissionReward::ImproveUndeadAttack { attack } => {
                     self.improve_undead_attack(u32::from(attack), pools.templates);
+                }
+                crate::CombatMissionReward::BuffWarband { attack, health } => {
+                    for position in 0..self.len() {
+                        if !self.slots[position].is_dead() {
+                            self.grant_stats(
+                                position,
+                                i32::from(attack),
+                                i32::from(health),
+                                pools.templates,
+                            );
+                        }
+                    }
                 }
                 crate::CombatMissionReward::GainDivineShield => {
                     if !dead {

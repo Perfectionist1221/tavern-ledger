@@ -640,3 +640,21 @@ done
 - 改动：对局实体带了上限数值而开关从没写过，按开关为 0（不设上限）处理。新开一局时数值和开关是紧挨着的两条 TAG_CHANGE，中间没有战斗，不受影响。
 - 证据：`20261213-225917_game2.log` 第 13 到 15 回合、`20261213-233144_game3.log` 第 13 到 16 回合，修正前都不出结果；修正后都有结果，实际伤害 19、30 也超过 15，和不设上限一致。
 - 测试：`bg-state-engine/tests/replay.rs` 的 `a_game_entity_written_with_a_cap_and_no_switch_is_uncapped`（修正前失败）。
+
+### 64. 聚集的奴隶主的使命在战斗中也能完成
+
+- 位置：`bg-sim-core/src/lib.rs`（`BG37_400`、`BG37_400_G` 的战斗使命，新增 `CombatMissionEvent::WarbandFilled`、`CombatMissionReward::BuffWarband`）；`bg-sim-core/src/fight/mod.rs`（`Board::insert` 末尾、`advance_mission`）；`bg-sim-core/src/observed/effects.rs`（`warband_mission_done`）；`bg-sim-core/data/combat_relevance.tsv` 两行改为有战斗效果。
+- 上游行为：聚集的奴隶主"使命：填满你的战队，即可使你的随从永久获得 +2/+1"被当成只在招募阶段有用，战斗里什么也不做，也不报告。
+- 改动：战斗中的召唤使战队达到 7 个随从时，使命未完成的奴隶主使所有存活的友方随从（包括自己和刚召唤的）获得 +2/+1，金色 +4/+2，每场一次。是否已完成看它自己的 `TAG_SCRIPT_DATA_NUM_1`：1 是未完成，0 或没有这一项是已完成。实战里加成在同一批亡语召唤完之后才结算，这里在第 7 个随从上场时立即结算；战队已满，同一批里不会再有新随从上场。
+- 证据：`20261216-010454_game1.log` 第 5 回合，对手的魔刃豹死亡召唤两只豹宝宝填满 7 格，7 个随从各 +2/+1。修正前预测必胜、打 9 到 10，修正后胜 68%、打 6，实战胜、打 6。存档里奴隶主开战时在场 74 次：31 次战队已有 7 个，标签都是 0，都没有触发；42 次未满且战斗中没到过 7 个，标签都是 1，都没有触发；剩下 1 次就是这一场。
+- 未核对：金色的数值和"没有这一项算已完成"只按卡面和日志写法，没有实战样本。
+- 测试：`simsidecar/tests/solo_review_1216.rs` 的 `patron_gatherer_buffs_the_warband_when_a_summon_fills_it_in_combat`。
+
+### 65. 瓦托格尔女王的蜡油战队按日志里的当前数值增益
+
+- 位置：`bg-sim-core/src/rules/hero_powers.rs`（`WAX_WARBAND` 分支）。
+- 上游行为：开战时"使每个类型的各一个友方随从获得 +1/+1"固定按 +1/+1 算，没有管卡面上"在你花掉 10 枚铸币后提升"。
+- 改动：增益数值取英雄技能的 `TAG_SCRIPT_DATA_NUM_3`，没有这一项或不大于 0 时仍按 +1/+1。
+- 证据：2026-12-18 05:32 的实战（当时的 Power.log），对手技能的战斗副本 `NUM_3` 为 3，开战时两个随从各挂上 `TB_BaconShop_HP_037te2`（`NUM_1` 为 3），实际各 +3/+3。修正前模拟只给 +1/+1。
+- 未核对：只有这一个样本；`NUM_3` 在别的数值下是否也等于增益，没有实战核对。
+- 测试：`simsidecar/tests/solo_review_1218.rs` 的 `wax_warband_gives_the_size_the_log_shows`（修正前失败）。

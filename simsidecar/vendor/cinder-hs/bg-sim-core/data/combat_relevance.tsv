@@ -4488,8 +4488,8 @@ BG37_330	MINION	combat	U'cha the Mighty	deathrattle: summon a 2/2 monkey.
 BG37_330_G	MINION	combat	U'cha the Mighty	deathrattle: summon a 4/4 monkey.
 BG37_330_Gt	MINION	no_combat_effect	Monkey	no rules text
 BG37_330t	MINION	no_combat_effect	Monkey	no rules text
-BG37_400	MINION	no_combat_effect	Patron Gatherer	recruit-only text
-BG37_400_G	MINION	no_combat_effect	Patron Gatherer	recruit-only text
+BG37_400	MINION	combat	Patron Gatherer	bgsim: mission completed by a summon that fills the warband in combat
+BG37_400_G	MINION	combat	Patron Gatherer	bgsim: mission completed by a summon that fills the warband in combat
 BG37_400e	ENCHANTMENT	no_combat_effect	Got In Here	stats and keywords only (logged as tags)
 BG37_510	MINION	combat	Merciless Warden	avenge (4): deal damage equal to this minion's attack to the highest-health enemy minion.
 BG37_510_G	MINION	combat	Merciless Warden	avenge (4): deal damage equal to this minion's attack to the highest-health enemy minion, twice.

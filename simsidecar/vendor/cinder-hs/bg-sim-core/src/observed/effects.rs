@@ -22,6 +22,9 @@ pub struct ObservedMinion<'a> {
     /// bgsim patch, merged from upstream a5e6c9e: Timewarped Phalanx's current Deathrattle buff
     /// (`TAG_SCRIPT_DATA_NUM_1`/`_2`, each only when positive).
     phalanx_logged: (Option<u16>, Option<u16>),
+    /// bgsim patch: Patron Gatherer's mission is already done: its `TAG_SCRIPT_DATA_NUM_1` goes
+    /// from 1 to 0 when the warband is first full (a whole entity lists no tag at 0).
+    warband_mission_done: bool,
     pub(super) unmodeled_effects: Vec<String>,
 }
 
@@ -31,6 +34,12 @@ impl ObservedMinion<'_> {
             return;
         };
         crate::apply_season_15_card_rules(id, &mut self.stats);
+        if self.warband_mission_done
+            && let Some(mission) = &mut self.stats.combat_mission
+            && mission.event == crate::CombatMissionEvent::WarbandFilled
+        {
+            mission.remaining = 0;
+        }
         if let (Some(logged), Some(crate::OnSummonEffect::LurkingLeviathan { bonus, .. })) =
             (self.leviathan_logged_bonus, &mut self.stats.on_summon)
         {
@@ -1591,6 +1600,9 @@ pub(super) fn board_minions_with_mode<'a>(
                 } else {
                     None
                 },
+                warband_mission_done: matches!(id, Some("BG37_400" | "BG37_400_G"))
+                    && snap_entity
+                        .is_some_and(|entity| entity.script_num(1).unwrap_or_default() <= 0),
                 phalanx_logged: if matches!(id, Some("BG37_Giant_894" | "BG37_Giant_894_G")) {
                     let num = |n| {
                         snap_entity

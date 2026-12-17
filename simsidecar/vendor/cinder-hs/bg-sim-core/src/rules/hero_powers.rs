@@ -211,10 +211,18 @@ pub(crate) fn apply_combat_effects(
                 }
             }
             SWATTING_INSECTS => effects.push_start_effect(SideStartEffect::SwattingInsects),
-            WAX_WARBAND => effects.push_start_effect(SideStartEffect::WaxWarband {
-                attack: 1,
-                health: 1,
-            }),
+            WAX_WARBAND => {
+                // the buff grows as the player spends gold; the log keeps its current size in NUM_3
+                let stat = power
+                    .script_num(3)
+                    .and_then(|n| u16::try_from(n).ok())
+                    .filter(|&n| n >= 1)
+                    .unwrap_or(1);
+                effects.push_start_effect(SideStartEffect::WaxWarband {
+                    attack: stat,
+                    health: stat,
+                })
+            }
             BROODMOTHER => {
                 let stat = power
                     .script_num(1)

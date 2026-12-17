@@ -227,6 +227,17 @@ pub fn apply_season_15_card_rules(card_id: &str, minion: &mut Minion) {
                 },
             });
         }
+        // bgsim patch: Patron Gatherer: "Fill your warband to give your minions +2/+1 permanently."
+        "BG37_400" | "BG37_400_G" if minion.combat_mission.is_none() => {
+            minion.combat_mission = Some(CombatMission {
+                event: CombatMissionEvent::WarbandFilled,
+                remaining: 1,
+                reward: CombatMissionReward::BuffWarband {
+                    attack: 2 * u16::from(copies.get()),
+                    health: u16::from(copies.get()),
+                },
+            });
+        }
         "BG37_863" | "BG37_863_G" if minion.combat_mission.is_none() => {
             minion.combat_mission = Some(CombatMission {
                 // 37.2.2: "once this deals 15 damage" (was "takes 20 damage").
@@ -479,6 +490,8 @@ pub fn has_season_15_combat_rule(card_id: &str) -> bool {
             | "BG37_039_G"
             | "BG37_042"
             | "BG37_042_G"
+            | "BG37_400"
+            | "BG37_400_G"
             | "BG37_863"
             | "BG37_863_G"
             | "BG37_324"
@@ -958,6 +971,8 @@ pub enum CombatMissionEvent {
     DamageTaken,
     StrikeDamageDealt,
     DamageDealt,
+    /// bgsim patch: the warband reached seven minions.
+    WarbandFilled,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq)]
@@ -966,6 +981,8 @@ pub enum CombatMissionReward {
     GainHandCards { count: NonZeroU8 },
     ImproveUndeadAttack { attack: u16 },
     GainDivineShield,
+    /// bgsim patch: every living friendly minion, the mission's own included.
+    BuffWarband { attack: u16, health: u16 },
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq)]
