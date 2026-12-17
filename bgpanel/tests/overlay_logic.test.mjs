@@ -633,6 +633,15 @@ test("stale log warning: in game and idle for 3 minutes or more (both pages)", (
   assert.equal(statusText(state([], { log_idle_seconds: 600 }), false), "与读日志的服务断开，正在重连…");
 });
 
+test("statusText: the note about an old unplug helper shows in a game, after any other message", () => {
+  const note = "亚服拔线要更新一次才会快：退出炉石后在终端运行 sudo bash '/x/install_unplug.sh'";
+  assert.equal(statusText(state([], { unplug_note: note }), true), note);
+  assert.equal(statusText(state([], { unplug_note: note, problems: ["甲"] }), true), "甲 · " + note);
+  assert.equal(statusText(state([], { unplug_note: note, in_game: false }), true), "");
+  assert.equal(statusText(state([], { unplug_note: 5 }), true), "");
+  assert.equal(statusText(state([], { unplug_note: note }), false), "与读日志的服务断开，正在重连…");
+});
+
 test("statusText: disconnected, missing logs, first problem, otherwise empty", () => {
   assert.equal(statusText(state([]), true), "");
   assert.equal(statusText(state([], { log_status: "no_logs" }), true), "没有找到炉石日志");

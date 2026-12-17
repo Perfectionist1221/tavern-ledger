@@ -110,7 +110,9 @@ A step-by-step guide for a first install is in [INSTALL.zh-CN.md](INSTALL.zh-CN.
 
 - Control+Option+D, or a click on the round button: cuts the one connection from Hearthstone to the game server once; the client reconnects by itself at once. Used to skip the combat animation. Everything recorded of the game so far is kept over the reconnect.
 - Only that one connection is touched, and nothing is sent to the server. The system firewall blocks the connection, and a packet made on this machine makes it speak so that the block takes effect (during the combat animation the connection is idle, and would otherwise only drop when the animation ends).
+- The Asia servers do not go along with that (the connection takes a dozen seconds to drop), so there the helper resets the connection on this Mac instead: it makes a temporary virtual interface and feeds in a reset packet that never leaves the machine. It usually drops within 0.2 seconds, the interface is removed afterwards, and no system setting is changed.
 - Needs installing once with administrator rights: `sudo bash tools/install_unplug.sh` (`--uninstall` removes it). It is more likely to be judged a violation than the log-reading features; use it at your own risk.
+- Automatic updates do not replace an installed unplug helper. If you only play on the US servers you can ignore this; in an Asia game with an old helper, the bottom-left status line tells you to run the install command above again.
 
 **Compositions**
 

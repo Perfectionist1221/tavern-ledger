@@ -1096,6 +1096,8 @@ function statusText(state, connected) {
   if (!connected) return "与读日志的服务断开，正在重连…";
   state = state || {};
   var text = baseStatusText(state);
+  var unplug = state.in_game && typeof state.unplug_note === "string" ? state.unplug_note : "";
+  text = text && unplug ? text + " · " + unplug : text || unplug;
   var extra = isDuo(state) ? (state.in_game ? DUO_NOTICE + "；" + DUO_NO_TIMEWARP : "") : nextNextText(state);
   return text && extra ? text + " · " + extra : text || extra;
 }

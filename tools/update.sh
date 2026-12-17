@@ -36,6 +36,6 @@ if echo "$changed" | grep -q '^simsidecar/'; then
     bash simsidecar/build.sh
 fi
 if echo "$changed" | grep -q '^tools/bgpanel_unplug.py\|^tools/install_unplug.sh'; then
-    echo "拔线功能有更新：如果你装过它，需要重新运行 tools/install_unplug.sh（要管理员权限）。"
+    echo "拔线功能有更新：装过它的话，重新运行 tools/install_unplug.sh 才生效（要管理员权限）；只打美服的可以不管，打亚服时面板会提示。"
 fi
 echo "更新完成，请重新启动插件。"

@@ -16,7 +16,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Callable
 
-from bgpanel import carddb, cardwatch, comps, encounters, herostats, logkeep, ratings, updatecheck
+from bgpanel import carddb, cardwatch, comps, encounters, herostats, logkeep, ratings, unplugcheck, updatecheck
 from bgpanel.art import DEFAULT_DIR as DEFAULT_ART_DIR, ArtCache
 from bgpanel.bgstate import BGTracker
 from bgpanel.carddb import CardDB
@@ -162,6 +162,7 @@ class App:
         self._idle_minutes = 0
         self.archive_dir = Path(archive_dir)
         self._tailer = Tailer(Path(logs_root))
+        self._unplug_check = unplugcheck.UnplugCheck(Path(logs_root))
         self._tracker = BGTracker()
         self._game: _Game | None = None
         # The game a CREATE_GAME seemed to end, its last state and its app problems, until the tracker tells
@@ -286,6 +287,7 @@ class App:
             state["problems"] = state["problems"] + self._app_problems
             state["log_status"] = self._tailer.status
             state["log_idle_seconds"] = self._idle_seconds()
+            state["unplug_note"] = self._unplug_check.note() if state.get("in_game") else ""
             state["odds"] = self._odds(state)
             state["sim_status"] = self._sim.status() if self._sim is not None else "off"
             state["sim_resyncs"] = self._sim.resyncs if self._sim is not None else 0
