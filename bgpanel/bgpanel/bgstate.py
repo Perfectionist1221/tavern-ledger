@@ -12,7 +12,7 @@ from bgpanel.resultgate import ResultGate
 # Keyword tags in the order the oracle lists them.
 KEYWORDS = (("TAUNT", "taunt"), ("DIVINE_SHIELD", "divine_shield"), ("REBORN", "reborn"),
             ("VENOMOUS", "venomous"), ("WINDFURY", "windfury"), ("STEALTH", "stealth"),
-            ("DEATHRATTLE", "deathrattle"), ("BACON_RALLY", "rally"))
+            ("DEATHRATTLE", "deathrattle"), ("BACON_RALLY", "rally"), ("KEYWORD_RESILIENT", "resilient"))
 _TERMINAL_PLAYSTATES = {"WON", "LOST", "CONCEDED", "TIED"}
 _HERO_DISPLAY_TAGS = {"HEALTH", "DAMAGE", "ARMOR", "PLAYER_LEADERBOARD_PLACE"}
 _PROGRESS_TAGS = ("PLAYER_TECH_LEVEL", "PLAYER_TRIPLES")
@@ -130,6 +130,8 @@ class BGTracker:
         # way (see _places). Not carried over a reconnect: what the server writes anew then is what the client shows.
         self._shown_place: dict[int, int] = {}
         self._phase_health: dict[int, int] = {}
+        self._phase_dead: dict[int, bool] = {}
+        self._phase_turn = 0   # raw TURN of the recruit phase under way (STEP=MAIN_ACTION), 0 for none
         # For the composition list: every minion card the tavern has offered this game (which tribes are in
         # the lobby is not in the log: the offers tell), and the cards the local player held (board and hand)
         # when last looked at in a recruit phase.
@@ -239,7 +241,10 @@ class BGTracker:
                     and event.entity_id in self._hero_owner):
                 self._settle_places()  # a place written with the entity (after a reconnect): shown as written
                 if not self._in_combat_turn():  # ... in a recruit phase already under way: its health from here
-                    self._phase_health = {pid: health for pid, (_, health, _) in self._tag_places().items()}
+                    if self._resumed:          # (a reconnect: the recruit phase is under way from here)
+                        self._start_recruit_hold()
+                    else:                      # (a replaced hero: the hold, if any, goes on)
+                        self._phase_health = {pid: health for pid, (_, health, _) in self._tag_places().items()}
             for tag in _PROGRESS_TAGS:  # a re-emitted definition may carry missed progress
                 if tag in event.tags:
                     self._on_tag(event.entity_id, tag, None, event.tags[tag])
@@ -515,7 +520,7 @@ class BGTracker:
                 placed = {pid: tag for pid, (tag, _, _) in self._tag_places().items() if tag > 0}
                 if len(set(placed.values())) == len(placed):
                     self._shown_place = placed
-                self._phase_health = {pid: health for pid, (_, health, _) in self._tag_places().items()}
+                self._start_recruit_hold()
         elif tag == _ALT_TAVERN_TAG:
             if _int(new) != 1:
                 self._clear_timewarp()
@@ -987,6 +992,14 @@ class BGTracker:
                         max(0, _health(hero)) + (hero.tag("ARMOR") if hero is not None else 0), _is_dead(hero))
         return out
 
+    def _start_recruit_hold(self) -> None:
+        """A recruit phase is under way: the health and deaths it started with, and its turn."""
+        tags = self._tag_places()
+        self._phase_health = {pid: health for pid, (_, health, _) in tags.items()}
+        self._phase_dead = {pid: dead for pid, (_, _, dead) in tags.items()}
+        game = self._ent(self._store.game_entity_id)
+        self._phase_turn = game.tag("TURN") if game is not None else 0
+
     def _places(self) -> dict[int, int]:
         """Each player's place as the leaderboard on screen shows it. That is the place tag, with one
         exception: the server sometimes swaps the tags of living players level on health plus armour with
@@ -999,12 +1012,23 @@ class BGTracker:
         back and forth, each step a clean order, up to the opening steps of the next turn, and the client ends
         on the last one (seen in a saved game: the local player down to 3 like another, four swaps after the
         TURN change, shown above him as the last tags said).
+        Within a recruit phase under way the client moves no portrait at all, whoever's health or armour
+        changes (seen by the user: armour picked in the recruit phase, 5 and +10 from a Timewarp offer), so
+        the places shown stay until the combat starts, unless somebody died meanwhile (not seen: the tags).
         Solo only: in duos partners are always level."""
         tags = self._tag_places()
         out = {pid: tag for pid, (tag, _, _) in tags.items()}
         if self._mode == "duo":
             return out
         moved = [pid for pid, (tag, _, _) in tags.items() if tag > 0 and self._shown_place.get(pid, tag) != tag]
+        game = self._ent(self._store.game_entity_id)
+        in_recruit = (self._phase_turn > 0 and game is not None and game.tag("TURN") == self._phase_turn
+                      and not self._in_combat_turn())
+        if moved and in_recruit and all(self._phase_dead.get(pid) == dead for pid, (_, _, dead) in tags.items()):
+            kept = {**out, **{pid: self._shown_place[pid] for pid in moved}}
+            placed = [place for place in kept.values() if place > 0]
+            if len(set(placed)) == len(placed):
+                return kept
         if moved and all(not tags[pid][2] and self._phase_health.get(pid) == tags[pid][1] == tags[moved[0]][1]
                          for pid in moved):
             kept = {**out, **{pid: self._shown_place[pid] for pid in moved}}

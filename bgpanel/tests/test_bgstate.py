@@ -203,6 +203,18 @@ def test_one_combat_captures_board_and_record():
                                              "golden": False, "keywords": ["taunt"], "position": 1}]
     assert opp["record"] == {"won": 0, "lost": 0, "tied": 1}
 
+def test_resilient_is_a_keyword_of_a_board_minion(monkeypatch):
+    # 实战（20261216 一局）：强化机器人给了对手随从"坚韧"，日志里的标签是 KEYWORD_RESILIENT
+    feed = BGTracker.feed_line
+    def with_resilient(self, line):
+        feed(self, line)
+        if line.rstrip().endswith("tag=TAUNT value=1"):
+            feed(self, P + "    tag=KEYWORD_RESILIENT value=1")
+    monkeypatch.setattr(BGTracker, "feed_line", with_resilient)
+    t = mini_game(play_one_combat=True)
+    opp = [p for p in t.snapshot()["players"] if p["player_id"] == 2][0]
+    assert opp["last_board"]["minions"][0]["keywords"] == ["taunt", "resilient"]
+
 def test_next_opponent_follows_tag():
     t = mini_game(next_opponent=2)           # 本地英雄上 NEXT_OPPONENT_PLAYER_ID 变为 2
     assert t.snapshot()["next_opponent_id"] == 2
@@ -920,17 +932,22 @@ def test_real_logs_show_timewarp_offers_after_turn_six(path):
         pytest.skip("no archived log available")
     cards = _zh_cards()
     t = BGTracker()
-    seen, last_turn = [], 0
+    seen, first_turn, last_turn = [], None, 0
     with path.open(encoding="utf-8", errors="replace") as f:
         for line in f:
             if t.feed_line(line.rstrip("\n")):
                 snap = t.snapshot()
                 if snap["phase"] == "recruit":   # the turn on screen: offers wait for the combat before it
+                    first_turn = first_turn or snap["turn"]
                     last_turn = max(last_turn, snap["turn"])
                 if snap["timewarp_offers"]:
                     seen.append(snap["timewarp_offers"])
     if last_turn < 6:
         pytest.skip("the log ends before turn 6's recruit was on screen")
+    if first_turn > 9 or (first_turn > 6 and last_turn < 9):
+        pytest.skip("a log that starts after a reconnect, with neither Timewarp turn (6 and 9) in it")
+    if first_turn == 9 and not seen:
+        pytest.skip("a log that starts after a reconnect in the middle of turn 9")
     assert seen
     assert all(1 <= len(offers) <= 7 for offers in seen)
     assert all(o["tier"] in (None, 1, 2, 3, 4, 5, 6, 7) for offers in seen for o in offers)
@@ -1787,16 +1804,28 @@ def test_a_place_swap_between_players_level_on_health_is_not_shown():
     _feed(t, [_place(10, 5), _place(11, 4), _place(10, 4), _place(11, 5)])   # 来回对调也一样
     assert _places(t) == {1: 5, 2: 4}
 
-def test_a_place_swap_after_a_change_of_health_is_shown():
+def test_a_change_of_health_in_the_recruit_phase_does_not_move_the_portraits():
+    # 用户实战观察：招募阶段选了护甲（变成 5 点、大时空扭曲 +10）以后，服务器改了名次，画面上头像不动
     t = _level_game()
-    _feed(t, [P + "TAG_CHANGE Entity=11 tag=DAMAGE value=21 ", _place(10, 4), _place(11, 5)])   # 不再同血
+    _feed(t, [P + "TAG_CHANGE Entity=11 tag=DAMAGE value=21 ", _place(10, 4), _place(11, 5)])   # 掉血
+    assert _places(t) == {1: 5, 2: 4}
+    t = _level_game()
+    _feed(t, [P + "TAG_CHANGE Entity=10 tag=ARMOR value=10 ", _place(10, 4), _place(11, 5)])    # 加护甲
+    assert _places(t) == {1: 5, 2: 4}
+    _feed(t, [_turn(2)])                           # 战斗开始以后按服务器的名次
     assert _places(t) == {1: 4, 2: 5}
-    t = _level_game()                              # 掉血后又回到同血：仍按服务器的新名次
-    _feed(t, [P + "TAG_CHANGE Entity=10 tag=DAMAGE value=25 ", P + "TAG_CHANGE Entity=11 tag=DAMAGE value=25 ",
-              _place(10, 4), _place(11, 5)])
+
+def test_the_recruit_order_is_taken_again_when_the_next_recruit_phase_gets_under_way():
+    t = _level_game()
+    _feed(t, [P + "TAG_CHANGE Entity=10 tag=ARMOR value=10 ", _place(10, 4), _place(11, 5)])
+    assert _places(t) == {1: 5, 2: 4}
+    _feed(t, [_turn(2), _turn(3), _ACTION])
     assert _places(t) == {1: 4, 2: 5}
-    t = _level_game()                              # 护甲也算血量
-    _feed(t, [P + "TAG_CHANGE Entity=10 tag=ARMOR value=3 ", _place(10, 4), _place(11, 5)])
+
+def test_a_death_in_the_recruit_phase_still_follows_the_place_tags():
+    # 招募阶段有人离开对局：客户端怎么显示没有证据，仍按服务器的名次
+    t = _feed(BGTracker(), create_game_lines() + [_turn(1), _place(11, 4), _place(10, 5), _ACTION])
+    _feed(t, [P + "TAG_CHANGE Entity=11 tag=DAMAGE value=40 ", _place(10, 4), _place(11, 5)])
     assert _places(t) == {1: 4, 2: 5}
 
 def test_place_swaps_in_the_burst_that_levels_two_players_end_as_the_tags_say():

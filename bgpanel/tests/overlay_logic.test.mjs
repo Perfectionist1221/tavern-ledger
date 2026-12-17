@@ -461,13 +461,14 @@ test("minionToken: stone taunt plate behind the art, layers in order", () => {
   assert.doesNotMatch(none, /mn-plate|mn-bubble|mn-taunt|mn-shield/);
 });
 
-test("minionToken: 金色 and the six bonus keywords written out as chips, in a fixed order", () => {
-  const all = minionToken({ ...M, golden: true, keywords: ["stealth", "rally", "venomous", "deathrattle", "windfury",
+test("minionToken: 金色 and the seven bonus keywords written out as chips, in a fixed order", () => {
+  const all = minionToken({ ...M, golden: true, keywords: ["resilient", "stealth", "rally", "venomous", "deathrattle", "windfury",
                                                             "reborn", "divine_shield", "taunt"] });
   assert.deepEqual(chips(all), ["golden:金色", "taunt:嘲讽", "divine_shield:圣盾", "reborn:复生", "windfury:风怒",
-                                "venomous:剧毒", "stealth:潜行"]);
+                                "venomous:剧毒", "stealth:潜行", "resilient:坚韧"]);
   assert.ok(all.indexOf('class="mn-tags"') > all.indexOf("</svg>"), "chips under the token");
-  const words = { taunt: "嘲讽", divine_shield: "圣盾", reborn: "复生", windfury: "风怒", venomous: "剧毒", stealth: "潜行" };
+  const words = { taunt: "嘲讽", divine_shield: "圣盾", reborn: "复生", windfury: "风怒", venomous: "剧毒", stealth: "潜行",
+                  resilient: "坚韧" };
   for (const [k, w] of Object.entries(words)) {
     assert.deepEqual(chips(minionToken({ ...M, keywords: [k] })), [k + ":" + w]);
     assert.deepEqual(chips(minionToken({ ...M, golden: true, keywords: [k] })), ["golden:金色", k + ":" + w]);
@@ -481,7 +482,7 @@ test("minionToken: 金色 and the six bonus keywords written out as chips, in a 
   assert.deepEqual(chips(minionToken({ ...M, keywords: ["deathrattle", "reborn"] })), ["reborn:复生"]);
   assert.doesNotMatch(all, /亡语|进击|mn-ic|mn-kws/);
   assert.doesNotMatch(html, /mn-ic|mn-kws|mn-legend|keywordIcon|KEYWORD_ICONS|"亡语"|"进击"/, "no icon strip or legend left");
-  for (const k of ["golden", "taunt", "divine_shield", "reborn", "windfury", "venomous", "stealth"]) {
+  for (const k of ["golden", "taunt", "divine_shield", "reborn", "windfury", "venomous", "stealth", "resilient"]) {
     assert.match(css, new RegExp("\\.tag-" + k + " \\{ color: #[0-9a-f]{6}; border-color: #[0-9a-f]{6};"), k);
   }
 });

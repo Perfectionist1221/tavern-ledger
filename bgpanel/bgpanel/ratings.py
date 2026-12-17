@@ -32,6 +32,7 @@ MAX_FILE_BYTES = 16 * 1024 * 1024
 MAX_SAME_NAME = 8            # ratings listed for one name
 _TIMEOUT_SECONDS = 15
 _TRIES = 3
+_REGION_ALIASES = {"KR": "AP", "TW": "AP"}
 _REGION_LINE = re.compile(r"\bRegion: ([A-Z]{2})\b")
 _REGION_BYTES = 256 * 1024
 _FILE = re.compile(r"ratings_([A-Z]{2})_(solo|duo)_s(\d{1,4})\.json")
@@ -52,7 +53,9 @@ def read_region(logs_root: Path) -> str | None:
             continue
         found = _REGION_LINE.findall(text)
         if found:
-            return found[-1] if found[-1] in REGIONS else None
+            # the Asia servers may be logged under the Battle.net region codes (KR, TW); the leaderboards call them AP
+            region = _REGION_ALIASES.get(found[-1], found[-1])
+            return region if region in REGIONS else None
     return None
 
 

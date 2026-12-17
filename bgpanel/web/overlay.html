@@ -120,6 +120,7 @@
   .tag-windfury { color: #a8dcff; border-color: #5aa8e0; }
   .tag-venomous { color: #8ef06a; border-color: #4fb03a; }
   .tag-stealth { color: #cdb8f5; border-color: #8f74c4; }
+  .tag-resilient { color: #ffb08a; border-color: #c8704a; }
 
   .slot { position: fixed; border: 2px solid #3ce87a; border-radius: 6px; }
   .slot span { position: absolute; left: 2px; top: 0; padding: 0 4px; background: #3ce87a; color: #000;
@@ -571,7 +572,7 @@ function formatStat(value) {
 // Chips written under a token: 金色 first, then the bonus keywords in the game's usual order. Printed-only
 // keywords (deathrattle, rally) are left out: a player who knows the minion knows them.
 var BONUS_KEYWORDS = [["taunt", "嘲讽"], ["divine_shield", "圣盾"], ["reborn", "复生"], ["windfury", "风怒"],
-                      ["venomous", "剧毒"], ["stealth", "潜行"]];
+                      ["venomous", "剧毒"], ["stealth", "潜行"], ["resilient", "坚韧"]];
 
 function minionTags(minion) {
   var m = minion || {};

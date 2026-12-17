@@ -195,6 +195,9 @@ def test_read_region_takes_the_newest_sessions_region_line(tmp_path):
     assert ratings.read_region(tmp_path / "Logs") == "US"
     (tmp_path / "Logs" / "Hearthstone_2026_12_07_00_00_00" / "Hearthstone.log").write_text("Region: CN\n")
     assert ratings.read_region(tmp_path / "Logs") is None
+    for asia in ("AP", "KR", "TW"):            # 亚服可能按战网的区域代码记
+        (tmp_path / "Logs" / "Hearthstone_2026_12_07_00_00_00" / "Hearthstone.log").write_text(f"Region: {asia}\n")
+        assert ratings.read_region(tmp_path / "Logs") == "AP"
 
 
 # ---- the local record of the players met ----
